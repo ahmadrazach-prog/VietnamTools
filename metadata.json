@@ -1,0 +1,8 @@
+{
+  "name": "Tính Nhanh VN",
+  "description": "Cổng công cụ tính toán Tài chính, Thuế TNCN 2026, Lương Gross-Net, Phí sàn Shopee/TikTok Shop, Tiền điện EVN 5 bậc & Tiện ích đời sống chuẩn Việt Nam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
