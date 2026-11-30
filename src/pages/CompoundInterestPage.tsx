@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { CalculatorPageLayout } from '../components/CalculatorPageLayout';
 import { CalculatorToolbar } from '../components/CalculatorToolbar';
+import { CompoundGrowthLineChart } from '../components/CompoundGrowthLineChart';
 import { StepBreakdownTable, type BreakdownRow } from '../components/StepBreakdownTable';
 import { DEFAULT_SALARY_PRESETS, VnCurrencyInput } from '../components/VnCurrencyInput';
 import { useLanguage } from '../context/LanguageContext';
@@ -28,7 +29,6 @@ export function CompoundInterestPage() {
   const [annualRateText, setAnnualRateText] = useState<string>('9,5');
   const [years, setYears] = useState<number>(15);
   const [frequency, setFrequency] = useState<CompoundFrequency>('monthly');
-  const [hoveredYear, setHoveredYear] = useState<number | null>(null);
 
   const annualRate = Math.max(0, Math.min(50, parseVnDecimalInput(annualRateText)));
 
@@ -62,13 +62,6 @@ export function CompoundInterestPage() {
 
   const getFrequencyLabel = (k: CompoundFrequency) =>
     lang === 'en' ? FREQUENCY_LABEL_EN[k] : COMPOUND_FREQUENCY_MAP[k].label;
-
-  const activeRow =
-    hoveredYear !== null
-      ? result.yearlyRows.find((r) => r.year === hoveredYear) ?? null
-      : result.yearlyRows[result.yearlyRows.length - 1] ?? null;
-
-  const maxBalance = Math.max(1, result.finalBalance);
 
   const breakdownRows: BreakdownRow[] = [
     {
@@ -311,149 +304,8 @@ export function CompoundInterestPage() {
         </div>
       </div>
 
-      {/* Interactive Yearly Growth Bar Chart (SSR-safe responsive SVG) */}
-      <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              {tr('Biểu đồ tăng trưởng tài sản theo từng năm', 'Yearly Asset Growth Chart')}
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              {tr(
-                'Di chuột hoặc chạm vào từng cột để xem tỷ trọng vốn góp và tiền lãi kép năm đó',
-                'Hover or tap any bar to inspect principal vs. compound interest for that year'
-              )}
-            </p>
-          </div>
-
-          {activeRow && (
-            <div className="text-xs font-mono tabular-nums text-slate-700">
-              <span className="font-sans font-bold text-slate-900">
-                {tr(`Năm ${activeRow.year}`, `Year ${activeRow.year}`)}:{' '}
-              </span>
-              <span>
-                {tr('Vốn', 'Principal')} {formatVnd(activeRow.totalContributed)}
-              </span>
-              <span className="mx-1.5 text-slate-300">·</span>
-              <span className="text-emerald-700 font-semibold">
-                {tr('Lãi', 'Interest')} +{formatVnd(activeRow.totalInterest)}
-              </span>
-              <span className="mx-1.5 text-slate-300">·</span>
-              <span className="font-bold text-slate-900">
-                {tr('Tổng', 'Total')} {formatVnd(activeRow.endingBalance)}
-              </span>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-5 w-full overflow-x-auto">
-          <div className="min-w-[520px]">
-            <svg
-              viewBox="0 0 800 260"
-              className="w-full h-60"
-              role="img"
-              aria-label={tr(
-                'Biểu đồ cột chồng tăng trưởng vốn gốc và tiền lãi kép theo từng năm',
-                'Stacked bar chart of yearly principal and compound interest growth'
-              )}
-            >
-              {/* Horizontal grid lines */}
-              {[0.25, 0.5, 0.75, 1].map((ratio) => {
-                const y = 220 - ratio * 195;
-                return (
-                  <g key={ratio}>
-                    <line x1={56} y1={y} x2={790} y2={y} stroke="#e2e8f0" strokeDasharray="3 3" />
-                    <text
-                      x={50}
-                      y={y + 4}
-                      textAnchor="end"
-                      fontSize="10"
-                      fill="#64748b"
-                      className="font-mono"
-                    >
-                      {maxBalance * ratio >= 1_000_000_000
-                        ? `${formatVnDecimal((maxBalance * ratio) / 1_000_000_000, 1)}${tr('tỷ', 'B')}`
-                        : `${Math.round((maxBalance * ratio) / 1_000_000)}${tr('tr', 'M')}`}
-                    </text>
-                  </g>
-                );
-              })}
-
-              {/* Stacked Bars */}
-              {result.yearlyRows.map((row, idx) => {
-                const chartW = 730;
-                const slotW = chartW / result.yearlyRows.length;
-                const barW = Math.max(6, Math.min(34, slotW * 0.68));
-                const x = 60 + idx * slotW + (slotW - barW) / 2;
-
-                const totalH = (row.endingBalance / maxBalance) * 195;
-                const contribH = (row.totalContributed / maxBalance) * 195;
-                const interestH = Math.max(0, totalH - contribH);
-
-                const isHovered = hoveredYear === row.year;
-                const showLabel =
-                  result.yearlyRows.length <= 15 ||
-                  row.year === 1 ||
-                  row.year === result.years ||
-                  row.year % 5 === 0;
-
-                return (
-                  <g
-                    key={row.year}
-                    onMouseEnter={() => setHoveredYear(row.year)}
-                    onMouseLeave={() => setHoveredYear(null)}
-                    className="cursor-pointer"
-                  >
-                    {/* Invisible hit area */}
-                    <rect x={60 + idx * slotW} y={20} width={slotW} height={210} fill="transparent" />
-                    {/* Principal segment */}
-                    <rect
-                      x={x}
-                      y={220 - contribH}
-                      width={barW}
-                      height={Math.max(0, contribH)}
-                      rx={2}
-                      fill={isHovered ? '#0f172a' : '#334155'}
-                    />
-                    {/* Compound interest segment */}
-                    <rect
-                      x={x}
-                      y={220 - contribH - interestH}
-                      width={barW}
-                      height={interestH}
-                      rx={2}
-                      fill={isHovered ? '#059669' : '#10b981'}
-                    />
-                    {showLabel && (
-                      <text
-                        x={x + barW / 2}
-                        y={242}
-                        textAnchor="middle"
-                        fontSize="10"
-                        fill="#475569"
-                        className="font-mono"
-                      >
-                        {tr(`N${row.year}`, `Y${row.year}`)}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-            </svg>
-
-            <div className="mt-2 flex items-center gap-6 text-xs text-slate-600 pl-14">
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-block h-2.5 w-2.5 rounded-xs bg-slate-700" />
-                {tr('Tổng vốn tự góp', 'Total Contributed Capital')}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <span className="inline-block h-2.5 w-2.5 rounded-xs bg-emerald-500" />
-                {tr('Tiền lãi kép tích lũy', 'Accumulated Compound Interest')}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Interactive Recharts Line Chart */}
+      <CompoundGrowthLineChart result={result} />
 
       <StepBreakdownTable rows={breakdownRows} />
 
