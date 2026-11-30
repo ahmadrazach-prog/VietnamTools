@@ -6,7 +6,7 @@ import { VnCurrencyInput } from '../components/VnCurrencyInput';
 import { useLanguage } from '../context/LanguageContext';
 import { CALCULATOR_BY_SLUG } from '../data/calculatorsRegistry';
 import {
-  calculateRealEstateTax,
+  calculateRealEstateTax2026,
   type RealEstateTransactionType,
 } from '../utils/calculators/realEstateTax';
 import { formatVnPercent, formatVnd } from '../utils/vnFormat';
@@ -24,98 +24,114 @@ export function RealEstateTaxPage() {
   const { lang, tr } = useLanguage();
 
   const [transferValue, setTransferValue] = useState<number>(2_500_000_000);
-  const [transactionType, setTransactionType] = useState<RealEstateTransactionType>('standard');
+  const [transactionType, setTransactionType] = useState<RealEstateTransactionType>('standard_sale');
+  const [includeAppraisalFee, setIncludeAppraisalFee] = useState<boolean>(false);
 
   const result = useMemo(
-    () => calculateRealEstateTax({ transferValue, transactionType }),
-    [transferValue, transactionType]
+    () =>
+      calculateRealEstateTax2026({
+        transferValue,
+        transactionType,
+        includeAppraisalFee,
+      }),
+    [transferValue, transactionType, includeAppraisalFee]
   );
 
   const handleLoadSample = () => {
     setTransferValue(6_000_000_000);
-    setTransactionType('standard');
+    setTransactionType('standard_sale');
+    setIncludeAppraisalFee(true);
   };
 
   const handleReset = () => {
     setTransferValue(2_500_000_000);
-    setTransactionType('standard');
+    setTransactionType('standard_sale');
+    setIncludeAppraisalFee(false);
   };
 
-  const isExempt = transactionType === 'exempt_family';
+  const isExempt = transactionType === 'family_exempt';
+  const effectiveCostPercent =
+    result.transferValue > 0 ? (result.grandTotal / result.transferValue) * 100 : 0;
 
   const breakdownRows: BreakdownRow[] = [
     {
       step: '01',
       label: tr('Giá trị chuyển nhượng nhà đất trên hợp đồng', 'Contract Transfer Value'),
       formula: isExempt
-        ? tr('Tặng cho / Thừa kế giữa người thân ruột thịt (miễn thuế)', 'Immediate-family gift / inheritance (tax-exempt)')
+        ? tr(
+            'Chuyển nhượng / Tặng cho / Thừa kế người thân trực hệ (miễn thuế)',
+            'Direct-family transfer / gift / inheritance (tax-exempt)'
+          )
         : tr('Giao dịch chuyển nhượng bất động sản thông thường', 'Standard real estate sale / transfer'),
       value: formatVnd(result.transferValue),
     },
+    ...result.breakdown.map((item, idx) => ({
+      step: String(idx + 2).padStart(2, '0'),
+      label: lang === 'en' ? item.labelEn : item.labelVi,
+      formula: lang === 'en' ? item.noteEn : item.noteVi,
+      value: formatVnd(item.amount),
+      emphasis:
+        item.key === 'personalIncomeTax'
+          ? item.amount > 0
+            ? ('negative' as const)
+            : ('positive' as const)
+          : ('normal' as const),
+    })),
     {
-      step: '02',
-      label: tr('Thuế Thu Nhập Cá Nhân (TNCN 2%) — Bên bán', 'Personal Income Tax (2% PIT) — Seller'),
-      formula: isExempt
-        ? tr('Miễn thuế TNCN (0%) theo Điều 4 Luật Thuế TNCN', 'Tax-exempt (0%) under Art. 4 Vietnam PIT Law')
-        : `2% × ${formatVnd(result.transferValue)}`,
-      value: formatVnd(result.pitTax),
-      emphasis: result.pitTax > 0 ? 'negative' : 'positive',
-    },
-    {
-      step: '03',
-      label: tr('Lệ phí trước bạ nhà đất (0,5%) — Bên mua', 'Property Registration Fee (0.5%) — Buyer'),
-      formula: isExempt
-        ? tr('Miễn lệ phí trước bạ (0%) đối với người thân ruột thịt', 'Exempt (0%) for qualifying immediate family members')
-        : result.registrationFeeCapped
-          ? tr('0,5% chạm mức trần tối đa 500.000.000 ₫/tài sản', '0.5% capped at 500,000,000 VND maximum')
-          : `0,5% × ${formatVnd(result.transferValue)} (${tr('trần 500tr', 'cap 500M')})`,
-      value: formatVnd(result.registrationFee),
-    },
-    {
-      step: '04',
-      label: tr('Phí công chứng hợp đồng (TT 257/2016/TT-BTC)', 'Tiered Notary Fee (Circular 257/2016/TT-BTC)'),
-      formula: lang === 'en' ? result.notaryTierDescriptionEn : result.notaryTierDescriptionVi,
-      value: formatVnd(result.notaryFee),
-    },
-    {
-      step: '05',
+      step: String(result.breakdown.length + 2).padStart(2, '0'),
       label: tr('Tổng phần chi phí của Bên bán (mặc định)', 'Seller Statutory Tax Share'),
-      formula: tr('Thuế TNCN 2% (có thể thỏa thuận lại trong hợp đồng)', '2% PIT (re-allocable by mutual contract agreement)'),
-      value: formatVnd(result.sellerShare),
+      formula: tr(
+        'Thuế TNCN 2% (có thể thỏa thuận lại trong hợp đồng)',
+        '2% PIT (re-allocable by mutual contract agreement)'
+      ),
+      value: formatVnd(result.sellerTotal),
       emphasis: 'subtle',
     },
     {
-      step: '06',
+      step: String(result.breakdown.length + 3).padStart(2, '0'),
       label: tr('Tổng phần chi phí của Bên mua (mặc định)', 'Buyer Statutory Fee Share'),
-      formula: tr('Lệ phí trước bạ 0,5% + Phí công chứng', '0.5% Registration Fee + Notary Fee'),
-      value: formatVnd(result.buyerShare),
+      formula: includeAppraisalFee
+        ? tr(
+            'Lệ phí trước bạ 0,5% + Phí công chứng + Phí thẩm định',
+            '0.5% Registration Fee + Notary Fee + Appraisal Fee'
+          )
+        : tr('Lệ phí trước bạ 0,5% + Phí công chứng', '0.5% Registration Fee + Notary Fee'),
+      value: formatVnd(result.buyerTotal),
       emphasis: 'subtle',
     },
     {
       step: tr('KQ', 'RES'),
-      label: tr('TỔNG THUẾ & PHÍ CHUYỂN NHƯỢNG NHÀ ĐẤT', 'TOTAL TRANSFER TAX & NOTARY COST'),
+      label: tr('TỔNG THUẾ & PHÍ CHUYỂN NHƯỢNG NHÀ ĐẤT', 'TOTAL TRANSFER TAX & CLOSING COST'),
       formula: tr(
-        `Tương đương ${formatVnPercent(result.effectiveCostPercent, 2)} giá trị hợp đồng`,
-        `Equals ${formatVnPercent(result.effectiveCostPercent, 2)} of contract value`
+        `Tương đương ${formatVnPercent(effectiveCostPercent, 2)} giá trị hợp đồng`,
+        `Equals ${formatVnPercent(effectiveCostPercent, 2)} of contract value`
       ),
-      value: formatVnd(result.totalTransactionCost),
+      value: formatVnd(result.grandTotal),
       emphasis: 'total',
     },
   ];
 
   const getCopyText = () =>
     [
-      tr('KẾT QUẢ TÍNH THUẾ & PHÍ CHUYỂN NHƯỢNG NHÀ ĐẤT 2026 (Tính Nhanh VN)', 'VIETNAM REAL ESTATE TRANSFER TAX & FEE 2026 (Tính Nhanh VN)'),
+      tr(
+        'KẾT QUẢ TÍNH THUẾ & PHÍ CHUYỂN NHƯỢNG NHÀ ĐẤT 2026 (Tính Nhanh VN)',
+        'VIETNAM REAL ESTATE TRANSFER TAX & FEE 2026 (Tính Nhanh VN)'
+      ),
       `- ${tr('Giá trị chuyển nhượng', 'Contract Value')}: ${formatVnd(result.transferValue, 'VNĐ')}`,
       `- ${tr('Loại giao dịch', 'Transaction Type')}: ${
         isExempt
-          ? tr('Tặng cho/Thừa kế người thân (miễn thuế)', 'Family Gift/Inheritance (Exempt)')
-          : tr('Chuyển nhượng thông thường', 'Standard Transfer')
+          ? tr('Tặng cho/Thừa kế người thân trực hệ (miễn thuế)', 'Direct-Family Gift/Inheritance (Exempt)')
+          : tr('Chuyển nhượng thông thường', 'Standard Sale / Transfer')
       }`,
-      `- ${tr('Thuế TNCN (2% - Bên bán)', 'Seller PIT (2%)')}: ${formatVnd(result.pitTax, 'VNĐ')}`,
+      `- ${tr('Thuế TNCN (2% - Bên bán)', 'Seller PIT (2%)')}: ${formatVnd(result.personalIncomeTax, 'VNĐ')}`,
       `- ${tr('Lệ phí trước bạ (0,5% - Bên mua)', 'Buyer Reg Fee (0.5%)')}: ${formatVnd(result.registrationFee, 'VNĐ')}`,
-      `- ${tr('Phí công chứng (TT 257)', 'Notary Fee (Circular 257)')}: ${formatVnd(result.notaryFee, 'VNĐ')}`,
-      `- ${tr('Tổng chi phí sang tên', 'Total Closing Cost')}: ${formatVnd(result.totalTransactionCost, 'VNĐ')} (${formatVnPercent(result.effectiveCostPercent, 2)})`,
+      `- ${tr('Phí công chứng (Biểu 2026)', 'Notary Fee (2026 Schedule)')}: ${formatVnd(result.notaryFee, 'VNĐ')}`,
+      ...(result.appraisalFee > 0
+        ? [
+            `- ${tr('Phí thẩm định hồ sơ (0,15%)', 'Appraisal Fee (~0.15%)')}: ${formatVnd(result.appraisalFee, 'VNĐ')}`,
+          ]
+        : []),
+      `- ${tr('Tổng chi phí sang tên', 'Total Closing Cost')}: ${formatVnd(result.grandTotal, 'VNĐ')} (${formatVnPercent(effectiveCostPercent, 2)})`,
     ].join('\n');
 
   return (
@@ -137,9 +153,9 @@ export function RealEstateTaxPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-1.5 rounded-lg bg-slate-100 p-1.5 sm:p-1">
                 <button
                   type="button"
-                  onClick={() => setTransactionType('standard')}
+                  onClick={() => setTransactionType('standard_sale')}
                   className={`min-h-[44px] min-w-[44px] rounded-md px-3.5 py-2.5 text-xs font-semibold transition-colors ${
-                    transactionType === 'standard'
+                    transactionType === 'standard_sale'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
@@ -148,9 +164,9 @@ export function RealEstateTaxPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setTransactionType('exempt_family')}
+                  onClick={() => setTransactionType('family_exempt')}
                   className={`min-h-[44px] min-w-[44px] rounded-md px-3.5 py-2.5 text-xs font-semibold transition-colors ${
-                    transactionType === 'exempt_family'
+                    transactionType === 'family_exempt'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
@@ -162,7 +178,10 @@ export function RealEstateTaxPage() {
 
             <VnCurrencyInput
               id="re-transfer-value"
-              label={tr('Giá trị chuyển nhượng nhà đất (VNĐ)', 'Property Contract Transfer Value (VND)')}
+              label={tr(
+                'Giá trị chuyển nhượng nhà đất (VNĐ)',
+                'Property Contract Transfer Value (VND)'
+              )}
               value={transferValue}
               onChange={setTransferValue}
               presets={PROPERTY_PRESETS}
@@ -173,14 +192,37 @@ export function RealEstateTaxPage() {
               )}
             />
 
+            <label className="flex min-h-[52px] items-start gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50">
+              <input
+                type="checkbox"
+                checked={includeAppraisalFee}
+                onChange={(e) => setIncludeAppraisalFee(e.target.checked)}
+                className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
+              />
+              <span>
+                <strong className="block text-slate-900">
+                  {tr(
+                    'Bao gồm phí thẩm định hồ sơ cấp sổ đỏ (~0,15%, tối đa 5 triệu)',
+                    'Include Title Transfer Appraisal Fee (~0.15%, capped at 5M VND)'
+                  )}
+                </strong>
+                <span className="text-slate-500">
+                  {tr(
+                    'Mức thu tham khảo theo quy định của HĐND cấp tỉnh/thành phố',
+                    'Estimated provincial fee set by local People’s Councils'
+                  )}
+                </span>
+              </span>
+            </label>
+
             <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-600 space-y-1.5">
               <p className="font-semibold text-slate-800">
-                {tr('Mức trần áp dụng theo quy định', 'Statutory Fee Caps')}
+                {tr('Mức trần áp dụng theo quy định 2026', '2026 Statutory Fee Caps')}
               </p>
               <p>
                 {tr(
-                  '• Lệ phí trước bạ 0,5% tối đa 500.000.000 ₫/tài sản · Phí công chứng TT 257/2016/TT-BTC tối đa 70.000.000 ₫/hợp đồng.',
-                  '• 0.5% Registration Fee is capped at 500,000,000 VND · Circular 257 Notary Fee is capped at 70,000,000 VND per contract.'
+                  '• Lệ phí trước bạ 0,5% tối đa 500.000.000 ₫/tài sản · Phí công chứng biểu 2026 tối đa 8.000.000 ₫/hợp đồng · Phí thẩm định hồ sơ (tùy chọn) tối đa 5.000.000 ₫.',
+                  '• 0.5% Registration Fee is capped at 500,000,000 VND · 2026 Notary Fee is capped at 8,000,000 VND per contract · Optional appraisal fee is capped at 5,000,000 VND.'
                 )}
               </p>
             </div>
@@ -193,11 +235,11 @@ export function RealEstateTaxPage() {
                 {tr('Tổng thuế & phí sang tên nhà đất', 'Total Real Estate Transfer Cost')}
               </p>
               <p className="mt-1 font-mono text-3xl font-extrabold tabular-nums text-slate-900 sm:text-4xl">
-                {formatVnd(result.totalTransactionCost)}
+                {formatVnd(result.grandTotal)}
               </p>
               <p className="mt-2 text-xs text-slate-600 tabular-nums">
                 {tr('Tỷ lệ trên giá trị giao dịch:', 'Effective share of contract value:')}{' '}
-                <strong>{formatVnPercent(result.effectiveCostPercent, 2)}</strong>
+                <strong>{formatVnPercent(effectiveCostPercent, 2)}</strong>
               </p>
 
               <div className="mt-4 grid grid-cols-2 gap-3 border-t border-emerald-200/70 pt-4 text-xs">
@@ -206,7 +248,7 @@ export function RealEstateTaxPage() {
                     {tr('Phần Bên bán (TNCN 2%)', 'Seller Share (2% PIT)')}
                   </span>
                   <span className="mt-0.5 block font-mono text-sm font-bold tabular-nums text-rose-700">
-                    {formatVnd(result.sellerShare)}
+                    {formatVnd(result.sellerTotal)}
                   </span>
                 </div>
                 <div>
@@ -214,7 +256,7 @@ export function RealEstateTaxPage() {
                     {tr('Phần Bên mua (Trước bạ + CC)', 'Buyer Share (Reg + Notary)')}
                   </span>
                   <span className="mt-0.5 block font-mono text-sm font-bold tabular-nums text-slate-900">
-                    {formatVnd(result.buyerShare)}
+                    {formatVnd(result.buyerTotal)}
                   </span>
                 </div>
               </div>
@@ -222,21 +264,35 @@ export function RealEstateTaxPage() {
 
             <div className="rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-xs space-y-2">
               <div className="flex justify-between">
-                <span className="text-slate-600">{tr('Thuế TNCN (2%)', 'Personal Income Tax (2%)')}</span>
+                <span className="text-slate-600">
+                  {tr('Thuế TNCN (2%)', 'Personal Income Tax (2%)')}
+                </span>
                 <span className="font-mono font-semibold tabular-nums text-slate-900">
-                  {formatVnd(result.pitTax)}
+                  {formatVnd(result.personalIncomeTax)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-600">{tr('Lệ phí trước bạ (0,5%)', 'Registration Fee (0.5%)')}</span>
+                <span className="text-slate-600">
+                  {tr('Lệ phí trước bạ (0,5%)', 'Registration Fee (0.5%)')}
+                </span>
                 <span className="font-mono font-semibold tabular-nums text-slate-900">
                   {formatVnd(result.registrationFee)}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2">
-                <span className="text-slate-600">{tr('Phí công chứng (TT 257)', 'Tiered Notary Fee')}</span>
+              <div className="flex justify-between">
+                <span className="text-slate-600">
+                  {tr('Phí công chứng (Biểu 2026)', 'Tiered Notary Fee (2026)')}
+                </span>
                 <span className="font-mono font-semibold tabular-nums text-slate-900">
                   {formatVnd(result.notaryFee)}
+                </span>
+              </div>
+              <div className="flex justify-between border-t border-slate-200 pt-2">
+                <span className="text-slate-600">
+                  {tr('Phí thẩm định hồ sơ (0,15%)', 'Appraisal Fee (~0.15%)')}
+                </span>
+                <span className="font-mono font-semibold tabular-nums text-slate-900">
+                  {formatVnd(result.appraisalFee)}
                 </span>
               </div>
             </div>

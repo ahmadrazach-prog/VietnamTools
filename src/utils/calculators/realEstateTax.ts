@@ -1,146 +1,158 @@
-export type RealEstateTransactionType = 'standard' | 'exempt_family';
+export type RealEstateTransactionType =
+  | 'standard_sale' // Chuyển nhượng mua bán thông thường (2% TNCN + 0.5% LPTB + Phí công chứng)
+  | 'family_exempt'; // Chuyển nhượng / Tặng cho / Thừa kế giữa vợ chồng, cha mẹ - con cái (Miễn 2% TNCN & 0.5% LPTB)
 
 export interface RealEstateTaxInput {
-  transferValue: number; // Giá trị chuyển nhượng trên hợp đồng (VNĐ)
+  /** Giá trị chuyển nhượng ghi trên hợp đồng hoặc giá bảng giá đất (VNĐ) */
+  transferValue: number;
   transactionType: RealEstateTransactionType;
+  /** Phí thẩm định hồ sơ cấp sổ đỏ ước tính (mặc định 0.15%, tối đa 5.000.000 VNĐ tùy địa phương) */
+  includeAppraisalFee?: boolean;
+}
+
+export interface RealEstateFeeLineItem {
+  key: string;
+  payer: 'seller' | 'buyer' | 'shared';
+  labelVi: string;
+  labelEn: string;
+  amount: number;
+  noteVi: string;
+  noteEn: string;
 }
 
 export interface RealEstateTaxResult {
   transferValue: number;
   transactionType: RealEstateTransactionType;
-  pitTax: number; // Thuế TNCN 2% (Bên bán)
-  registrationFee: number; // Lệ phí trước bạ 0,5% tối đa 500 triệu (Bên mua)
-  registrationFeeCapped: boolean;
-  notaryFee: number; // Phí công chứng lũy tiến (Thông tư 257/2016/TT-BTC)
-  notaryTierDescriptionVi: string;
-  notaryTierDescriptionEn: string;
-  notaryFeeCapped: boolean;
-  sellerShare: number; // Bên bán chịu (Thuế TNCN 2%)
-  buyerShare: number; // Bên mua chịu (Trước bạ 0,5% + Công chứng)
-  totalTransactionCost: number;
-  effectiveCostPercent: number;
+  personalIncomeTax: number; // Thuế TNCN 2% (Bên bán nộp theo luật)
+  registrationFee: number; // Lệ phí trước bạ 0.5%, trần 500 triệu (Bên mua nộp)
+  notaryFee: number; // Phí công chứng theo biểu bậc thang 2026
+  appraisalFee: number; // Phí thẩm định hồ sơ (tùy chọn)
+  sellerTotal: number;
+  buyerTotal: number;
+  grandTotal: number;
+  breakdown: RealEstateFeeLineItem[];
 }
-
-export const REAL_ESTATE_CAPS = {
-  PIT_RATE: 0.02,
-  REG_FEE_RATE: 0.005,
-  REG_FEE_CAP: 500_000_000,
-  NOTARY_FEE_CAP: 70_000_000,
-};
 
 /**
- * Tiered Notary Fee per Circular 257/2016/TT-BTC:
- * - Under 50M: 50,000 VND
- * - 50M to <100M: 100,000 VND
- * - 100M to 1B: 0.1%
- * - >1B to 3B: 1,000,000 + 0.06% of excess over 1B
- * - >3B to 5B: 2,200,000 + 0.05% of excess over 3B
- * - >5B to 10B: 3,200,000 + 0.04% of excess over 5B
- * - >10B: 5,200,000 + 0.03% of excess over 10B (capped at 70,000,000 VND)
+ * Biểu phí công chứng hợp đồng chuyển nhượng quyền sử dụng đất / nhà ở 2026:
+ * - Dưới 50 triệu: 40.000đ
+ * - 50 triệu – 100 triệu: 80.000đ
+ * - Trên 100 triệu – 1 tỷ: 0,08%
+ * - Trên 1 tỷ – 3 tỷ: 800.000đ + 0,06% phần vượt 1 tỷ
+ * - Trên 3 tỷ – 5 tỷ: 2.000.000đ + 0,05% phần vượt 3 tỷ
+ * - Trên 5 tỷ – 10 tỷ: 3.000.000đ + 0,04% phần vượt 5 tỷ
+ * - Trên 10 tỷ: 5.000.000đ + 0,03% phần vượt 10 tỷ (tối đa 8.000.000đ)
  */
-export function calculateNotaryFee257(value: number): {
-  fee: number;
-  capped: boolean;
-  descVi: string;
-  descEn: string;
-} {
-  const v = Math.max(0, Math.round(value));
-  if (v <= 0) {
-    return { fee: 0, capped: false, descVi: 'Giá trị 0 ₫', descEn: 'Zero contract value' };
+export function calculateRealEstateNotaryFee2026(value: number): number {
+  if (value <= 0) return 0;
+
+  if (value < 50_000_000) {
+    return 40_000;
   }
-  if (v < 50_000_000) {
-    return {
-      fee: 50_000,
-      capped: false,
-      descVi: 'Dưới 50 triệu: mức cố định 50.000 ₫',
-      descEn: 'Under 50M VND: flat 50,000 VND',
-    };
+  if (value <= 100_000_000) {
+    return 80_000;
   }
-  if (v < 100_000_000) {
-    return {
-      fee: 100_000,
-      capped: false,
-      descVi: 'Từ 50 triệu đến dưới 100 triệu: mức cố định 100.000 ₫',
-      descEn: '50M to under 100M VND: flat 100,000 VND',
-    };
+  if (value <= 1_000_000_000) {
+    return Math.round(value * 0.0008);
   }
-  if (v <= 1_000_000_000) {
-    return {
-      fee: Math.round(v * 0.001),
-      capped: false,
-      descVi: 'Từ 100 triệu đến 1 tỷ: 0,1% giá trị tài sản',
-      descEn: '100M to 1B VND: 0.1% of contract value',
-    };
+  if (value <= 3_000_000_000) {
+    return Math.round(800_000 + (value - 1_000_000_000) * 0.0006);
   }
-  if (v <= 3_000_000_000) {
-    return {
-      fee: 1_000_000 + Math.round((v - 1_000_000_000) * 0.0006),
-      capped: false,
-      descVi: 'Trên 1 tỷ đến 3 tỷ: 1.000.000 ₫ + 0,06% phần vượt 1 tỷ',
-      descEn: '1B to 3B VND: 1,000,000 VND + 0.06% of excess over 1B',
-    };
+  if (value <= 5_000_000_000) {
+    return Math.round(2_000_000 + (value - 3_000_000_000) * 0.0005);
   }
-  if (v <= 5_000_000_000) {
-    return {
-      fee: 2_200_000 + Math.round((v - 3_000_000_000) * 0.0005),
-      capped: false,
-      descVi: 'Trên 3 tỷ đến 5 tỷ: 2.200.000 ₫ + 0,05% phần vượt 3 tỷ',
-      descEn: '3B to 5B VND: 2,200,000 VND + 0.05% of excess over 3B',
-    };
+  if (value <= 10_000_000_000) {
+    return Math.round(3_000_000 + (value - 5_000_000_000) * 0.0004);
   }
-  if (v <= 10_000_000_000) {
-    return {
-      fee: 3_200_000 + Math.round((v - 5_000_000_000) * 0.0004),
-      capped: false,
-      descVi: 'Trên 5 tỷ đến 10 tỷ: 3.200.000 ₫ + 0,04% phần vượt 5 tỷ',
-      descEn: '5B to 10B VND: 3,200,000 VND + 0.04% of excess over 5B',
-    };
-  }
-  const raw = 5_200_000 + Math.round((v - 10_000_000_000) * 0.0003);
-  const capped = raw > REAL_ESTATE_CAPS.NOTARY_FEE_CAP;
-  return {
-    fee: Math.min(REAL_ESTATE_CAPS.NOTARY_FEE_CAP, raw),
-    capped,
-    descVi: capped
-      ? 'Trên 10 tỷ: chạm trần tối đa 70.000.000 ₫/hợp đồng'
-      : 'Trên 10 tỷ: 5.200.000 ₫ + 0,03% phần vượt 10 tỷ (tối đa 70 triệu)',
-    descEn: capped
-      ? 'Over 10B VND: capped at 70,000,000 VND maximum'
-      : 'Over 10B VND: 5,200,000 VND + 0.03% of excess over 10B (max 70M)',
-  };
+
+  const rawFee = Math.round(5_000_000 + (value - 10_000_000_000) * 0.0003);
+  return Math.min(8_000_000, rawFee);
 }
 
-export function calculateRealEstateTax(input: RealEstateTaxInput): RealEstateTaxResult {
+export function calculateRealEstateTax2026(input: RealEstateTaxInput): RealEstateTaxResult {
   const transferValue = Math.max(0, Math.round(input.transferValue));
-  const isExempt = input.transactionType === 'exempt_family';
+  const isFamilyExempt = input.transactionType === 'family_exempt';
 
-  const pitTax = isExempt ? 0 : Math.round(transferValue * REAL_ESTATE_CAPS.PIT_RATE);
+  // 1. Thuế Thu nhập cá nhân (2% giá trị chuyển nhượng)
+  const personalIncomeTax = isFamilyExempt ? 0 : Math.round(transferValue * 0.02);
 
-  const rawRegFee = isExempt ? 0 : Math.round(transferValue * REAL_ESTATE_CAPS.REG_FEE_RATE);
-  const registrationFeeCapped = !isExempt && rawRegFee > REAL_ESTATE_CAPS.REG_FEE_CAP;
-  const registrationFee = Math.min(REAL_ESTATE_CAPS.REG_FEE_CAP, rawRegFee);
+  // 2. Lệ phí trước bạ nhà đất (0.5%, mức thu tối đa 500.000.000 VNĐ/tài sản)
+  const registrationFee = isFamilyExempt
+    ? 0
+    : Math.min(500_000_000, Math.round(transferValue * 0.005));
 
-  const notary = calculateNotaryFee257(transferValue);
+  // 3. Phí công chứng hợp đồng (vẫn nộp ngay cả khi tặng cho/thừa kế người thân)
+  const notaryFee = calculateRealEstateNotaryFee2026(transferValue);
 
-  const sellerShare = pitTax;
-  const buyerShare = registrationFee + notary.fee;
-  const totalTransactionCost = sellerShare + buyerShare;
-  const effectiveCostPercent =
-    transferValue > 0 ? (totalTransactionCost / transferValue) * 100 : 0;
+  // 4. Phí thẩm định hồ sơ cấp giấy chứng nhận (~0.15%, trần 5.000.000đ tham khảo)
+  const appraisalFee = input.includeAppraisalFee
+    ? Math.min(5_000_000, Math.round(transferValue * 0.0015))
+    : 0;
+
+  const sellerTotal = personalIncomeTax;
+  const buyerTotal = registrationFee + notaryFee + appraisalFee;
+  const grandTotal = sellerTotal + buyerTotal;
+
+  const breakdown: RealEstateFeeLineItem[] = [
+    {
+      key: 'personalIncomeTax',
+      payer: 'seller',
+      labelVi: 'Thuế Thu nhập cá nhân (2%)',
+      labelEn: 'Personal Income Tax (2%)',
+      amount: personalIncomeTax,
+      noteVi: isFamilyExempt
+        ? 'Được miễn thuế do quan hệ gia đình trực hệ (vợ/chồng, cha mẹ - con)'
+        : 'Bên bán có nghĩa vụ nộp 2% trên giá chuyển nhượng (trừ trường hợp duy nhất 1 nhà ở đủ điều kiện)',
+      noteEn: isFamilyExempt
+        ? 'Exempt for direct family transfers (spouses, parents-children)'
+        : 'Paid by seller at 2% of transfer value (unless sole-residence exemption applies)',
+    },
+    {
+      key: 'registrationFee',
+      payer: 'buyer',
+      labelVi: 'Lệ phí trước bạ nhà đất (0,5%)',
+      labelEn: 'Property Registration Fee (0.5%)',
+      amount: registrationFee,
+      noteVi: isFamilyExempt
+        ? 'Được miễn lệ phí trước bạ khi tặng cho/thừa kế giữa người thân trực hệ'
+        : 'Bên mua nộp 0,5% (tối đa không quá 500.000.000 VNĐ/tài sản)',
+      noteEn: isFamilyExempt
+        ? 'Exempt for direct family gifts or inheritance'
+        : 'Paid by buyer at 0.5% (capped at 500,000,000 VND per property)',
+    },
+    {
+      key: 'notaryFee',
+      payer: 'shared',
+      labelVi: 'Phí công chứng hợp đồng (Biểu 2026)',
+      labelEn: 'Tiered Notary Fee (2026 Schedule)',
+      amount: notaryFee,
+      noteVi: 'Tính lũy tiến theo giá trị hợp đồng (tối đa 8.000.000 VNĐ/hợp đồng)',
+      noteEn: 'Calculated progressively by contract value (capped at 8,000,000 VND)',
+    },
+  ];
+
+  if (appraisalFee > 0) {
+    breakdown.push({
+      key: 'appraisalFee',
+      payer: 'buyer',
+      labelVi: 'Phí thẩm định hồ sơ sang tên (0,15%)',
+      labelEn: 'Title Transfer Appraisal Fee (~0.15%)',
+      amount: appraisalFee,
+      noteVi: 'Mức thu tham khảo theo HĐND cấp tỉnh (tối đa 5.000.000 VNĐ)',
+      noteEn: 'Estimated provincial appraisal fee (capped at 5,000,000 VND)',
+    });
+  }
 
   return {
     transferValue,
     transactionType: input.transactionType,
-    pitTax,
+    personalIncomeTax,
     registrationFee,
-    registrationFeeCapped,
-    notaryFee: notary.fee,
-    notaryTierDescriptionVi: notary.descVi,
-    notaryTierDescriptionEn: notary.descEn,
-    notaryFeeCapped: notary.capped,
-    sellerShare,
-    buyerShare,
-    totalTransactionCost,
-    effectiveCostPercent,
+    notaryFee,
+    appraisalFee,
+    sellerTotal,
+    buyerTotal,
+    grandTotal,
+    breakdown,
   };
 }
