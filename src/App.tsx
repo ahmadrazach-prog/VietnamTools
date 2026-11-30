@@ -27,6 +27,7 @@ import { SavingsInterestPage } from './pages/SavingsInterestPage';
 import { ShopeeFeePage } from './pages/ShopeeFeePage';
 import { ThptScorePage } from './pages/ThptScorePage';
 import { TikTokFeePage } from './pages/TikTokFeePage';
+import { VietQrPage } from './pages/VietQrPage';
 import { RouterProvider, useRouter } from './router/RouterContext';
 
 export function RouteView() {
@@ -74,6 +75,8 @@ export function RouteView() {
       return <GpaCalculatorPage />;
     case '/tinh-chiet-khau-phan-tram/':
       return <DiscountCalcPage />;
+    case '/tao-ma-qr-ngan-hang/':
+      return <VietQrPage />;
     default:
       return <HomePage />;
   }

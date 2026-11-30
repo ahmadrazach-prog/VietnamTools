@@ -1,6 +1,7 @@
 import { CALCULATORS_PART_1 } from './calculatorsMetaPart1';
 import { CALCULATORS_PART_2 } from './calculatorsMetaPart2';
 import { CALCULATORS_PART_3 } from './calculatorsMetaPart3';
+import { CALCULATORS_PART_4 } from './calculatorsMetaPart4';
 import { HOME_META, SILOS, type CalculatorMeta, type SiloId } from './silos';
 
 export { HOME_META, SILOS };
@@ -8,10 +9,13 @@ export type { CalculatorMeta, SiloId };
 
 export const SITE_DOMAIN = 'https://tinhnhanhvn.com';
 
+const ACTIVE_PART_4_SLUGS = new Set<string>(['/tao-ma-qr-ngan-hang/']);
+
 export const ALL_CALCULATORS: CalculatorMeta[] = [
   ...CALCULATORS_PART_1,
   ...CALCULATORS_PART_2,
   ...CALCULATORS_PART_3,
+  ...CALCULATORS_PART_4.filter((item) => ACTIVE_PART_4_SLUGS.has(item.slug)),
 ];
 
 export const CALCULATOR_BY_SLUG: Record<string, CalculatorMeta> = Object.fromEntries(
@@ -89,7 +93,9 @@ export function buildRouteSeoData(pathname: string, baseUrl: string) {
   }
 
   const appCategory =
-    calc.siloId === 'doi-song-hoc-tap' ? 'UtilitiesApplication' : 'FinanceApplication';
+    calc.siloId === 'doi-song-hoc-tap' || calc.siloId === 'van-phong-tien-ich-so'
+      ? 'UtilitiesApplication'
+      : 'FinanceApplication';
 
   const webAppSchema = {
     '@context': 'https://schema.org',

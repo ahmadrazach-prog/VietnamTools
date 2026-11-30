@@ -139,10 +139,10 @@ export function SiteLayout({ children }: SiteLayoutProps) {
             {t.brandName}
           </AppLink>
 
-          {/* Zone 2: 4 concise single-line silo nav links (desktop lg+) */}
+          {/* Zone 2: 5 concise single-line silo nav links (desktop lg+) */}
           <nav
             aria-label={lang === 'en' ? 'Calculator categories' : 'Danh mục công cụ'}
-            className="hidden lg:flex items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-300"
+            className="hidden lg:flex items-center gap-3 xl:gap-4 text-xs xl:text-sm font-medium text-slate-600 dark:text-slate-300"
           >
             {silos.map((silo) => (
               <AppLink
@@ -234,7 +234,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       {/* Clean, quiet footer with complete silo directory links + Theme & VI | EN switchers */}
       <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
             {silos.map((silo) => {
               const items = allCalculators.filter((c) => c.siloId === silo.id);
               return (

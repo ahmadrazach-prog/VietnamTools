@@ -91,7 +91,7 @@ export const CALCULATORS_PART_4: CalculatorMeta[] = [
       '/doc-so-thanh-chu/',
       '/tinh-phi-ban-hang-shopee/',
       '/tinh-chiet-khau-phan-tram/',
-      '/tao-mat-khau-ngau-nhien/',
+      '/tinh-lai-suat-tiet-kiem/',
     ],
   },
   {

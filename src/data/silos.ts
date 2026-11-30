@@ -1,4 +1,9 @@
-export type SiloId = 'luong-thue-bhxh' | 'san-tmdt' | 'tai-chinh-ca-nhan' | 'doi-song-hoc-tap';
+export type SiloId =
+  | 'luong-thue-bhxh'
+  | 'san-tmdt'
+  | 'tai-chinh-ca-nhan'
+  | 'doi-song-hoc-tap'
+  | 'van-phong-tien-ich-so';
 
 export interface SiloDefinition {
   id: SiloId;
@@ -41,6 +46,14 @@ export const SILOS: SiloDefinition[] = [
       'Tiền điện EVN 5 bậc mới, đổi Dương sang Âm lịch UTC+7, đọc số thành chữ hóa đơn, tuổi thai/dự sinh, điểm THPT, GPA đại học và BMI.',
     regulationTag: 'EVN 5 bậc · Thông tư 22 & Tiện ích hàng ngày',
   },
+  {
+    id: 'van-phong-tien-ich-so',
+    name: 'Công Cụ Văn Phòng & Tiện Ích Số',
+    shortNavLabel: 'Tiện Ích Số',
+    description:
+      'Tạo mã QR chuyển khoản ngân hàng VietQR chuẩn EMVCo/NAPAS 247 tải ảnh PNG tức thì ngay trên trình duyệt, không cần đăng nhập.',
+    regulationTag: 'VietQR NAPAS 247 · Tiện ích trực tuyến miễn phí',
+  },
 ];
 
 export interface WorkedExample {
@@ -78,14 +91,14 @@ export interface CalculatorMeta {
 
 export const HOME_META = {
   slug: '/',
-  seoTitle: 'Tính Nhanh VN – 19 Công Cụ Tính Lương, Thuế 2026, BĐS, Ô Tô, Sàn TMĐT & Tiện Ích',
+  seoTitle: 'Tính Nhanh VN – 20 Công Cụ Tính Lương, Thuế 2026, BĐS, Ô Tô, Sàn TMĐT & VietQR',
   seoDescription:
-    'Cổng 19 công cụ tính toán trực tuyến chuẩn Việt Nam 2026: Lương Gross-Net, Thuế TNCN 5 bậc, Phí Shopee/TikTok, Nhập hàng Taobao/1688, Giá lăn bánh ô tô, Thuế nhà đất, Tiết kiệm, Lãi vay, Điện EVN 5 bậc, Đọc số thành chữ, Tuổi thai & GPA.',
+    'Cổng 20 công cụ tính toán trực tuyến chuẩn Việt Nam 2026: Lương Gross-Net, Thuế TNCN 5 bậc, Phí Shopee/TikTok, Nhập hàng Taobao/1688, Giá lăn bánh ô tô, Thuế nhà đất, Tạo mã VietQR, Điện EVN 5 bậc & GPA.',
   faqs: [
     {
       question: 'Các công cụ trên Tính Nhanh VN có cập nhật theo quy định năm 2026 không?',
       answer:
-        'Có. Toàn bộ 19 động cơ tính toán đã được cập nhật theo các mốc áp dụng năm 2026: giảm trừ gia cảnh 15,5 triệu/6,2 triệu và biểu thuế TNCN 5 bậc mới, biểu giá điện sinh hoạt EVN 5 bậc theo Quyết định 2892/QĐ-BCT (từ 01/11/2026), biểu phí sàn Shopee/TikTok Shop kèm khấu trừ thuế 1,5%, lệ phí trước bạ ô tô/nhà đất và Luật BHXH 2024.',
+        'Có. Toàn bộ 20 động cơ tính toán đã được cập nhật theo các mốc áp dụng năm 2026: giảm trừ gia cảnh 15,5 triệu/6,2 triệu và biểu thuế TNCN 5 bậc mới, biểu giá điện sinh hoạt EVN 5 bậc theo Quyết định 2892/QĐ-BCT (từ 01/11/2026), biểu phí sàn Shopee/TikTok Shop kèm khấu trừ thuế 1,5%, chuẩn VietQR NAPAS 247, lệ phí trước bạ ô tô/nhà đất và Luật BHXH 2024.',
     },
     {
       question: 'Dữ liệu tôi nhập vào các bảng tính có được lưu trữ trên máy chủ không?',

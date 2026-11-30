@@ -77,6 +77,48 @@ export const VIETNAM_BANKS: VietnamBankInfo[] = [
     fullNameEn: 'Vietnam Bank for Agriculture and Rural Development (Agribank)',
     accentHex: '#991b1b',
   },
+  {
+    bin: '970441',
+    shortName: 'VIB',
+    fullNameVi: 'Ngân hàng TMCP Quốc tế Việt Nam (VIB)',
+    fullNameEn: 'Vietnam International Commercial Joint Stock Bank (VIB)',
+    accentHex: '#0f4c81',
+  },
+  {
+    bin: '970437',
+    shortName: 'HDBank',
+    fullNameVi: 'Ngân hàng TMCP Phát triển TP. Hồ Chí Minh (HDBank)',
+    fullNameEn: 'Ho Chi Minh City Development Joint Stock Commercial Bank (HDBank)',
+    accentHex: '#b91c1c',
+  },
+  {
+    bin: '970443',
+    shortName: 'SHB',
+    fullNameVi: 'Ngân hàng TMCP Sài Gòn – Hà Nội (SHB)',
+    fullNameEn: 'Saigon – Hanoi Commercial Joint Stock Bank (SHB)',
+    accentHex: '#c2410c',
+  },
+  {
+    bin: '970426',
+    shortName: 'MSB',
+    fullNameVi: 'Ngân hàng TMCP Hàng Hải Việt Nam (MSB)',
+    fullNameEn: 'Vietnam Maritime Commercial Joint Stock Bank (MSB)',
+    accentHex: '#be123c',
+  },
+  {
+    bin: '970448',
+    shortName: 'OCB',
+    fullNameVi: 'Ngân hàng TMCP Phương Đông (OCB)',
+    fullNameEn: 'Orient Commercial Joint Stock Bank (OCB)',
+    accentHex: '#15803d',
+  },
+  {
+    bin: '970440',
+    shortName: 'SeABank',
+    fullNameVi: 'Ngân hàng TMCP Đông Nam Á (SeABank)',
+    fullNameEn: 'Southeast Asia Commercial Joint Stock Bank (SeABank)',
+    accentHex: '#b91c1c',
+  },
 ];
 
 export type VietQrTemplateStyle = 'compact' | 'card_classic' | 'store_counter';
@@ -100,6 +142,15 @@ export interface VietQrResult {
   isDynamicQr: boolean;
   payload: string;
   crc16: string;
+}
+
+export interface VietQrTlvField {
+  tag: string;
+  labelVi: string;
+  labelEn: string;
+  formulaVi: string;
+  formulaEn: string;
+  value: string;
 }
 
 /**
@@ -219,4 +270,108 @@ export function generateVietQrPayload(input: VietQrInput): VietQrResult {
     payload,
     crc16,
   };
+}
+
+/**
+ * Returns structured EMVCo TLV fields for step-by-step inspection in the UI.
+ */
+export function buildVietQrTlvBreakdown(result: VietQrResult): VietQrTlvField[] {
+  if (!result.isValid) return [];
+
+  const fields: VietQrTlvField[] = [
+    {
+      tag: '00',
+      labelVi: 'Phiên bản chuẩn EMVCo (Payload Format)',
+      labelEn: 'EMVCo Payload Format Indicator',
+      formulaVi: 'Thẻ 00 · Độ dài 02',
+      formulaEn: 'Tag 00 · Length 02',
+      value: '01',
+    },
+    {
+      tag: '01',
+      labelVi: 'Phương thức khởi tạo mã QR',
+      labelEn: 'Point of Initiation Method',
+      formulaVi: result.isDynamicQr
+        ? '12 = QR Động (có sẵn số tiền hoặc nội dung)'
+        : '11 = QR Tĩnh (khách tự nhập số tiền khi quét)',
+      formulaEn: result.isDynamicQr
+        ? '12 = Dynamic QR (preset amount or transfer note)'
+        : '11 = Static QR (payer enters amount manually)',
+      value: result.isDynamicQr ? '12 (QR Động)' : '11 (QR Tĩnh)',
+    },
+    {
+      tag: '38',
+      labelVi: 'Thông tin tài khoản thụ hưởng NAPAS 247',
+      labelEn: 'NAPAS 247 Beneficiary Account Info',
+      formulaVi: `GUID A000000727 · BIN ${result.bank.bin} (${result.bank.shortName}) · Dịch vụ QRIBFTTA`,
+      formulaEn: `GUID A000000727 · BIN ${result.bank.bin} (${result.bank.shortName}) · Service QRIBFTTA`,
+      value: `${result.bank.bin} · ${result.sanitizedAccountNumber}`,
+    },
+    {
+      tag: '53',
+      labelVi: 'Mã tiền tệ giao dịch (ISO 4217)',
+      labelEn: 'Transaction Currency (ISO 4217)',
+      formulaVi: 'Thẻ 53 · 704 = Đồng Việt Nam (VNĐ)',
+      formulaEn: 'Tag 53 · 704 = Vietnamese Dong (VND)',
+      value: '704 (VND)',
+    },
+  ];
+
+  if (result.amountVnd > 0) {
+    fields.push({
+      tag: '54',
+      labelVi: 'Số tiền chuyển khoản cố định',
+      labelEn: 'Preset Transaction Amount',
+      formulaVi: `Thẻ 54 · Độ dài ${String(result.amountVnd).length}`,
+      formulaEn: `Tag 54 · Length ${String(result.amountVnd).length}`,
+      value: `${result.amountVnd.toLocaleString('vi-VN')} ₫`,
+    });
+  }
+
+  fields.push({
+    tag: '58',
+    labelVi: 'Mã quốc gia (ISO 3166-1)',
+    labelEn: 'Country Code (ISO 3166-1)',
+    formulaVi: 'Thẻ 58 · Việt Nam',
+    formulaEn: 'Tag 58 · Vietnam',
+    value: 'VN',
+  });
+
+  if (result.sanitizedTransferNote) {
+    fields.push({
+      tag: '62',
+      labelVi: 'Nội dung chuyển khoản (Thẻ phụ 08)',
+      labelEn: 'Transfer Note / Purpose (Sub-tag 08)',
+      formulaVi: 'Chuẩn hóa ASCII không dấu tối đa 50 ký tự',
+      formulaEn: 'ASCII-sanitized note (max 50 characters)',
+      value: result.sanitizedTransferNote,
+    });
+  }
+
+  fields.push({
+    tag: '63',
+    labelVi: 'Mã kiểm lỗi CRC-16/CCITT-FALSE',
+    labelEn: 'CRC-16/CCITT-FALSE Checksum',
+    formulaVi: 'Đa thức 0x1021, giá trị khởi tạo 0xFFFF',
+    formulaEn: 'Polynomial 0x1021, Initial value 0xFFFF',
+    value: result.crc16,
+  });
+
+  return fields;
+}
+
+/**
+ * Generates a clean, filesystem-safe PNG download filename.
+ */
+export function buildVietQrDownloadFilename(
+  bankShortName: string,
+  accountNumber: string,
+  templateStyle: VietQrTemplateStyle
+): string {
+  const bankSlug = bankShortName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  const acctSlug = accountNumber.replace(/[^a-zA-Z0-9]/g, '').slice(0, 20) || 'account';
+  return `vietqr-${bankSlug}-${acctSlug}-${templateStyle}.png`;
 }
