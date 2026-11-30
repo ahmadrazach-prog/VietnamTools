@@ -127,12 +127,12 @@ export function EvnElectricityPage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Inputs */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-1 rounded-lg bg-slate-100 p-1.5 sm:p-1">
               <button
                 type="button"
                 onClick={() => setInputMode('direct')}
-                className={`rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] min-w-[44px] rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                   inputMode === 'direct'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -143,7 +143,7 @@ export function EvnElectricityPage() {
               <button
                 type="button"
                 onClick={() => setInputMode('meter')}
-                className={`rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] min-w-[44px] rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                   inputMode === 'meter'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -158,29 +158,32 @@ export function EvnElectricityPage() {
                 <label htmlFor="evn-kwh" className="block text-sm font-medium text-slate-800">
                   {tr('Sản lượng điện tiêu thụ trong tháng (kWh)', 'Monthly Electricity Usage (kWh)')}
                 </label>
-                <div className="relative mt-1.5">
+                <div className="relative mt-2 sm:mt-1.5">
                   <input
                     id="evn-kwh"
                     type="number"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    enterKeyHint="done"
                     min={0}
                     max={50_000}
                     value={directKwh}
                     onChange={(e) =>
                       setDirectKwh(Math.max(0, Number.parseInt(e.target.value, 10) || 0))
                     }
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 pr-14 font-mono text-base font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-[48px] sm:min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 pr-14 font-mono text-base font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                   />
                   <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-xs font-medium text-slate-500">
                     kWh
                   </span>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-3 sm:mt-2 flex flex-wrap gap-2.5 sm:gap-1.5">
                   {[100, 200, 350, 500, 750, 1000].map((preset) => (
                     <button
                       key={preset}
                       type="button"
                       onClick={() => setDirectKwh(preset)}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
+                      className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 items-center justify-center rounded-md border border-slate-200 bg-slate-50 px-3.5 sm:px-2.5 py-2.5 sm:py-1 font-mono text-xs font-medium tabular-nums text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
                     >
                       {formatVnInteger(preset)} kWh
                     </button>
@@ -188,8 +191,8 @@ export function EvnElectricityPage() {
                 </div>
               </div>
             ) : (
-              <div className="space-y-2">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-3 sm:space-y-2">
+                <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2">
                   <div>
                     <label htmlFor="evn-old" className="block text-sm font-medium text-slate-800">
                       {tr('Chỉ số công tơ cũ (kWh)', 'Previous Meter Reading (kWh)')}
@@ -197,12 +200,15 @@ export function EvnElectricityPage() {
                     <input
                       id="evn-old"
                       type="number"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      enterKeyHint="done"
                       min={0}
                       value={oldReading}
                       onChange={(e) =>
                         setOldReading(Math.max(0, Number.parseInt(e.target.value, 10) || 0))
                       }
-                      className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                      className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -212,12 +218,15 @@ export function EvnElectricityPage() {
                     <input
                       id="evn-new"
                       type="number"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      enterKeyHint="done"
                       min={0}
                       value={newReading}
                       onChange={(e) =>
                         setNewReading(Math.max(0, Number.parseInt(e.target.value, 10) || 0))
                       }
-                      className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                      className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -237,7 +246,7 @@ export function EvnElectricityPage() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-slate-100 pt-4">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2 border-t border-slate-100 pt-5 sm:pt-4">
               <div>
                 <label htmlFor="evn-households" className="block text-sm font-medium text-slate-800">
                   {tr('Số hộ dùng chung công tơ', 'Households Sharing Meter')}
@@ -245,13 +254,16 @@ export function EvnElectricityPage() {
                 <input
                   id="evn-households"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  enterKeyHint="done"
                   min={1}
                   max={20}
                   value={households}
                   onChange={(e) =>
                     setHouseholds(Math.max(1, Math.min(20, Number.parseInt(e.target.value, 10) || 1)))
                   }
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
                 <p className="mt-1 text-xs text-slate-500">
                   {tr(
@@ -262,12 +274,12 @@ export function EvnElectricityPage() {
               </div>
 
               <div className="flex items-start pt-1 sm:pt-6">
-                <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-xs cursor-pointer hover:bg-slate-50 w-full">
+                <label className="flex min-h-[52px] items-start gap-3.5 sm:gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50 w-full">
                   <input
                     type="checkbox"
                     checked={includeVat}
                     onChange={(e) => setIncludeVat(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                   />
                   <span>
                     <strong className="block text-slate-900">

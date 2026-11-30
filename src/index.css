@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -14,8 +15,347 @@
   h1, h2, h3 {
     text-wrap: balance;
   }
+
+  button,
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+  }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+label {
+  touch-action: manipulation;
+}
+
+/* Mobile-first form legibility (prevents iOS Safari auto-zoom on inputs < 16px) */
+@media (max-width: 639px) {
+  main input[type="text"],
+  main input[type="number"],
+  main input[type="date"],
+  main input[type="search"],
+  main select {
+    font-size: 16px;
+  }
+}
+
+/* Touch-friendly range sliders (44px+ vertical hitbox, large 28px mobile thumb) */
+input[type="range"] {
+  --slider-accent: #059669;
+  --slider-track: #cbd5e1;
+  --slider-thumb-border: #ffffff;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 0;
+  touch-action: pan-y;
+}
+
+input[type="range"].accent-blue-600 {
+  --slider-accent: #2563eb;
+}
+
+input[type="range"].accent-amber-600 {
+  --slider-accent: #d97706;
+}
+
+input[type="range"].accent-slate-700 {
+  --slider-accent: #334155;
+}
+
+html.dark input[type="range"] {
+  --slider-track: #334155;
+  --slider-thumb-border: #0f172a;
+}
+
+html.dark input[type="range"].accent-slate-700 {
+  --slider-accent: #94a3b8;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--slider-track);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  width: 28px;
+  margin-top: -10px;
+  border-radius: 9999px;
+  background-color: var(--slider-accent);
+  border: 3px solid var(--slider-thumb-border);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.32);
+}
+
+input[type="range"]:focus-visible {
+  outline: none;
+}
+
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background-color: var(--slider-track);
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 28px;
+  width: 28px;
+  border-radius: 9999px;
+  background-color: var(--slider-accent);
+  border: 3px solid var(--slider-thumb-border);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms ease;
+}
+
+input[type="range"]:active::-moz-range-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"]:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.28);
+}
+
+@media (min-width: 640px) and (pointer: fine) {
+  input[type="range"] {
+    min-height: 36px;
+    padding: 8px 0;
+  }
+
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    height: 22px;
+    width: 22px;
+    margin-top: -8px;
+  }
+
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    height: 22px;
+    width: 22px;
+  }
+}
+
+/* Global Dark Mode surface, text, border & semantic panel mapping across all 20 routes */
+html.dark body {
+  background-color: #020617;
+  color: #f1f5f9;
+}
+
+html.dark main .bg-white {
+  background-color: #0f172a;
+}
+
+html.dark main .bg-slate-50,
+html.dark main .bg-slate-50\/80,
+html.dark main .bg-slate-50\/70,
+html.dark main .bg-slate-50\/60,
+html.dark main .bg-slate-50\/50 {
+  background-color: #162033;
+}
+
+html.dark main .bg-slate-100,
+html.dark main .bg-slate-100\/70 {
+  background-color: #1e293b;
+}
+
+html.dark main .hover\:bg-slate-50:hover,
+html.dark main .hover\:bg-slate-50\/80:hover,
+html.dark main .hover\:bg-slate-50\/70:hover,
+html.dark main .hover\:bg-slate-100:hover {
+  background-color: #1e293b;
+}
+
+html.dark main .border-slate-200,
+html.dark main .border-slate-200\/80 {
+  border-color: #243247;
+}
+
+html.dark main .border-slate-300 {
+  border-color: #334155;
+}
+
+html.dark main .border-slate-100 {
+  border-color: #1e293b;
+}
+
+html.dark main .divide-slate-200 > :not(:last-child),
+html.dark main .divide-slate-100 > :not(:last-child) {
+  border-color: #1e293b;
+}
+
+html.dark main .text-slate-900 {
+  color: #f8fafc;
+}
+
+html.dark main .text-slate-800 {
+  color: #e2e8f0;
+}
+
+html.dark main .text-slate-700 {
+  color: #cbd5e1;
+}
+
+html.dark main .text-slate-600 {
+  color: #94a3b8;
+}
+
+html.dark main .text-slate-500 {
+  color: #94a3b8;
+}
+
+html.dark main .hover\:text-slate-900:hover {
+  color: #f8fafc;
+}
+
+/* Form inputs & selects inside dark mode */
+html.dark main input[type="text"],
+html.dark main input[type="number"],
+html.dark main input[type="date"],
+html.dark main input[type="search"],
+html.dark main select {
+  background-color: #1e293b;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+html.dark main input::placeholder {
+  color: #64748b;
+}
+
+html.dark main input:disabled,
+html.dark main select:disabled {
+  background-color: #0f172a;
+  color: #64748b;
+}
+
+/* Semantic emerald, rose, amber, sky, orange highlight cards & links */
+html.dark main .bg-emerald-50,
+html.dark main .bg-emerald-50\/50,
+html.dark main .bg-emerald-50\/70,
+html.dark main .bg-emerald-50\/40 {
+  background-color: rgba(6, 78, 59, 0.32);
+}
+
+html.dark main .hover\:bg-emerald-50:hover,
+html.dark main .hover\:bg-emerald-50\/30:hover,
+html.dark main .hover\:bg-emerald-50\/20:hover {
+  background-color: rgba(6, 78, 59, 0.28);
+}
+
+html.dark main .border-emerald-200,
+html.dark main .border-emerald-200\/70,
+html.dark main .border-emerald-200\/80,
+html.dark main .border-emerald-300 {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+html.dark main .text-emerald-700,
+html.dark main .text-emerald-800,
+html.dark main .text-emerald-900 {
+  color: #34d399;
+}
+
+html.dark main .bg-rose-50,
+html.dark main .bg-rose-50\/60 {
+  background-color: rgba(136, 19, 55, 0.28);
+}
+
+html.dark main .border-rose-200 {
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+html.dark main .text-rose-700,
+html.dark main .text-rose-800,
+html.dark main .text-rose-900 {
+  color: #fda4af;
+}
+
+html.dark main .bg-amber-50,
+html.dark main .bg-amber-50\/60 {
+  background-color: rgba(120, 53, 15, 0.28);
+}
+
+html.dark main .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html.dark main .text-amber-900,
+html.dark main .text-amber-950 {
+  color: #fcd34d;
+}
+
+html.dark main .bg-sky-50\/60 {
+  background-color: rgba(12, 74, 110, 0.3);
+}
+
+html.dark main .border-sky-200 {
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+html.dark main .text-sky-900 {
+  color: #7dd3fc;
+}
+
+html.dark main .bg-orange-50\/60 {
+  background-color: rgba(124, 45, 18, 0.3);
+}
+
+html.dark main .border-orange-200 {
+  border-color: rgba(251, 146, 60, 0.35);
+}
+
+html.dark main .text-orange-900 {
+  color: #fdba74;
+}
+
+html.dark main .text-blue-700 {
+  color: #60a5fa;
+}
+
+html.dark main .hover\:text-blue-700:hover,
+html.dark main .hover\:text-blue-800:hover {
+  color: #93c5fd;
+}
+
+html.dark main .hover\:bg-blue-50:hover {
+  background-color: rgba(30, 58, 138, 0.35);
+}
+
+html.dark main .hover\:border-blue-300:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* SVG chart grid lines & axis labels in dark mode */
+html.dark main svg line {
+  stroke: #334155;
+}
+
+html.dark main svg text {
+  fill: #94a3b8;
 }

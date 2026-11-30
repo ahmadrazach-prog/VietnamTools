@@ -210,7 +210,7 @@ export function ThptScorePage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Inputs */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-7 sm:space-y-6">
             {/* 4 Exam Subjects */}
             <div>
               <h2 className="text-sm font-bold text-slate-900">
@@ -226,7 +226,7 @@ export function ThptScorePage() {
                 )}
               </p>
 
-              <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="mt-3.5 sm:mt-3 grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="thpt-toan" className="block text-xs font-semibold text-slate-700">
                     {tr('Toán (bắt buộc)', 'Mathematics (Compulsory)')}
@@ -235,9 +235,10 @@ export function ThptScorePage() {
                     id="thpt-toan"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={toanText}
                     onChange={(e) => setToanText(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
 
@@ -249,14 +250,15 @@ export function ThptScorePage() {
                     id="thpt-van"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={nguVanText}
                     onChange={(e) => setNguVanText(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label htmlFor="thpt-tc1" className="text-xs font-semibold text-slate-700">
                       {tr('Môn tự chọn 1', 'Elective Subject 1')}
                     </label>
@@ -264,7 +266,7 @@ export function ThptScorePage() {
                       aria-label={tr('Chọn tên môn tự chọn 1', 'Select Elective Subject 1')}
                       value={tuChon1Label}
                       onChange={(e) => setTuChon1Label(e.target.value)}
-                      className="text-xs font-medium text-blue-700 bg-transparent focus:outline-none"
+                      className="min-h-[44px] min-w-[44px] sm:min-h-[34px] rounded-md border border-slate-200 bg-slate-50 px-3 py-2 sm:px-2 sm:py-1 text-xs font-medium text-blue-700 focus:border-blue-600 focus:outline-none"
                     >
                       {ELECTIVE_OPTIONS.map((opt) => (
                         <option key={opt.vi} value={opt.vi}>
@@ -277,14 +279,15 @@ export function ThptScorePage() {
                     id="thpt-tc1"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={tuChon1Text}
                     onChange={(e) => setTuChon1Text(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <label htmlFor="thpt-tc2" className="text-xs font-semibold text-slate-700">
                       {tr('Môn tự chọn 2', 'Elective Subject 2')}
                     </label>
@@ -292,7 +295,7 @@ export function ThptScorePage() {
                       aria-label={tr('Chọn tên môn tự chọn 2', 'Select Elective Subject 2')}
                       value={tuChon2Label}
                       onChange={(e) => setTuChon2Label(e.target.value)}
-                      className="text-xs font-medium text-blue-700 bg-transparent focus:outline-none"
+                      className="min-h-[44px] min-w-[44px] sm:min-h-[34px] rounded-md border border-slate-200 bg-slate-50 px-3 py-2 sm:px-2 sm:py-1 text-xs font-medium text-blue-700 focus:border-blue-600 focus:outline-none"
                     >
                       {ELECTIVE_OPTIONS.map((opt) => (
                         <option key={opt.vi} value={opt.vi}>
@@ -305,9 +308,10 @@ export function ThptScorePage() {
                     id="thpt-tc2"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={tuChon2Text}
                     onChange={(e) => setTuChon2Text(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
               </div>
@@ -321,7 +325,7 @@ export function ThptScorePage() {
                   '2. High School Transcript GPA (Weights 1 – 2 – 3)'
                 )}
               </h2>
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div className="mt-3.5 sm:mt-3 grid grid-cols-3 gap-3.5 sm:gap-3">
                 <div>
                   <label htmlFor="gpa-10" className="block text-xs font-semibold text-slate-700">
                     {tr('ĐTB Lớp 10 (×1)', 'Grade 10 GPA (×1)')}
@@ -330,9 +334,10 @@ export function ThptScorePage() {
                     id="gpa-10"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={gpa10Text}
                     onChange={(e) => setGpa10Text(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -343,9 +348,10 @@ export function ThptScorePage() {
                     id="gpa-11"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={gpa11Text}
                     onChange={(e) => setGpa11Text(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -356,16 +362,17 @@ export function ThptScorePage() {
                     id="gpa-12"
                     type="text"
                     inputMode="decimal"
+                    enterKeyHint="done"
                     value={gpa12Text}
                     onChange={(e) => setGpa12Text(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* Priority & Incentive points */}
-            <div className="border-t border-slate-100 pt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="border-t border-slate-100 pt-5 grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="thpt-dut" className="block text-xs font-semibold text-slate-700">
                   {tr('Điểm ưu tiên (ĐƯT: 0 / 0,25 / 0,5)', 'Priority Points (ĐƯT: 0 / 0.25 / 0.5)')}
@@ -374,9 +381,10 @@ export function ThptScorePage() {
                   id="thpt-dut"
                   type="text"
                   inputMode="decimal"
+                  enterKeyHint="done"
                   value={priorityText}
                   onChange={(e) => setPriorityText(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
               </div>
               <div>
@@ -387,9 +395,10 @@ export function ThptScorePage() {
                   id="thpt-dkk"
                   type="text"
                   inputMode="decimal"
+                  enterKeyHint="done"
                   value={incentiveText}
                   onChange={(e) => setIncentiveText(e.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
               </div>
             </div>

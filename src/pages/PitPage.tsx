@@ -176,7 +176,7 @@ export function PitPage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Inputs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
             <VnCurrencyInput
               id="pit-income"
               label={tr('Tổng thu nhập chịu thuế hàng tháng', 'Monthly Assessable Income')}
@@ -190,36 +190,39 @@ export function PitPage() {
               )}
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="pit-dependents" className="block text-sm font-medium text-slate-800">
                   {tr('Số người phụ thuộc', 'Number of Dependents')}
                 </label>
-                <div className="mt-1.5 flex items-center gap-2">
+                <div className="mt-2 sm:mt-1.5 flex items-center gap-2.5 sm:gap-2">
                   <button
                     type="button"
                     onClick={() => setDependents((d) => Math.max(0, d - 1))}
                     aria-label={tr('Giảm người phụ thuộc', 'Decrease dependents')}
-                    className="h-10 w-10 rounded-lg border border-slate-300 bg-white font-bold text-slate-700 hover:bg-slate-50"
+                    className="inline-flex h-12 w-12 min-h-[44px] min-w-[44px] sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-bold text-slate-700 hover:bg-slate-50"
                   >
                     −
                   </button>
                   <input
                     id="pit-dependents"
                     type="number"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    enterKeyHint="done"
                     min={0}
                     max={20}
                     value={dependents}
                     onChange={(e) =>
                       setDependents(Math.max(0, Math.min(20, Number.parseInt(e.target.value, 10) || 0)))
                     }
-                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-center font-mono text-base font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 text-center font-mono text-base font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                   />
                   <button
                     type="button"
                     onClick={() => setDependents((d) => Math.min(20, d + 1))}
                     aria-label={tr('Tăng người phụ thuộc', 'Increase dependents')}
-                    className="h-10 w-10 rounded-lg border border-slate-300 bg-white font-bold text-slate-700 hover:bg-slate-50"
+                    className="inline-flex h-12 w-12 min-h-[44px] min-w-[44px] sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg border border-slate-300 bg-white text-lg font-bold text-slate-700 hover:bg-slate-50"
                   >
                     +
                   </button>
@@ -234,7 +237,7 @@ export function PitPage() {
                   id="pit-region"
                   value={region}
                   onChange={(e) => setRegion(e.target.value as SalaryRegion)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 text-sm font-medium text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                 >
                   {(Object.keys(REGION_MIN_WAGE_2026) as SalaryRegion[]).map((key) => (
                     <option key={key} value={key}>
@@ -247,29 +250,29 @@ export function PitPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 border-t border-slate-100 pt-4">
-              <div className="space-y-2">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2 border-t border-slate-100 pt-5 sm:pt-4">
+              <div className="space-y-2.5 sm:space-y-2">
                 <span className="block text-sm font-medium text-slate-800">
                   {tr('Mức đóng bảo hiểm', 'Insurance Base')}
                 </span>
-                <div className="flex flex-col gap-2">
-                  <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                <div className="flex flex-col gap-3 sm:gap-2">
+                  <label className="inline-flex min-h-[48px] min-w-[44px] sm:min-h-[44px] items-center gap-2.5 rounded-lg border border-slate-200 px-4 py-2.5 sm:px-3 sm:py-2 text-sm text-slate-700 cursor-pointer hover:bg-slate-50">
                     <input
                       type="radio"
                       name="pit-ins-mode"
                       checked={insuranceMode === 'official'}
                       onChange={() => setInsuranceMode('official')}
-                      className="h-4 w-4 accent-emerald-600"
+                      className="h-5 w-5 accent-emerald-600"
                     />
                     <span>{tr('Theo thu nhập chính thức', 'On official income')}</span>
                   </label>
-                  <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                  <label className="inline-flex min-h-[48px] min-w-[44px] sm:min-h-[44px] items-center gap-2.5 rounded-lg border border-slate-200 px-4 py-2.5 sm:px-3 sm:py-2 text-sm text-slate-700 cursor-pointer hover:bg-slate-50">
                     <input
                       type="radio"
                       name="pit-ins-mode"
                       checked={insuranceMode === 'custom'}
                       onChange={() => setInsuranceMode('custom')}
-                      className="h-4 w-4 accent-emerald-600"
+                      className="h-5 w-5 accent-emerald-600"
                     />
                     <span>{tr('Đóng mức khác / Không đóng', 'Custom base / None')}</span>
                   </label>

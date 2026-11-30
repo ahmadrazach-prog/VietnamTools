@@ -19,27 +19,27 @@ export const SILOS: SiloDefinition[] = [
   },
   {
     id: 'san-tmdt',
-    name: 'Sàn TMĐT Shopee/TikTok',
-    shortNavLabel: 'Sàn TMĐT',
+    name: 'Sàn TMĐT & Nhập Hàng',
+    shortNavLabel: 'TMĐT & Nhập Hàng',
     description:
-      'Tính chi tiết phí cố định, phí thanh toán 6%, phí hạ tầng 3.000₫, khấu trừ thuế 1,5%, hoa hồng Affiliate và Break-even ROAS.',
-    regulationTag: 'Biểu phí sàn TMĐT & thuế khấu trừ 2026',
+      'Tính phí sàn Shopee/TikTok Shop 2026 (thuế 1,5%, Affiliate, ROAS), giá vốn nhập hàng Taobao/1688 về Việt Nam và chiết khấu chồng voucher.',
+    regulationTag: 'Phí sàn 2026 · Nhập hàng TQ & Định giá bán',
   },
   {
     id: 'tai-chinh-ca-nhan',
-    name: 'Tài Chính Cá Nhân',
-    shortNavLabel: 'Tài Chính',
+    name: 'Tài Chính & Bất Động Sản',
+    shortNavLabel: 'Tài Chính & BĐS',
     description:
-      'Lập lịch trả nợ vay ngân hàng theo dư nợ giảm dần hoặc lãi phẳng và hoạch định tích lũy dài hạn bằng lãi suất kép.',
-    regulationTag: 'Bảng phân bổ trả nợ & tăng trưởng từng năm',
+      'Tính lãi suất vay ngân hàng, gửi tiết kiệm, lãi suất kép, giá lăn bánh ô tô 2026 và thuế phí chuyển nhượng sang tên nhà đất.',
+    regulationTag: 'Ngân hàng · Ô tô 2026 & Công chứng TT 257',
   },
   {
     id: 'doi-song-hoc-tap',
-    name: 'Tiện Ích Đời Sống & Học Tập',
-    shortNavLabel: 'Đời Sống',
+    name: 'Đời Sống, Văn Phòng & Học Tập',
+    shortNavLabel: 'Đời Sống & Học Tập',
     description:
-      'Tính tiền điện sinh hoạt EVN biểu 5 bậc mới (từ 01/11/2026), đổi Dương lịch sang Âm lịch UTC+7, điểm xét tốt nghiệp THPT và chỉ số BMI.',
-    regulationTag: 'QĐ 2892/QĐ-BCT (EVN 5 bậc) & Thông tư 24/BGDĐT',
+      'Tiền điện EVN 5 bậc mới, đổi Dương sang Âm lịch UTC+7, đọc số thành chữ hóa đơn, tuổi thai/dự sinh, điểm THPT, GPA đại học và BMI.',
+    regulationTag: 'EVN 5 bậc · Thông tư 22 & Tiện ích hàng ngày',
   },
 ];
 
@@ -78,14 +78,14 @@ export interface CalculatorMeta {
 
 export const HOME_META = {
   slug: '/',
-  seoTitle: 'Tính Nhanh VN – Công Cụ Tính Lương, Thuế 2026, Phí Sàn TMĐT & Tiện Ích',
+  seoTitle: 'Tính Nhanh VN – 19 Công Cụ Tính Lương, Thuế 2026, BĐS, Ô Tô, Sàn TMĐT & Tiện Ích',
   seoDescription:
-    'Cổng 11 công cụ tính toán trực tuyến chuẩn Việt Nam 2026: Lương Gross-Net, Thuế TNCN 5 bậc, Phí Shopee/TikTok Shop, Lãi vay, Lãi kép, BHXH 1 lần, Tiền điện EVN 5 bậc, Âm lịch, Điểm THPT và BMI.',
+    'Cổng 19 công cụ tính toán trực tuyến chuẩn Việt Nam 2026: Lương Gross-Net, Thuế TNCN 5 bậc, Phí Shopee/TikTok, Nhập hàng Taobao/1688, Giá lăn bánh ô tô, Thuế nhà đất, Tiết kiệm, Lãi vay, Điện EVN 5 bậc, Đọc số thành chữ, Tuổi thai & GPA.',
   faqs: [
     {
       question: 'Các công cụ trên Tính Nhanh VN có cập nhật theo quy định năm 2026 không?',
       answer:
-        'Có. Toàn bộ động cơ tính toán đã được cập nhật theo các mốc áp dụng năm 2026: giảm trừ gia cảnh 15,5 triệu/6,2 triệu và biểu thuế TNCN 5 bậc mới, biểu giá điện sinh hoạt EVN 5 bậc theo Quyết định 2892/QĐ-BCT (từ 01/11/2026), biểu phí sàn Shopee/TikTok Shop kèm khấu trừ thuế 1,5% và Luật BHXH 2024.',
+        'Có. Toàn bộ 19 động cơ tính toán đã được cập nhật theo các mốc áp dụng năm 2026: giảm trừ gia cảnh 15,5 triệu/6,2 triệu và biểu thuế TNCN 5 bậc mới, biểu giá điện sinh hoạt EVN 5 bậc theo Quyết định 2892/QĐ-BCT (từ 01/11/2026), biểu phí sàn Shopee/TikTok Shop kèm khấu trừ thuế 1,5%, lệ phí trước bạ ô tô/nhà đất và Luật BHXH 2024.',
     },
     {
       question: 'Dữ liệu tôi nhập vào các bảng tính có được lưu trữ trên máy chủ không?',

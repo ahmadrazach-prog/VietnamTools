@@ -345,13 +345,13 @@ export function ShopeeFeePage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Inputs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
             {/* Mode Switch */}
-            <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-1 rounded-lg bg-slate-100 p-1.5 sm:p-1">
               <button
                 type="button"
                 onClick={() => setMode('profit')}
-                className={`rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] min-w-[44px] rounded-md px-3.5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                   mode === 'profit'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -362,7 +362,7 @@ export function ShopeeFeePage() {
               <button
                 type="button"
                 onClick={() => setMode('reverse_price')}
-                className={`rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] min-w-[44px] rounded-md px-3.5 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                   mode === 'reverse_price'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -392,7 +392,7 @@ export function ShopeeFeePage() {
                     'Target Net Profit Margin (% of revenue)'
                   )}
                 </label>
-                <div className="mt-1.5 flex items-center gap-3">
+                <div className="mt-2 sm:mt-1.5 flex items-center gap-3">
                   <input
                     id="shopee-target-margin"
                     type="range"
@@ -401,7 +401,7 @@ export function ShopeeFeePage() {
                     step={1}
                     value={targetMarginPercent}
                     onChange={(e) => setTargetMarginPercent(Number(e.target.value))}
-                    className="w-full accent-emerald-600"
+                    className="min-h-[44px] my-1.5 sm:my-1 w-full accent-emerald-600"
                   />
                   <span className="w-16 text-right font-mono text-base font-bold tabular-nums text-emerald-700">
                     {targetMarginPercent}%
@@ -416,7 +416,7 @@ export function ShopeeFeePage() {
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-3">
               <VnCurrencyInput
                 id="shopee-cogs"
                 label={tr('Giá nhập hàng (COGS)', 'Product Cost (COGS)')}
@@ -438,16 +438,16 @@ export function ShopeeFeePage() {
             </div>
 
             {/* Shop Type & Category Fixed Fee */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 border-t border-slate-100 pt-4">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-12 border-t border-slate-100 pt-5 sm:pt-4">
               <div className="sm:col-span-4">
-                <span className="block text-sm font-medium text-slate-800 mb-1.5">
+                <span className="block text-sm font-medium text-slate-800 mb-2 sm:mb-1.5">
                   {tr('Loại gian hàng', 'Shop Type')}
                 </span>
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+                <div className="grid grid-cols-2 gap-1.5 sm:gap-1 rounded-lg bg-slate-100 p-1.5 sm:p-1">
                   <button
                     type="button"
                     onClick={() => handleShopTypeChange('normal')}
-                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] rounded-md py-2 sm:py-1.5 text-xs font-semibold transition-colors ${
                       shopType === 'normal'
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600'
@@ -458,7 +458,7 @@ export function ShopeeFeePage() {
                   <button
                     type="button"
                     onClick={() => handleShopTypeChange('mall')}
-                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] rounded-md py-2 sm:py-1.5 text-xs font-semibold transition-colors ${
                       shopType === 'mall'
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600'
@@ -477,7 +477,7 @@ export function ShopeeFeePage() {
                   id="shopee-cat"
                   value={categoryId}
                   onChange={(e) => handleSelectCategory(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
                 >
                   {SHOPEE_CATEGORY_PRESETS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -496,28 +496,29 @@ export function ShopeeFeePage() {
                   id="shopee-fixed-pct"
                   type="text"
                   inputMode="decimal"
+                  enterKeyHint="done"
                   value={formatVnDecimal(fixedFeeRate, 2, true)}
                   onChange={(e) => {
                     setCategoryId('custom');
                     setFixedFeeRate(Math.max(0, Math.min(40, parseVnDecimalInput(e.target.value))));
                   }}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Optional Fee Programs & Ads */}
-            <div className="space-y-3 border-t border-slate-100 pt-4">
+            <div className="space-y-4 sm:space-y-3 border-t border-slate-100 pt-5 sm:pt-4">
               <span className="block text-sm font-medium text-slate-800">
                 {tr('Gói dịch vụ sàn, Thuế khấu trừ & Quảng cáo', 'Platform Programs, Tax Withholding & Ads')}
               </span>
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-xs cursor-pointer hover:bg-slate-50">
+              <div className="grid grid-cols-1 gap-3.5 sm:gap-2.5 sm:grid-cols-2">
+                <label className="flex min-h-[52px] items-start gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50">
                   <input
                     type="checkbox"
                     checked={useVoucherXtra}
                     onChange={(e) => setUseVoucherXtra(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                   />
                   <span>
                     <strong className="block text-slate-900">Voucher Xtra (5,5%)</strong>
@@ -527,12 +528,12 @@ export function ShopeeFeePage() {
                   </span>
                 </label>
 
-                <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-xs cursor-pointer hover:bg-slate-50">
+                <label className="flex min-h-[52px] items-start gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50">
                   <input
                     type="checkbox"
                     checked={usePiShip}
                     onChange={(e) => setUsePiShip(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                   />
                   <span>
                     <strong className="block text-slate-900">
@@ -544,12 +545,12 @@ export function ShopeeFeePage() {
                   </span>
                 </label>
 
-                <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-xs cursor-pointer hover:bg-slate-50">
+                <label className="flex min-h-[52px] items-start gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50">
                   <input
                     type="checkbox"
                     checked={useFreeshipXtraPlus}
                     onChange={(e) => setUseFreeshipXtraPlus(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                   />
                   <span>
                     <strong className="block text-slate-900">Freeship Xtra Plus (7,85%)</strong>
@@ -559,12 +560,12 @@ export function ShopeeFeePage() {
                   </span>
                 </label>
 
-                <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-xs cursor-pointer hover:bg-slate-50">
+                <label className="flex min-h-[52px] items-start gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50">
                   <input
                     type="checkbox"
                     checked={withholdTax}
                     onChange={(e) => setWithholdTax(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-emerald-600"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                   />
                   <span>
                     <strong className="block text-slate-900">
@@ -577,7 +578,7 @@ export function ShopeeFeePage() {
                 </label>
               </div>
 
-              <div className="pt-1">
+              <div className="pt-1.5">
                 <div className="flex items-center justify-between text-sm">
                   <label htmlFor="shopee-ads" className="font-medium text-slate-800">
                     {tr('Ngân sách Shopee Ads / Affiliate (% doanh thu)', 'Shopee Ads / Affiliate Budget (% of revenue)')}
@@ -594,7 +595,7 @@ export function ShopeeFeePage() {
                   step={0.5}
                   value={adsAffiliateRate}
                   onChange={(e) => setAdsAffiliateRate(Number(e.target.value))}
-                  className="mt-1.5 w-full accent-blue-600"
+                  className="min-h-[44px] my-1.5 sm:my-1 w-full accent-blue-600"
                 />
               </div>
             </div>

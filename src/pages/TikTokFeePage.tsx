@@ -258,7 +258,7 @@ export function TikTokFeePage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Inputs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
             <VnCurrencyInput
               id="tiktok-price"
               label={tr('Giá bán niêm yết trên TikTok Shop', 'TikTok Shop Listing Price')}
@@ -268,7 +268,7 @@ export function TikTokFeePage() {
               showPresets
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2">
               <VnCurrencyInput
                 id="tiktok-shop-discount"
                 label={tr('Giảm giá / Voucher của Shop', 'Shop Discount / Voucher')}
@@ -287,7 +287,7 @@ export function TikTokFeePage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2">
               <VnCurrencyInput
                 id="tiktok-cogs"
                 label={tr('Giá nhập hàng (COGS)', 'Product Cost (COGS)')}
@@ -303,16 +303,16 @@ export function TikTokFeePage() {
             </div>
 
             {/* Shop Type & Category Commission */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-12 border-t border-slate-100 pt-4">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-12 border-t border-slate-100 pt-5 sm:pt-4">
               <div className="sm:col-span-4">
-                <span className="block text-sm font-medium text-slate-800 mb-1.5">
+                <span className="block text-sm font-medium text-slate-800 mb-2 sm:mb-1.5">
                   {tr('Loại gian hàng', 'Shop Type')}
                 </span>
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+                <div className="grid grid-cols-2 gap-1.5 sm:gap-1 rounded-lg bg-slate-100 p-1.5 sm:p-1">
                   <button
                     type="button"
                     onClick={() => handleShopTypeChange('normal')}
-                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] rounded-md py-2 sm:py-1.5 text-xs font-semibold transition-colors ${
                       shopType === 'normal'
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600'
@@ -323,7 +323,7 @@ export function TikTokFeePage() {
                   <button
                     type="button"
                     onClick={() => handleShopTypeChange('mall')}
-                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] rounded-md py-2 sm:py-1.5 text-xs font-semibold transition-colors ${
                       shopType === 'mall'
                         ? 'bg-white text-slate-900 shadow-xs'
                         : 'text-slate-600'
@@ -342,7 +342,7 @@ export function TikTokFeePage() {
                   id="tiktok-cat"
                   value={categoryId}
                   onChange={(e) => handleCategoryChange(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
                 >
                   {TIKTOK_CATEGORY_PRESETS.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -361,19 +361,20 @@ export function TikTokFeePage() {
                   id="tiktok-comm-pct"
                   type="text"
                   inputMode="decimal"
+                  enterKeyHint="done"
                   value={formatVnDecimal(commissionRate, 2, true)}
                   onChange={(e) => {
                     setCategoryId('custom');
                     setCommissionRate(Math.max(0, Math.min(40, parseVnDecimalInput(e.target.value))));
                   }}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Affiliate, Return Rate, Ads & Tax */}
-            <div className="space-y-4 border-t border-slate-100 pt-4">
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="space-y-5 sm:space-y-4 border-t border-slate-100 pt-5 sm:pt-4">
+              <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-3">
                 <div>
                   <div className="flex justify-between text-xs font-medium text-slate-800">
                     <label htmlFor="tiktok-aff">Creator Affiliate</label>
@@ -389,7 +390,7 @@ export function TikTokFeePage() {
                     step={0.5}
                     value={affiliateRate}
                     onChange={(e) => setAffiliateRate(Number(e.target.value))}
-                    className="mt-2 w-full accent-blue-600"
+                    className="min-h-[44px] my-1.5 sm:my-1 w-full accent-blue-600"
                   />
                 </div>
 
@@ -408,7 +409,7 @@ export function TikTokFeePage() {
                     step={1}
                     value={returnRate}
                     onChange={(e) => setReturnRate(Number(e.target.value))}
-                    className="mt-2 w-full accent-amber-600"
+                    className="min-h-[44px] my-1.5 sm:my-1 w-full accent-amber-600"
                   />
                 </div>
 
@@ -427,17 +428,17 @@ export function TikTokFeePage() {
                     step={0.5}
                     value={adsRate}
                     onChange={(e) => setAdsRate(Number(e.target.value))}
-                    className="mt-2 w-full accent-slate-700"
+                    className="min-h-[44px] my-1.5 sm:my-1 w-full accent-slate-700"
                   />
                 </div>
               </div>
 
-              <label className="flex items-start gap-2.5 rounded-lg border border-slate-200 p-3 text-xs cursor-pointer hover:bg-slate-50">
+              <label className="flex min-h-[52px] items-start gap-3 rounded-lg border border-slate-200 p-4 sm:p-3.5 text-xs cursor-pointer hover:bg-slate-50">
                 <input
                   type="checkbox"
                   checked={withholdTax}
                   onChange={(e) => setWithholdTax(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-emerald-600"
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600"
                 />
                 <span>
                   <strong className="block text-slate-900">

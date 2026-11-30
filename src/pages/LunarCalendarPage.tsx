@@ -216,7 +216,7 @@ export function LunarCalendarPage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Inputs */}
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6 space-y-6 sm:space-y-5">
             <div>
               <label htmlFor="lunar-date-picker" className="block text-sm font-medium text-slate-800">
                 {tr('Chọn ngày Dương lịch (1900 – 2100)', 'Select Solar / Gregorian Date (1900 – 2100)')}
@@ -228,11 +228,11 @@ export function LunarCalendarPage() {
                 max="2100-12-31"
                 value={solarInputValue}
                 onChange={(e) => handleNativeDateChange(e.target.value)}
-                className="mt-1.5 h-11 w-full rounded-lg border border-slate-300 bg-white px-3.5 font-mono text-base font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-base font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
               />
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-3.5 sm:gap-3">
               <div>
                 <label htmlFor="solar-day" className="block text-xs font-medium text-slate-600">
                   {tr('Ngày', 'Day')}
@@ -240,11 +240,14 @@ export function LunarCalendarPage() {
                 <input
                   id="solar-day"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  enterKeyHint="done"
                   min={1}
                   max={31}
                   value={day}
                   onChange={(e) => setDay(Math.max(1, Math.min(31, Number(e.target.value) || 1)))}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900"
+                  className="mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900"
                 />
               </div>
               <div>
@@ -254,11 +257,14 @@ export function LunarCalendarPage() {
                 <input
                   id="solar-month"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  enterKeyHint="done"
                   min={1}
                   max={12}
                   value={month}
                   onChange={(e) => setMonth(Math.max(1, Math.min(12, Number(e.target.value) || 1)))}
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900"
+                  className="mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900"
                 />
               </div>
               <div>
@@ -268,34 +274,37 @@ export function LunarCalendarPage() {
                 <input
                   id="solar-year"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  enterKeyHint="done"
                   min={1900}
                   max={2100}
                   value={year}
                   onChange={(e) =>
                     setYear(Math.max(1900, Math.min(2100, Number(e.target.value) || 2026)))
                   }
-                  className="mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900"
+                  className="mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900"
                 />
               </div>
             </div>
 
             {/* Quick Presets */}
-            <div className="border-t border-slate-100 pt-4">
-              <span className="block text-xs font-semibold text-slate-600 mb-2">
+            <div className="border-t border-slate-100 pt-5 sm:pt-4">
+              <span className="block text-xs font-semibold text-slate-600 mb-2.5 sm:mb-2">
                 {tr('Tra cứu nhanh mốc quan trọng', 'Quick Date Presets')}
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5 sm:gap-2">
                 <button
                   type="button"
                   onClick={handleToday}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[36px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3.5 sm:px-3 py-2.5 sm:py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
                 >
                   {tr('Hôm nay', 'Today')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setDateYmd(2027, 2, 6)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[36px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3.5 sm:px-3 py-2.5 sm:py-1.5 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 whitespace-nowrap"
                 >
                   {tr(
                     'Tết Nguyên Đán sắp tới (06/02/2027)',
@@ -305,14 +314,14 @@ export function LunarCalendarPage() {
                 <button
                   type="button"
                   onClick={() => setDateYmd(2026, 2, 17)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[36px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3.5 sm:px-3 py-2.5 sm:py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
                 >
                   {tr('Mùng 1 Tết Bính Ngọ (17/02/2026)', 'Tết Bính Ngọ Day 1 (17/02/2026)')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setDateYmd(2027, 9, 15)}
-                  className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
+                  className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[36px] items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-3.5 sm:px-3 py-2.5 sm:py-1.5 text-xs font-semibold text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 whitespace-nowrap"
                 >
                   {tr('Tết Trung Thu 2027', 'Mid-Autumn Festival 2027')}
                 </button>

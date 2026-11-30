@@ -5,23 +5,31 @@
 
 import React from 'react';
 import { SiteLayout } from './components/SiteLayout';
+import { LanguageProvider } from './context/LanguageContext';
 import { normalizePathname } from './data/calculatorsRegistry';
 import { BankLoanPage } from './pages/BankLoanPage';
 import { BhxhOneTimePage } from './pages/BhxhOneTimePage';
 import { BmiCalculatorPage } from './pages/BmiCalculatorPage';
+import { CarOnRoadPage } from './pages/CarOnRoadPage';
+import { ChinaImportPage } from './pages/ChinaImportPage';
 import { CompoundInterestPage } from './pages/CompoundInterestPage';
+import { DiscountCalcPage } from './pages/DiscountCalcPage';
 import { EvnElectricityPage } from './pages/EvnElectricityPage';
+import { GpaCalculatorPage } from './pages/GpaCalculatorPage';
 import { GrossNetPage } from './pages/GrossNetPage';
 import { HomePage } from './pages/HomePage';
 import { LunarCalendarPage } from './pages/LunarCalendarPage';
+import { NumberToWordsPage } from './pages/NumberToWordsPage';
 import { PitPage } from './pages/PitPage';
+import { PregnancyCalcPage } from './pages/PregnancyCalcPage';
+import { RealEstateTaxPage } from './pages/RealEstateTaxPage';
+import { SavingsInterestPage } from './pages/SavingsInterestPage';
 import { ShopeeFeePage } from './pages/ShopeeFeePage';
 import { ThptScorePage } from './pages/ThptScorePage';
 import { TikTokFeePage } from './pages/TikTokFeePage';
-import { LanguageProvider } from './context/LanguageContext';
 import { RouterProvider, useRouter } from './router/RouterContext';
 
-function RouteView() {
+export function RouteView() {
   const { pathname } = useRouter();
   const route = normalizePathname(pathname);
 
@@ -50,6 +58,22 @@ function RouteView() {
       return <ThptScorePage />;
     case '/tinh-chi-so-bmi-online/':
       return <BmiCalculatorPage />;
+    case '/tinh-gia-lan-banh-o-to/':
+      return <CarOnRoadPage />;
+    case '/tinh-thue-chuyen-nhuong-nha-dat/':
+      return <RealEstateTaxPage />;
+    case '/tinh-gia-nhap-hang-trung-quoc/':
+      return <ChinaImportPage />;
+    case '/doc-so-thanh-chu/':
+      return <NumberToWordsPage />;
+    case '/tinh-lai-suat-tiet-kiem/':
+      return <SavingsInterestPage />;
+    case '/tinh-tuoi-thai-ngay-du-sinh/':
+      return <PregnancyCalcPage />;
+    case '/tinh-diem-trung-binh-mon/':
+      return <GpaCalculatorPage />;
+    case '/tinh-chiet-khau-phan-tram/':
+      return <DiscountCalcPage />;
     default:
       return <HomePage />;
   }

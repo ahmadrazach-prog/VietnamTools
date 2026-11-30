@@ -71,7 +71,7 @@ export function VnCurrencyInput({
   };
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-2 sm:space-y-1.5">
       <div className="flex items-baseline justify-between gap-2">
         <label htmlFor={id} className="block text-sm font-medium text-slate-800">
           {label}
@@ -88,11 +88,14 @@ export function VnCurrencyInput({
           id={id}
           type="text"
           inputMode="numeric"
+          enterKeyHint="done"
+          autoComplete="off"
+          spellCheck={false}
           disabled={disabled}
           value={formatCurrencyInputDisplay(value)}
           onChange={handleInputChange}
           placeholder={placeholder}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 pr-14 font-mono text-base font-semibold tabular-nums text-slate-900 placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
+          className="min-h-[48px] sm:min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 pr-14 font-mono text-base font-semibold tabular-nums text-slate-900 placeholder:font-sans placeholder:font-normal placeholder:text-slate-400 transition-colors focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500"
         />
         <span className="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-xs font-medium text-slate-500">
           {suffix}
@@ -102,13 +105,13 @@ export function VnCurrencyInput({
       {helperText && <p className="text-xs text-slate-500">{helperText}</p>}
 
       {showPresets && presets.length > 0 && !disabled && (
-        <div className="flex flex-wrap gap-1.5 pt-1">
+        <div className="flex flex-wrap gap-2.5 sm:gap-2 pt-2 sm:pt-1">
           {presets.map((preset) => (
             <button
               key={preset.label}
               type="button"
               onClick={() => applyPreset(preset)}
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs font-medium tabular-nums text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 items-center justify-center rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 sm:px-2.5 sm:py-1 font-mono text-xs font-medium tabular-nums text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 whitespace-nowrap shrink-0"
             >
               {preset.label}
             </button>

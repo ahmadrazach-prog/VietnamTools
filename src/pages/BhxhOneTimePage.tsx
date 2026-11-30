@@ -238,7 +238,7 @@ export function BhxhOneTimePage() {
         />
 
         {/* Period Rows Editor */}
-        <div className="mt-6 space-y-4">
+        <div className="mt-6 space-y-5 sm:space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-bold text-slate-900">
@@ -254,20 +254,20 @@ export function BhxhOneTimePage() {
             <button
               type="button"
               onClick={addPeriod}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 sm:px-3 sm:py-2 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100 whitespace-nowrap shrink-0"
             >
-              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+              <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
               <span>{tr('Thêm giai đoạn', 'Add Period')}</span>
             </button>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4 sm:space-y-3">
             {periods.map((p, index) => {
               const detail = result.details[index];
               return (
                 <div
                   key={p.id}
-                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-3"
+                  className="rounded-xl border border-slate-200 bg-slate-50/60 p-4 space-y-4 sm:space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-slate-700">
@@ -282,27 +282,27 @@ export function BhxhOneTimePage() {
                       <button
                         type="button"
                         onClick={() => removePeriod(p.id)}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-rose-600 hover:text-rose-700"
+                        className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2.5 sm:px-2 sm:py-1 text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700"
                       >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                         <span>{tr('Xóa', 'Remove')}</span>
                       </button>
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+                  <div className="grid grid-cols-1 gap-4 sm:gap-3 sm:grid-cols-2 lg:grid-cols-12">
                     <div className="lg:col-span-3">
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                      <label className="block text-xs font-medium text-slate-600 mb-1.5 sm:mb-1">
                         {tr('Từ tháng / năm', 'Start Month / Year')}
                       </label>
-                      <div className="grid grid-cols-2 gap-1.5">
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-1.5">
                         <select
                           aria-label={tr(`Tháng bắt đầu giai đoạn ${index + 1}`, `Start month period ${index + 1}`)}
                           value={p.startMonth}
                           onChange={(e) =>
                             updatePeriod(p.id, { startMonth: Number(e.target.value) })
                           }
-                          className="h-10 rounded-lg border border-slate-300 bg-white px-2 text-sm font-mono tabular-nums text-slate-900"
+                          className="min-h-[48px] min-w-[44px] sm:min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 sm:px-2.5 py-2.5 sm:py-2 text-sm font-mono tabular-nums text-slate-900"
                         >
                           {MONTHS.map((m) => (
                             <option key={m} value={m}>
@@ -316,7 +316,7 @@ export function BhxhOneTimePage() {
                           onChange={(e) =>
                             updatePeriod(p.id, { startYear: Number(e.target.value) })
                           }
-                          className="h-10 rounded-lg border border-slate-300 bg-white px-2 text-sm font-mono tabular-nums text-slate-900"
+                          className="min-h-[48px] min-w-[44px] sm:min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 sm:px-2.5 py-2.5 sm:py-2 text-sm font-mono tabular-nums text-slate-900"
                         >
                           {YEARS.map((y) => (
                             <option key={y} value={y}>
@@ -328,17 +328,17 @@ export function BhxhOneTimePage() {
                     </div>
 
                     <div className="lg:col-span-3">
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                      <label className="block text-xs font-medium text-slate-600 mb-1.5 sm:mb-1">
                         {tr('Đến tháng / năm', 'End Month / Year')}
                       </label>
-                      <div className="grid grid-cols-2 gap-1.5">
+                      <div className="grid grid-cols-2 gap-2.5 sm:gap-1.5">
                         <select
                           aria-label={tr(`Tháng kết thúc giai đoạn ${index + 1}`, `End month period ${index + 1}`)}
                           value={p.endMonth}
                           onChange={(e) =>
                             updatePeriod(p.id, { endMonth: Number(e.target.value) })
                           }
-                          className="h-10 rounded-lg border border-slate-300 bg-white px-2 text-sm font-mono tabular-nums text-slate-900"
+                          className="min-h-[48px] min-w-[44px] sm:min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 sm:px-2.5 py-2.5 sm:py-2 text-sm font-mono tabular-nums text-slate-900"
                         >
                           {MONTHS.map((m) => (
                             <option key={m} value={m}>
@@ -352,7 +352,7 @@ export function BhxhOneTimePage() {
                           onChange={(e) =>
                             updatePeriod(p.id, { endYear: Number(e.target.value) })
                           }
-                          className="h-10 rounded-lg border border-slate-300 bg-white px-2 text-sm font-mono tabular-nums text-slate-900"
+                          className="min-h-[48px] min-w-[44px] sm:min-h-[42px] rounded-lg border border-slate-300 bg-white px-3 sm:px-2.5 py-2.5 sm:py-2 text-sm font-mono tabular-nums text-slate-900"
                         >
                           {YEARS.map((y) => (
                             <option key={y} value={y}>
@@ -364,29 +364,31 @@ export function BhxhOneTimePage() {
                     </div>
 
                     <div className="lg:col-span-4">
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                      <label className="block text-xs font-medium text-slate-600 mb-1.5 sm:mb-1">
                         {tr('Mức lương đóng BHXH (VNĐ/tháng)', 'Monthly BHXH Salary Base (VND)')}
                       </label>
                       <input
                         type="text"
                         inputMode="numeric"
+                        enterKeyHint="done"
                         aria-label={tr(`Mức lương đóng BHXH giai đoạn ${index + 1}`, `BHXH salary period ${index + 1}`)}
                         value={formatCurrencyInputDisplay(p.monthlySalary)}
                         onChange={(e) =>
                           updatePeriod(p.id, { monthlySalary: parseVndInput(e.target.value) })
                         }
                         placeholder={tr('Ví dụ: 8.000.000', 'e.g. 8.000.000')}
-                        className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                        className="min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                       />
                     </div>
 
                     <div className="lg:col-span-2">
-                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                      <label className="block text-xs font-medium text-slate-600 mb-1.5 sm:mb-1">
                         {tr('Hệ số trượt giá', 'Inflation Factor')}
                       </label>
                       <input
                         type="text"
                         inputMode="decimal"
+                        enterKeyHint="done"
                         aria-label={tr(`Hệ số trượt giá giai đoạn ${index + 1}`, `Adjustment factor period ${index + 1}`)}
                         defaultValue={formatVnDecimal(p.adjustmentFactor, 2)}
                         key={`${p.id}-${p.adjustmentFactor}`}
@@ -394,7 +396,7 @@ export function BhxhOneTimePage() {
                           const parsed = parseVnDecimalInput(e.target.value);
                           updatePeriod(p.id, { adjustmentFactor: parsed > 0 ? parsed : 1 });
                         }}
-                        className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                        className="min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                       />
                     </div>
                   </div>

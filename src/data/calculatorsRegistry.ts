@@ -1,11 +1,18 @@
 import { CALCULATORS_PART_1 } from './calculatorsMetaPart1';
 import { CALCULATORS_PART_2 } from './calculatorsMetaPart2';
+import { CALCULATORS_PART_3 } from './calculatorsMetaPart3';
 import { HOME_META, SILOS, type CalculatorMeta, type SiloId } from './silos';
 
 export { HOME_META, SILOS };
 export type { CalculatorMeta, SiloId };
 
-export const ALL_CALCULATORS: CalculatorMeta[] = [...CALCULATORS_PART_1, ...CALCULATORS_PART_2];
+export const SITE_DOMAIN = 'https://tinhnhanhvn.com';
+
+export const ALL_CALCULATORS: CalculatorMeta[] = [
+  ...CALCULATORS_PART_1,
+  ...CALCULATORS_PART_2,
+  ...CALCULATORS_PART_3,
+];
 
 export const CALCULATOR_BY_SLUG: Record<string, CalculatorMeta> = Object.fromEntries(
   ALL_CALCULATORS.map((item) => [item.slug, item])

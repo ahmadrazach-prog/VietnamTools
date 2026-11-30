@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
+import { CalculatorShareProvider } from '../context/CalculatorShareContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getRelatedCalculators, type CalculatorMeta } from '../data/calculatorsRegistry';
 import {
@@ -8,6 +9,7 @@ import {
   getLocalizedSiloById,
 } from '../i18n/translations';
 import { AppLink } from '../router/RouterContext';
+import { SocialShare } from './SocialShare';
 
 interface CalculatorPageLayoutProps {
   meta: CalculatorMeta;
@@ -31,11 +33,18 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
         aria-label={lang === 'en' ? 'Breadcrumb' : 'Đường dẫn'}
         className="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-slate-500"
       >
-        <AppLink to="/" className="hover:text-slate-900 transition-colors">
+        <AppLink
+          to="/"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-slate-900 transition-colors"
+        >
           {t.breadcrumbHome}
         </AppLink>
         <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-        <AppLink to="/" hash={`silo-${silo.id}`} className="hover:text-slate-900 transition-colors">
+        <AppLink
+          to="/"
+          hash={`silo-${silo.id}`}
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-slate-900 transition-colors"
+        >
           {silo.name}
         </AppLink>
         <ChevronRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
@@ -53,8 +62,11 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
         <p className="mt-2 text-xs font-medium text-emerald-700">{localizedMeta.regulationNote}</p>
       </header>
 
-      {/* Interactive Calculator Workspace */}
-      <div>{children}</div>
+      {/* Interactive Calculator Workspace + Social Share */}
+      <CalculatorShareProvider>
+        <div>{children}</div>
+        <SocialShare meta={meta} />
+      </CalculatorShareProvider>
 
       {/* SEO Content Blocks Below Calculator Widget */}
       <div className="mt-14 space-y-12 border-t border-slate-200 pt-10">
@@ -117,7 +129,7 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
                   {example.relatedLink && (
                     <AppLink
                       to={example.relatedLink.slug}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline"
+                      className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 py-2 sm:py-0 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline"
                     >
                       <span>{example.relatedLink.label}</span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -143,7 +155,7 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
                     type="button"
                     onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                    className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
                   >
                     <span className="text-sm font-semibold text-slate-900">{faq.question}</span>
                     <ChevronDown

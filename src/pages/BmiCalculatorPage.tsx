@@ -179,17 +179,18 @@ export function BmiCalculatorPage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Left Inputs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
             {/* Height */}
             <div>
               <div className="flex items-center justify-between gap-3">
                 <label htmlFor="bmi-height" className="text-sm font-medium text-slate-800">
                   {tr('Chiều cao (cm)', 'Height (cm)')}
                 </label>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <input
                     id="bmi-height"
                     type="number"
+                    inputMode="decimal"
                     min={100}
                     max={230}
                     step={0.5}
@@ -197,7 +198,7 @@ export function BmiCalculatorPage() {
                     onChange={(e) =>
                       setHeightCm(Math.max(100, Math.min(230, parseVnDecimalInput(e.target.value) || 100)))
                     }
-                    className="h-9 w-24 rounded-lg border border-slate-300 bg-white px-2.5 text-right font-mono text-sm font-bold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="min-h-[48px] sm:min-h-[42px] w-24 rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-right font-mono text-sm font-bold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                   <span className="text-xs font-medium text-slate-500">cm</span>
                 </div>
@@ -210,7 +211,7 @@ export function BmiCalculatorPage() {
                 step={1}
                 value={Math.max(130, Math.min(210, heightCm))}
                 onChange={(e) => setHeightCm(Number(e.target.value))}
-                className="mt-2 w-full accent-emerald-600"
+                className="min-h-[44px] my-1.5 sm:my-1 w-full accent-emerald-600"
               />
               <div className="flex justify-between font-mono text-[11px] text-slate-400">
                 <span>130 cm</span>
@@ -225,10 +226,11 @@ export function BmiCalculatorPage() {
                 <label htmlFor="bmi-weight" className="text-sm font-medium text-slate-800">
                   {tr('Cân nặng (kg)', 'Weight (kg)')}
                 </label>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <input
                     id="bmi-weight"
                     type="number"
+                    inputMode="decimal"
                     min={25}
                     max={200}
                     step={0.5}
@@ -236,7 +238,7 @@ export function BmiCalculatorPage() {
                     onChange={(e) =>
                       setWeightKg(Math.max(25, Math.min(200, parseVnDecimalInput(e.target.value) || 25)))
                     }
-                    className="h-9 w-24 rounded-lg border border-slate-300 bg-white px-2.5 text-right font-mono text-sm font-bold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                    className="min-h-[48px] sm:min-h-[42px] w-24 rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-right font-mono text-sm font-bold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                   />
                   <span className="text-xs font-medium text-slate-500">kg</span>
                 </div>
@@ -249,7 +251,7 @@ export function BmiCalculatorPage() {
                 step={0.5}
                 value={Math.max(35, Math.min(140, weightKg))}
                 onChange={(e) => setWeightKg(Number(e.target.value))}
-                className="mt-2 w-full accent-blue-600"
+                className="min-h-[44px] my-1.5 sm:my-1 w-full accent-blue-600"
               />
               <div className="flex justify-between font-mono text-[11px] text-slate-400">
                 <span>35 kg</span>
@@ -259,16 +261,16 @@ export function BmiCalculatorPage() {
             </div>
 
             {/* Optional Age & Gender Context */}
-            <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-4">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-2 border-t border-slate-100 pt-5 sm:pt-4">
               <div>
-                <span className="block text-xs font-semibold text-slate-700 mb-1.5">
+                <span className="block text-xs font-semibold text-slate-700 mb-2 sm:mb-1.5">
                   {tr('Giới tính (tham khảo vòng eo)', 'Gender (Waist Reference)')}
                 </span>
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+                <div className="grid grid-cols-2 gap-1.5 sm:gap-1 rounded-lg bg-slate-100 p-1.5 sm:p-1">
                   <button
                     type="button"
                     onClick={() => setGender('male')}
-                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] rounded-md py-2.5 sm:py-1.5 text-xs font-semibold transition-colors ${
                       gender === 'male' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                     }`}
                   >
@@ -277,7 +279,7 @@ export function BmiCalculatorPage() {
                   <button
                     type="button"
                     onClick={() => setGender('female')}
-                    className={`rounded-md py-1.5 text-xs font-semibold transition-colors ${
+                    className={`min-h-[44px] min-w-[44px] sm:min-h-[38px] rounded-md py-2.5 sm:py-1.5 text-xs font-semibold transition-colors ${
                       gender === 'female' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'
                     }`}
                   >
@@ -293,11 +295,13 @@ export function BmiCalculatorPage() {
                 <input
                   id="bmi-age"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
                   min={18}
                   max={100}
                   value={age}
                   onChange={(e) => setAge(Math.max(18, Math.min(100, Number(e.target.value) || 18)))}
-                  className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none"
                 />
               </div>
             </div>

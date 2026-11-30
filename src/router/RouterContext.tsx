@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { useLanguage } from '../context/LanguageContext';
 import { buildRouteSeoData, normalizePathname } from '../data/calculatorsRegistry';
 import { getLocalizedCalculatorMeta } from '../i18n/translations';
+import { recordRecentCalculatorVisit } from '../utils/recentCalculators';
 
 interface RouterContextValue {
   pathname: string;
@@ -61,6 +62,11 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    recordRecentCalculatorVisit(pathname);
+  }, [pathname]);
 
   // Sync document head SEO metadata & JSON-LD during SPA navigation
   useEffect(() => {

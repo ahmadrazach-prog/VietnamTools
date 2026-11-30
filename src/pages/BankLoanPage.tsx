@@ -163,16 +163,16 @@ export function BankLoanPage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Inputs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
             <div>
               <span className="block text-xs font-semibold text-slate-600 mb-2">
                 {tr('Hình thức tính lãi vay', 'Interest Calculation Method')}
               </span>
-              <div className="grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1">
+              <div className="grid grid-cols-2 gap-1.5 sm:gap-1 rounded-lg bg-slate-100 p-1.5 sm:p-1">
                 <button
                   type="button"
                   onClick={() => setMethod('reducing_balance')}
-                  className={`rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`min-h-[44px] min-w-[44px] rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                     method === 'reducing_balance'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -183,7 +183,7 @@ export function BankLoanPage() {
                 <button
                   type="button"
                   onClick={() => setMethod('flat_rate')}
-                  className={`rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
+                  className={`min-h-[44px] min-w-[44px] rounded-md px-3 py-2.5 text-sm font-semibold transition-colors whitespace-nowrap ${
                     method === 'flat_rate'
                       ? 'bg-white text-slate-900 shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
@@ -203,22 +203,24 @@ export function BankLoanPage() {
               showPresets
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="loan-term" className="block text-sm font-medium text-slate-800">
                   {tr('Thời hạn vay', 'Loan Term')}
                 </label>
-                <div className="mt-1.5 flex rounded-lg border border-slate-300 bg-white overflow-hidden focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/20">
+                <div className="mt-2 sm:mt-1.5 flex rounded-lg border border-slate-300 bg-white overflow-hidden focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/20">
                   <input
                     id="loan-term"
                     type="number"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
                     min={1}
                     max={termUnit === 'years' ? 35 : 420}
                     value={termValue}
                     onChange={(e) =>
                       setTermValue(Math.max(1, Number.parseInt(e.target.value, 10) || 1))
                     }
-                    className="h-10 w-full px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:outline-none"
+                    className="min-h-[48px] sm:min-h-[42px] w-full px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:outline-none"
                   />
                   <select
                     aria-label={tr('Đơn vị thời hạn vay', 'Loan term unit')}
@@ -232,7 +234,7 @@ export function BankLoanPage() {
                       }
                       setTermUnit(nextUnit);
                     }}
-                    className="border-l border-slate-200 bg-slate-50 px-2 text-xs font-semibold text-slate-700 focus:outline-none"
+                    className="min-h-[48px] min-w-[44px] sm:min-h-[42px] border-l border-slate-200 bg-slate-50 px-3 sm:px-2.5 py-2.5 sm:py-2 text-xs font-semibold text-slate-700 focus:outline-none"
                   >
                     <option value="months">{tr('Tháng', 'Months')}</option>
                     <option value="years">{tr('Năm', 'Years')}</option>
@@ -244,7 +246,7 @@ export function BankLoanPage() {
                 <label htmlFor="loan-rate" className="block text-sm font-medium text-slate-800">
                   {tr('Lãi suất (%/năm)', 'Annual Rate (%/yr)')}
                 </label>
-                <div className="relative mt-1.5">
+                <div className="relative mt-2 sm:mt-1.5">
                   <input
                     id="loan-rate"
                     type="text"
@@ -252,7 +254,7 @@ export function BankLoanPage() {
                     value={annualRateText}
                     onChange={(e) => setAnnualRateText(e.target.value)}
                     placeholder="8,5"
-                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 pr-10 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 pr-12 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                   />
                   <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-slate-500">
                     {tr('%/năm', '%/yr')}
@@ -267,6 +269,8 @@ export function BankLoanPage() {
                 <input
                   id="loan-promo"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
                   min={0}
                   max={Math.min(60, termMonths)}
                   value={promoZeroMonths}
@@ -275,7 +279,7 @@ export function BankLoanPage() {
                       Math.max(0, Math.min(termMonths, Number.parseInt(e.target.value, 10) || 0))
                     )
                   }
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                 />
               </div>
             </div>
@@ -377,7 +381,7 @@ export function BankLoanPage() {
             <button
               type="button"
               onClick={() => setShowAllSchedule((s) => !s)}
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+              className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[38px] items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 sm:py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
             >
               {showAllSchedule
                 ? tr('Thu gọn (24 tháng đầu)', 'Show First 24 Months')

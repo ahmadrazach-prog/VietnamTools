@@ -152,7 +152,7 @@ export function CompoundInterestPage() {
 
         <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
           {/* Inputs */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-5">
             <VnCurrencyInput
               id="compound-initial"
               label={tr('Số tiền vốn ban đầu', 'Initial Principal')}
@@ -176,12 +176,12 @@ export function CompoundInterestPage() {
               showPresets
             />
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-5 sm:gap-4 sm:grid-cols-3">
               <div>
                 <label htmlFor="compound-rate" className="block text-sm font-medium text-slate-800">
                   {tr('Lãi suất kỳ vọng (%/năm)', 'Expected Return (%/yr)')}
                 </label>
-                <div className="relative mt-1.5">
+                <div className="relative mt-2 sm:mt-1.5">
                   <input
                     id="compound-rate"
                     type="text"
@@ -189,7 +189,7 @@ export function CompoundInterestPage() {
                     value={annualRateText}
                     onChange={(e) => setAnnualRateText(e.target.value)}
                     placeholder="9,5"
-                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 pr-10 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                    className="min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 pr-12 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                   />
                   <span className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-xs text-slate-500">
                     {tr('%/năm', '%/yr')}
@@ -204,13 +204,15 @@ export function CompoundInterestPage() {
                 <input
                   id="compound-years"
                   type="number"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
                   min={1}
                   max={50}
                   value={years}
                   onChange={(e) =>
                     setYears(Math.max(1, Math.min(50, Number.parseInt(e.target.value, 10) || 1)))
                   }
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 sm:py-2 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                 />
               </div>
 
@@ -222,7 +224,7 @@ export function CompoundInterestPage() {
                   id="compound-freq"
                   value={frequency}
                   onChange={(e) => setFrequency(e.target.value as CompoundFrequency)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
+                  className="mt-2 sm:mt-1.5 min-h-[48px] sm:min-h-[42px] w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 sm:py-2 text-xs font-medium text-slate-900 focus:border-blue-600 focus:outline-none"
                 >
                   {(Object.keys(COMPOUND_FREQUENCY_MAP) as CompoundFrequency[]).map((k) => (
                     <option key={k} value={k}>
