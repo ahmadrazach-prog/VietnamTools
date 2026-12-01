@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
 import { ALL_ROUTES, buildRouteSeoData } from '../src/data/calculatorsRegistry.ts';
+import { getRouteSeoConfig } from '../src/seo/seoConfig.ts';
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -110,13 +111,13 @@ function generateSitemapXml(baseUrl: string): string {
   const cleanBase = baseUrl.replace(/\/+$/, '');
   const urls = ALL_ROUTES.map((route) => {
     const loc = route === '/' ? `${cleanBase}/` : `${cleanBase}${route}`;
-    const priority = route === '/' ? '1.0' : '0.9';
+    const routeSeo = getRouteSeoConfig(route);
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,
       `    <lastmod>${today}</lastmod>`,
-      '    <changefreq>monthly</changefreq>',
-      `    <priority>${priority}</priority>`,
+      `    <changefreq>${routeSeo.changefreq}</changefreq>`,
+      `    <priority>${routeSeo.priority}</priority>`,
       '  </url>',
     ].join('\n');
   }).join('\n');

@@ -9,6 +9,7 @@ import {
   getLocalizedSiloById,
 } from '../i18n/translations';
 import { AppLink } from '../router/RouterContext';
+import { AdSlot } from './AdSlot';
 import { SocialShare } from './SocialShare';
 
 interface CalculatorPageLayoutProps {
@@ -62,123 +63,198 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
         <p className="mt-2 text-xs font-medium text-emerald-700">{localizedMeta.regulationNote}</p>
       </header>
 
-      {/* Interactive Calculator Workspace + Social Share */}
+      {/* Interactive Calculator Workspace + Breakdown + Social Share (Zero ads inside interactive controls) */}
       <CalculatorShareProvider>
         <div>{children}</div>
         <SocialShare meta={meta} />
       </CalculatorShareProvider>
 
-      {/* SEO Content Blocks Below Calculator Widget */}
-      <div className="mt-14 space-y-12 border-t border-slate-200 pt-10">
-        {/* 1. Formula & 2026 Statutory Rules */}
-        <section aria-labelledby="sec-formula-2026">
-          <h2 id="sec-formula-2026" className="text-xl font-bold text-slate-900">
-            {t.sectionFormula2026}
-          </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {localizedMeta.formulaPoints.map((point, index) => (
-              <div
-                key={point.label}
-                className="rounded-xl border border-slate-200 bg-white p-5"
-              >
-                <h3 className="text-sm font-bold text-slate-900">
-                  {String(index + 1).padStart(2, '0')}. {point.label}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{point.detail}</p>
-              </div>
-            ))}
-          </div>
+      {/* Slot A: Post-Result / Below Breakdown (Zero-CLS responsive display) */}
+      <AdSlot
+        slotId="calc-post-result"
+        format="auto"
+        minHeightClassName="min-h-[100px] sm:min-h-[250px]"
+        className="my-8"
+      />
 
-          {localizedMeta.legalNotes.length > 0 && (
-            <div className="mt-4 rounded-xl border border-slate-200 bg-slate-100/70 p-5 space-y-2">
-              <h3 className="text-xs font-bold text-slate-800">{t.sectionPracticalNotes}</h3>
-              <ul className="space-y-1.5 text-sm leading-relaxed text-slate-700 list-disc pl-5">
-                {localizedMeta.legalNotes.map((note, idx) => (
-                  <li key={idx}>{note}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-
-        {/* 2. 3 Worked Examples */}
-        <section aria-labelledby="sec-worked-examples">
-          <h2 id="sec-worked-examples" className="text-xl font-bold text-slate-900">
-            {t.sectionWorkedExamples}
-          </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {localizedMeta.workedExamples.map((example) => (
-              <article
-                key={example.title}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
-              >
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 leading-snug">
-                    {example.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{example.scenario}</p>
-                  <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
-                    {example.calculationSummary}
-                  </p>
-                </div>
-
-                <div className="mt-4 border-t border-slate-100 pt-3 space-y-2.5">
-                  <p className="text-xs font-semibold text-emerald-700 leading-relaxed">
-                    {example.resultHighlight}
-                  </p>
-                  {example.relatedLink && (
-                    <AppLink
-                      to={example.relatedLink.slug}
-                      className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 py-2 sm:py-0 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline"
-                    >
-                      <span>{example.relatedLink.label}</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                    </AppLink>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. FAQ Accordion */}
-        <section aria-labelledby="sec-faq">
-          <h2 id="sec-faq" className="text-xl font-bold text-slate-900">
-            {t.sectionFaq}
-          </h2>
-          <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
-            {localizedMeta.faqs.map((faq, idx) => {
-              const isOpen = openFaqIndex === idx;
-              return (
-                <div key={faq.question}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+      {/* SEO Content Blocks + Desktop Sticky Sidebar */}
+      <div className="mt-10 border-t border-slate-200 pt-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+          {/* Main Editorial Column */}
+          <div className="lg:col-span-8 space-y-12 min-w-0">
+            {/* 1. Formula & 2026 Statutory Rules */}
+            <section id="sec-formula-2026" aria-labelledby="sec-formula-2026-heading" className="scroll-mt-24">
+              <h2 id="sec-formula-2026-heading" className="text-xl font-bold text-slate-900">
+                {t.sectionFormula2026}
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {localizedMeta.formulaPoints.map((point, index) => (
+                  <div
+                    key={point.label}
+                    className="rounded-xl border border-slate-200 bg-white p-5"
                   >
-                    <span className="text-sm font-semibold text-slate-900">{faq.question}</span>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-150 ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-4 text-sm leading-relaxed text-slate-600">
-                      {faq.answer}
-                    </div>
-                  )}
+                    <h3 className="text-sm font-bold text-slate-900">
+                      {String(index + 1).padStart(2, '0')}. {point.label}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{point.detail}</p>
+                  </div>
+                ))}
+              </div>
+
+              {localizedMeta.legalNotes.length > 0 && (
+                <div className="mt-4 rounded-xl border border-slate-200 bg-slate-100/70 p-5 space-y-2">
+                  <h3 className="text-xs font-bold text-slate-800">{t.sectionPracticalNotes}</h3>
+                  <ul className="space-y-1.5 text-sm leading-relaxed text-slate-700 list-disc pl-5">
+                    {localizedMeta.legalNotes.map((note, idx) => (
+                      <li key={idx}>{note}</li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+              )}
+            </section>
+
+            {/* 2. 3 Worked Examples */}
+            <section id="sec-worked-examples" aria-labelledby="sec-worked-examples-heading" className="scroll-mt-24">
+              <h2 id="sec-worked-examples-heading" className="text-xl font-bold text-slate-900">
+                {t.sectionWorkedExamples}
+              </h2>
+              <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {localizedMeta.workedExamples.map((example) => (
+                  <article
+                    key={example.title}
+                    className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+                  >
+                    <div>
+                      <h3 className="text-sm font-bold text-slate-900 leading-snug">
+                        {example.title}
+                      </h3>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                        {example.scenario}
+                      </p>
+                      <p className="mt-2.5 text-xs leading-relaxed text-slate-700">
+                        {example.calculationSummary}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 border-t border-slate-100 pt-3 space-y-2.5">
+                      <p className="text-xs font-semibold text-emerald-700 leading-relaxed">
+                        {example.resultHighlight}
+                      </p>
+                      {example.relatedLink && (
+                        <AppLink
+                          to={example.relatedLink.slug}
+                          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 py-2 sm:py-0 text-xs font-semibold text-blue-700 hover:text-blue-800 hover:underline"
+                        >
+                          <span>{example.relatedLink.label}</span>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </AppLink>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            {/* Slot B: Mid-Article (Between Worked Examples & FAQ Accordion) */}
+            <AdSlot
+              slotId="calc-mid-article"
+              format="rectangle"
+              minHeightClassName="min-h-[100px] sm:min-h-[250px]"
+              className="my-8"
+            />
+
+            {/* 3. FAQ Accordion */}
+            <section id="sec-faq" aria-labelledby="sec-faq-heading" className="scroll-mt-24">
+              <h2 id="sec-faq-heading" className="text-xl font-bold text-slate-900">
+                {t.sectionFaq}
+              </h2>
+              <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+                {localizedMeta.faqs.map((faq, idx) => {
+                  const isOpen = openFaqIndex === idx;
+                  return (
+                    <div key={faq.question}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-4 text-left hover:bg-slate-50/70 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600"
+                      >
+                        <span className="text-sm font-semibold text-slate-900">{faq.question}</span>
+                        <ChevronDown
+                          className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-150 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </button>
+                      {isOpen && (
+                        <div className="px-5 pb-4 text-sm leading-relaxed text-slate-600">
+                          {faq.answer}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
           </div>
-        </section>
+
+          {/* Slot C: Desktop Sticky Sidebar (lg+) */}
+          <aside
+            aria-label={lang === 'en' ? 'Page navigation and sponsorship' : 'Mục lục và quảng cáo'}
+            className="hidden lg:block lg:col-span-4 lg:sticky lg:top-24 space-y-6"
+          >
+            <div className="rounded-xl border border-slate-200 bg-white p-5">
+              <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
+                {lang === 'en' ? 'On This Page' : 'Mục lục hướng dẫn'}
+              </p>
+              <nav className="mt-3 flex flex-col space-y-1.5 text-sm">
+                <a
+                  href="#sec-formula-2026"
+                  className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
+                >
+                  {t.sectionFormula2026}
+                </a>
+                <a
+                  href="#sec-worked-examples"
+                  className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
+                >
+                  {t.sectionWorkedExamples}
+                </a>
+                <a
+                  href="#sec-faq"
+                  className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
+                >
+                  {t.sectionFaq}
+                </a>
+                <a
+                  href="#sec-related-tools"
+                  className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
+                >
+                  {t.sectionRelatedTools}
+                </a>
+              </nav>
+            </div>
+
+            <AdSlot
+              slotId="calc-sidebar-sticky"
+              format="vertical"
+              minHeightClassName="min-h-[250px]"
+            />
+          </aside>
+        </div>
+
+        {/* Slot D: Pre-Footer (Above Related Tools & Global Footer) */}
+        <AdSlot
+          slotId="calc-pre-footer"
+          format="horizontal"
+          minHeightClassName="min-h-[100px] sm:min-h-[90px]"
+          className="my-8"
+        />
 
         {/* 4. Related Calculators */}
-        <section aria-labelledby="sec-related-tools">
-          <h2 id="sec-related-tools" className="text-xl font-bold text-slate-900">
+        <section id="sec-related-tools" aria-labelledby="sec-related-tools-heading" className="scroll-mt-24 pt-2">
+          <h2 id="sec-related-tools-heading" className="text-xl font-bold text-slate-900">
             {t.sectionRelatedTools}
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

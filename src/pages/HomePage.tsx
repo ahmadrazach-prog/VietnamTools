@@ -9,6 +9,7 @@ import {
   getLocalizedHomeFaqs,
   getLocalizedSilos,
 } from '../i18n/translations';
+import { AdSlot } from '../components/AdSlot';
 import { AppLink } from '../router/RouterContext';
 import { searchCalculators } from '../utils/calculatorSearch';
 import {
@@ -281,55 +282,80 @@ export function HomePage() {
         </div>
       ) : (
         <div className="mt-10 space-y-12">
-          {visibleSilos.map(({ silo, items }, siloIdx) => (
-            <section
-              key={silo.id}
-              id={`silo-${silo.id}`}
-              className="scroll-mt-24"
-              aria-labelledby={`heading-${silo.id}`}
-            >
-              <div className="flex flex-col gap-1 border-b border-slate-200 pb-3 sm:flex-row sm:items-baseline sm:justify-between">
-                <div>
-                  <h2 id={`heading-${silo.id}`} className="text-xl font-bold text-slate-900">
-                    {String(siloIdx + 1).padStart(2, '0')}. {silo.name}
-                  </h2>
-                  <p className="mt-1 text-sm text-slate-600">{silo.description}</p>
-                </div>
-                <span className="text-xs font-medium text-slate-500 shrink-0">
-                  {silo.regulationTag}
-                </span>
-              </div>
+          {visibleSilos.map(({ silo, items }, siloIdx) => {
+            const showHomeAd1 = visibleSilos.length >= 3 && siloIdx === 1;
+            const showHomeAd2 =
+              (visibleSilos.length >= 5 && siloIdx === 3) ||
+              (visibleSilos.length === 4 && siloIdx === 2);
 
-              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-                {items.map((calc) => (
-                  <AppLink
-                    key={calc.slug}
-                    to={calc.slug}
-                    className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-400 hover:bg-emerald-50/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                  >
+            return (
+              <React.Fragment key={silo.id}>
+                <section
+                  id={`silo-${silo.id}`}
+                  className="scroll-mt-24"
+                  aria-labelledby={`heading-${silo.id}`}
+                >
+                  <div className="flex flex-col gap-1 border-b border-slate-200 pb-3 sm:flex-row sm:items-baseline sm:justify-between">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
-                        {calc.shortTitle}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {calc.cardSummary}
-                      </p>
+                      <h2 id={`heading-${silo.id}`} className="text-xl font-bold text-slate-900">
+                        {String(siloIdx + 1).padStart(2, '0')}. {silo.name}
+                      </h2>
+                      <p className="mt-1 text-sm text-slate-600">{silo.description}</p>
                     </div>
+                    <span className="text-xs font-medium text-slate-500 shrink-0">
+                      {silo.regulationTag}
+                    </span>
+                  </div>
 
-                    <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
-                      <span className="truncate text-xs text-slate-500">
-                        {calc.regulationNote.split('·')[0].trim()}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 whitespace-nowrap shrink-0 group-hover:text-emerald-700">
-                        {t.homeCardCta}
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </AppLink>
-                ))}
-              </div>
-            </section>
-          ))}
+                  <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {items.map((calc) => (
+                      <AppLink
+                        key={calc.slug}
+                        to={calc.slug}
+                        className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-emerald-400 hover:bg-emerald-50/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                      >
+                        <div>
+                          <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug">
+                            {calc.shortTitle}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                            {calc.cardSummary}
+                          </p>
+                        </div>
+
+                        <div className="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-3.5">
+                          <span className="truncate text-xs text-slate-500">
+                            {calc.regulationNote.split('·')[0].trim()}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 whitespace-nowrap shrink-0 group-hover:text-emerald-700">
+                            {t.homeCardCta}
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </span>
+                        </div>
+                      </AppLink>
+                    ))}
+                  </div>
+                </section>
+
+                {showHomeAd1 && (
+                  <AdSlot
+                    slotId="home-silo-1"
+                    format="auto"
+                    minHeightClassName="min-h-[100px] sm:min-h-[250px]"
+                    className="my-8"
+                  />
+                )}
+                {showHomeAd2 && (
+                  <AdSlot
+                    slotId="home-silo-2"
+                    format="auto"
+                    minHeightClassName="min-h-[100px] sm:min-h-[250px]"
+                    className="my-8"
+                  />
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
       )}
 

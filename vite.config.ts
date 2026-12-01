@@ -2,13 +2,28 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
 
-export default defineConfig(() => {
+const ADSENSE_CLIENT_PATTERN = /^ca-pub-\d{10,20}$/i;
+
+export default defineConfig(({mode}) => {
+  const env = loadEnv(mode, process.cwd(), '');
+  const rawAdSenseClient = (process.env.VITE_ADSENSE_CLIENT || env.VITE_ADSENSE_CLIENT || '').trim();
+  const validAdSenseClient = ADSENSE_CLIENT_PATTERN.test(rawAdSenseClient) ? rawAdSenseClient : '';
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'inject-adsense-script',
+        transformIndexHtml(html: string): string {
+          const scriptTag = validAdSenseClient
+            ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${validAdSenseClient}" crossorigin="anonymous"></script>`
+            : '';
+          return html.replace('<!-- ADSENSE_SCRIPT_PLACEHOLDER -->', scriptTag);
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

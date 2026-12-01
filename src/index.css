@@ -35,9 +35,11 @@ label {
 /* Mobile-first form legibility (prevents iOS Safari auto-zoom on inputs < 16px) */
 @media (max-width: 639px) {
   main input[type="text"],
+  main input[type="email"],
   main input[type="number"],
   main input[type="date"],
   main input[type="search"],
+  main textarea,
   main select {
     font-size: 16px;
   }
@@ -235,20 +237,24 @@ html.dark main .hover\:text-slate-900:hover {
 
 /* Form inputs & selects inside dark mode */
 html.dark main input[type="text"],
+html.dark main input[type="email"],
 html.dark main input[type="number"],
 html.dark main input[type="date"],
 html.dark main input[type="search"],
+html.dark main textarea,
 html.dark main select {
   background-color: #1e293b;
   border-color: #334155;
   color: #f8fafc;
 }
 
-html.dark main input::placeholder {
+html.dark main input::placeholder,
+html.dark main textarea::placeholder {
   color: #64748b;
 }
 
 html.dark main input:disabled,
+html.dark main textarea:disabled,
 html.dark main select:disabled {
   background-color: #0f172a;
   color: #64748b;

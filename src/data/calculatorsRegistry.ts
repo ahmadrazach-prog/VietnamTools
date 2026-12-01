@@ -23,7 +23,18 @@ export const CALCULATOR_BY_SLUG: Record<string, CalculatorMeta> = Object.fromEnt
   ALL_CALCULATORS.map((item) => [item.slug, item])
 );
 
-export const ALL_ROUTES: string[] = ['/', ...ALL_CALCULATORS.map((c) => c.slug)];
+export const TRUST_ROUTES: string[] = [
+  '/gioi-thieu/',
+  '/chinh-sach-bao-mat/',
+  '/dieu-khoan-su-dung/',
+  '/lien-he/',
+];
+
+export const ALL_ROUTES: string[] = [
+  '/',
+  ...ALL_CALCULATORS.map((c) => c.slug),
+  ...TRUST_ROUTES,
+];
 
 export function normalizePathname(pathname: string): string {
   if (!pathname || pathname === '/') return '/';

@@ -27,6 +27,12 @@ import { SavingsInterestPage } from './pages/SavingsInterestPage';
 import { ShopeeFeePage } from './pages/ShopeeFeePage';
 import { ThptScorePage } from './pages/ThptScorePage';
 import { TikTokFeePage } from './pages/TikTokFeePage';
+import {
+  AboutPage,
+  ContactPage,
+  PrivacyPolicyPage,
+  TermsOfUsePage,
+} from './pages/TrustPages';
 import { VietQrPage } from './pages/VietQrPage';
 import { RouterProvider, useRouter } from './router/RouterContext';
 
@@ -77,6 +83,14 @@ export function RouteView() {
       return <DiscountCalcPage />;
     case '/tao-ma-qr-ngan-hang/':
       return <VietQrPage />;
+    case '/gioi-thieu/':
+      return <AboutPage />;
+    case '/chinh-sach-bao-mat/':
+      return <PrivacyPolicyPage />;
+    case '/dieu-khoan-su-dung/':
+      return <TermsOfUsePage />;
+    case '/lien-he/':
+      return <ContactPage />;
     default:
       return <HomePage />;
   }

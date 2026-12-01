@@ -259,7 +259,38 @@ export function SiteLayout({ children }: SiteLayoutProps) {
             })}
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
+          {/* AdSense Policy & Trust Directory Links */}
+          <nav
+            aria-label={lang === 'en' ? 'Information and policies' : 'Thông tin và chính sách'}
+            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-slate-200 pt-6 text-sm font-medium text-slate-600 dark:border-slate-800 dark:text-slate-300"
+          >
+            <AppLink
+              to="/gioi-thieu/"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
+            >
+              {lang === 'en' ? 'About Us' : 'Giới thiệu'}
+            </AppLink>
+            <AppLink
+              to="/chinh-sach-bao-mat/"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
+            >
+              {lang === 'en' ? 'Privacy Policy' : 'Chính sách bảo mật'}
+            </AppLink>
+            <AppLink
+              to="/dieu-khoan-su-dung/"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
+            >
+              {lang === 'en' ? 'Terms of Use' : 'Điều khoản sử dụng'}
+            </AppLink>
+            <AppLink
+              to="/lien-he/"
+              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
+            >
+              {lang === 'en' ? 'Contact Us' : 'Liên hệ & Góp ý'}
+            </AppLink>
+          </nav>
+
+          <div className="mt-6 flex flex-col gap-4 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
             <div className="space-y-1">
               <p className="font-medium text-slate-700 dark:text-slate-200">{t.footerCopyright}</p>
               <p>{t.footerDisclaimer}</p>
