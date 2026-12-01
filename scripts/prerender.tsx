@@ -32,7 +32,9 @@ function injectHeadAndContent(template: string, pathname: string, baseUrl: strin
   const safeTitle = escapeHtmlText(seo.title);
   const safeAttrTitle = escapeHtmlAttr(seo.title);
   const safeAttrDesc = escapeHtmlAttr(seo.description);
+  const safeAttrKeywords = escapeHtmlAttr(seo.keywordsContent);
   const safeCanonical = escapeHtmlAttr(seo.canonicalUrl);
+  const safeOgType = escapeHtmlAttr(seo.ogType);
 
   const jsonLdBlocks = seo.jsonLdSchemas
     .map(
@@ -55,7 +57,11 @@ function injectHeadAndContent(template: string, pathname: string, baseUrl: strin
     `<meta name="description" content="${safeAttrDesc}" />`
   );
 
-  // Replace OG title & description
+  // Replace OG type, title & description
+  html = html.replace(
+    /<meta\s+property="og:type"[^>]*>/i,
+    `<meta property="og:type" content="${safeOgType}" />`
+  );
   html = html.replace(
     /<meta\s+property="og:title"[^>]*>/i,
     `<meta property="og:title" content="${safeAttrTitle}" />`
@@ -75,7 +81,8 @@ function injectHeadAndContent(template: string, pathname: string, baseUrl: strin
     `<meta name="twitter:description" content="${safeAttrDesc}" />`
   );
 
-  // Remove any previously injected canonical / og:url / JSON-LD before injecting fresh per-route head tags
+  // Remove any previously injected keywords / canonical / og:url / JSON-LD before injecting fresh per-route head tags
+  html = html.replace(/\s*<meta\s+name="keywords"[^>]*>\s*/gi, '\n');
   html = html.replace(/\s*<link\s+rel="canonical"[^>]*>\s*/gi, '\n');
   html = html.replace(/\s*<meta\s+property="og:url"[^>]*>\s*/gi, '\n');
   html = html.replace(
@@ -84,6 +91,7 @@ function injectHeadAndContent(template: string, pathname: string, baseUrl: strin
   );
 
   const extraHeadTags = [
+    `    <meta name="keywords" content="${safeAttrKeywords}" />`,
     `    <link rel="canonical" href="${safeCanonical}" />`,
     `    <meta property="og:url" content="${safeCanonical}" />`,
     jsonLdBlocks,

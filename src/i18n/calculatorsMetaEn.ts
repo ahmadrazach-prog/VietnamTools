@@ -1,6 +1,11 @@
 import type { CalculatorMeta } from '../data/silos';
 
-export type CalculatorMetaEnPatch = Omit<CalculatorMeta, 'slug' | 'siloId' | 'relatedSlugs'>;
+export type CalculatorMetaEnPatch = Omit<
+  CalculatorMeta,
+  'slug' | 'siloId' | 'relatedSlugs' | 'keywords'
+> & {
+  keywords?: string[];
+};
 
 export const CALCULATORS_META_EN: Record<string, CalculatorMetaEnPatch> = {
   '/tinh-luong-gross-sang-net/': {

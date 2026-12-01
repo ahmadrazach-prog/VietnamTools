@@ -1,7 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { buildRouteSeoData, normalizePathname } from '../data/calculatorsRegistry';
-import { getLocalizedCalculatorMeta } from '../i18n/translations';
 import { recordRecentCalculatorVisit } from '../utils/recentCalculators';
 
 interface RouterContextValue {
@@ -72,23 +71,10 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
   useEffect(() => {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
     const origin = window.location.origin;
-    const seo = buildRouteSeoData(pathname, origin);
-    const localizedCalc = pathname === '/' ? null : getLocalizedCalculatorMeta(pathname, lang);
-    const activeTitle =
-      lang === 'en'
-        ? localizedCalc
-          ? localizedCalc.seoTitle
-          : 'Tính Nhanh VN – Vietnam 2026 Salary, Tax, E-Commerce & Everyday Calculators'
-        : seo.title;
-    const activeDescription =
-      lang === 'en'
-        ? localizedCalc
-          ? localizedCalc.seoDescription
-          : '11 fast online calculators for Vietnam 2026: Gross-Net Salary, 5-Bracket PIT, Shopee & TikTok Shop Fees, Bank Loans, Compound Interest, BHXH 1-Time, EVN 5-Tier Electricity, Lunar Calendar, THPT Score, and Asia-Pacific BMI.'
-        : seo.description;
+    const seo = buildRouteSeoData(pathname, origin, lang);
 
     document.documentElement.lang = lang;
-    document.title = activeTitle;
+    document.title = seo.title;
 
     const upsertMeta = (selector: string, attr: 'name' | 'property', key: string, content: string) => {
       let el = document.head.querySelector(selector) as HTMLMetaElement | null;
@@ -100,12 +86,16 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
       el.content = content;
     };
 
-    upsertMeta('meta[name="description"]', 'name', 'description', activeDescription);
-    upsertMeta('meta[property="og:title"]', 'property', 'og:title', activeTitle);
-    upsertMeta('meta[property="og:description"]', 'property', 'og:description', activeDescription);
+    upsertMeta('meta[name="description"]', 'name', 'description', seo.description);
+    if (seo.keywordsContent) {
+      upsertMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywordsContent);
+    }
+    upsertMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
+    upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
+    upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', seo.canonicalUrl);
-    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', activeTitle);
-    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', activeDescription);
+    upsertMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+    upsertMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
 
     let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonical) {

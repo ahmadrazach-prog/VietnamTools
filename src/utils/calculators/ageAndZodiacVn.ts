@@ -1,4 +1,4 @@
-import { solarToLunar } from './lunarCalendar';
+import { convertSolarToLunarVietnam } from './lunarCalendar';
 
 export type GenderType = 'male' | 'female';
 
@@ -353,10 +353,14 @@ export function calculateAgeAndZodiacVn(input: AgeAndZodiacInput): AgeAndZodiacR
   const nextBirthdayIso = `${nextBdayYear}-${String(birth.month).padStart(2, '0')}-${String(nextBdayDay).padStart(2, '0')}`;
   const nextBdayDow = nextBdayDate.getUTCDay();
 
-  // Vietnamese Lunar calendar conversion (1900..2100 via solarToLunar)
+  // Vietnamese Lunar calendar conversion (1900..2100 via convertSolarToLunarVietnam)
   const clampedSolarYear = Math.max(1900, Math.min(2100, birth.year));
-  const lunarBirth = solarToLunar(birth.day, birth.month, clampedSolarYear);
-  const lunarRef = solarToLunar(ref.day, ref.month, Math.max(1900, Math.min(2100, ref.year)));
+  const lunarBirth = convertSolarToLunarVietnam(birth.day, birth.month, clampedSolarYear);
+  const lunarRef = convertSolarToLunarVietnam(
+    ref.day,
+    ref.month,
+    Math.max(1900, Math.min(2100, ref.year))
+  );
 
   const lunarBirthYear = lunarBirth.lunarYear;
   const tuoiMu = Math.max(1, lunarRef.lunarYear - lunarBirthYear + 1);
@@ -386,7 +390,7 @@ export function calculateAgeAndZodiacVn(input: AgeAndZodiacInput): AgeAndZodiacR
     westernZodiac: getWesternZodiac(birth.month, birth.day),
     lunarBirthYear,
     lunarBirthDateLabel,
-    canChiYear: lunarBirth.yearCanChi,
+    canChiYear: lunarBirth.canChiYear,
     conGiapVi: conGiap.vi,
     conGiapEn: conGiap.en,
     nguHanhElementVi: napAm.elementVi,

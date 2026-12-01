@@ -3,6 +3,7 @@ import { CALCULATORS_PART_2 } from './calculatorsMetaPart2';
 import { CALCULATORS_PART_3 } from './calculatorsMetaPart3';
 import { CALCULATORS_PART_4 } from './calculatorsMetaPart4';
 import { HOME_META, SILOS, type CalculatorMeta, type SiloId } from './silos';
+import { buildResolvedRouteSeo } from '../seo/seoConfig';
 
 export { HOME_META, SILOS };
 export type { CalculatorMeta, SiloId };
@@ -48,93 +49,14 @@ export function getSiloById(id: SiloId) {
   return SILOS.find((s) => s.id === id) ?? SILOS[0];
 }
 
-export function buildRouteSeoData(pathname: string, baseUrl: string) {
-  const normalized = normalizePathname(pathname);
-  const cleanBase = baseUrl.replace(/\/+$/, '');
-  const canonicalUrl = normalized === '/' ? `${cleanBase}/` : `${cleanBase}${normalized}`;
-  const calc = CALCULATOR_BY_SLUG[normalized];
-
-  if (!calc) {
-    const webAppSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'Tính Nhanh VN',
-      url: canonicalUrl,
-      inLanguage: 'vi',
-      applicationCategory: 'FinanceApplication',
-      operatingSystem: 'All',
-      description: HOME_META.seoDescription,
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'VND',
-      },
-    };
-
-    const faqSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: HOME_META.faqs.map((f) => ({
-        '@type': 'Question',
-        name: f.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: f.answer,
-        },
-      })),
-    };
-
-    return {
-      title: HOME_META.seoTitle,
-      description: HOME_META.seoDescription,
-      canonicalUrl,
-      jsonLdSchemas: [webAppSchema, faqSchema],
-    };
-  }
-
-  const appCategory =
-    calc.siloId === 'doi-song-hoc-tap' || calc.siloId === 'van-phong-tien-ich-so'
-      ? 'UtilitiesApplication'
-      : 'FinanceApplication';
-
-  const webAppSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: calc.title,
-    url: canonicalUrl,
-    inLanguage: 'vi',
-    applicationCategory: appCategory,
-    operatingSystem: 'All',
-    description: calc.seoDescription,
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'VND',
-    },
-    provider: {
-      '@type': 'Organization',
-      name: 'Tính Nhanh VN',
-      url: `${cleanBase}/`,
-    },
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: calc.faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer,
-      },
-    })),
-  };
-
+export function buildRouteSeoData(pathname: string, baseUrl: string, lang: 'vi' | 'en' = 'vi') {
+  const resolved = buildResolvedRouteSeo(pathname, baseUrl, lang);
   return {
-    title: calc.seoTitle,
-    description: calc.seoDescription,
-    canonicalUrl,
-    jsonLdSchemas: [webAppSchema, faqSchema],
+    title: resolved.title,
+    description: resolved.description,
+    keywordsContent: resolved.keywordsContent,
+    canonicalUrl: resolved.canonicalUrl,
+    ogType: resolved.ogType,
+    jsonLdSchemas: resolved.jsonLdSchemas,
   };
 }
