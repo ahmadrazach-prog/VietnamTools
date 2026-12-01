@@ -15,7 +15,7 @@ import { UI_TRANSLATIONS, getLocalizedAllCalculators } from '../i18n/translation
 import { AppLink } from '../router/RouterContext';
 import { getRouteSeoConfig } from '../seo/seoConfig';
 
-export const CONTACT_EMAIL = 'lienhe@tinhnhanhvn.com';
+export const CONTACT_EMAIL = 'support@swiftcalcvn.com';
 
 interface TrustPageShellProps {
   routePath: string;

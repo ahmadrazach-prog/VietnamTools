@@ -23,7 +23,7 @@ function resolveSiteBaseUrl(): string {
   if (envUrl && envUrl !== 'MY_APP_URL' && /^https?:\/\//i.test(envUrl)) {
     return envUrl.replace(/\/+$/, '');
   }
-  return 'https://tinhnhanhvn.com';
+  return 'https://swiftcalcvn.com';
 }
 
 function injectHeadAndContent(template: string, pathname: string, baseUrl: string): string {
