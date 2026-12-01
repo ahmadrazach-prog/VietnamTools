@@ -100,7 +100,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     navCloseMenu: 'Đóng menu',
     navQuick11Tools: 'Truy cập nhanh 20 công cụ',
     footerCopyright:
-      '© 2026 Tính Nhanh VN · Cổng 20 công cụ tính toán Tài chính, Thuế, BĐS, Ô tô, VietQR & Tiện ích chuẩn Việt Nam.',
+      '© 2026 Tính Nhanh VN (swiftcalcvn.com) · Cổng 20 công cụ tính toán Tài chính, Thuế, BĐS, Ô tô, VietQR & Tiện ích chuẩn Việt Nam.',
     footerDisclaimer: 'Số liệu mang tính tham khảo nhanh theo văn bản quy định cập nhật năm 2026.',
     footerLanguageLabel: 'Ngôn ngữ hiển thị',
     themeLabel: 'Giao diện',
@@ -173,7 +173,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     navCloseMenu: 'Close menu',
     navQuick11Tools: 'Quick access to all 20 tools',
     footerCopyright:
-      '© 2026 Tính Nhanh VN · 20 Vietnam Finance, Tax, Real Estate, E-Commerce, VietQR & Daily Tools.',
+      '© 2026 Tính Nhanh VN (swiftcalcvn.com) · 20 Vietnam Finance, Tax, Real Estate, E-Commerce, VietQR & Daily Tools.',
     footerDisclaimer: 'Estimates follow updated 2026 Vietnamese statutory rules and platform fee schedules.',
     footerLanguageLabel: 'Display language',
     themeLabel: 'Theme',

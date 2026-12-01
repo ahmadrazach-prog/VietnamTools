@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
+import { BRAND_EN_SUBTITLE } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import {
   UI_TRANSLATIONS,
@@ -7,6 +8,7 @@ import {
   getLocalizedSilos,
 } from '../i18n/translations';
 import { AppLink, useRouter } from '../router/RouterContext';
+import { Footer } from './Footer';
 import { HeaderGlobalSearch } from './HeaderGlobalSearch';
 
 interface LanguageToggleProps {
@@ -131,12 +133,19 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       {/* Top Bar: Wordmark — 4 single-line silo nav links — Global Search, Theme Toggle & Language Toggle */}
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-3 sm:gap-4 px-4 sm:px-6">
-          {/* Zone 1: Single-line Brand Wordmark */}
+          {/* Zone 1: Brand Wordmark (English mode adds bilingual SwiftCalc VN subtitle) */}
           <AppLink
             to="/"
-            className="inline-flex min-h-[44px] items-center text-lg font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 hover:text-emerald-700 transition-colors dark:text-slate-100 dark:hover:text-emerald-400"
+            className="inline-flex min-h-[44px] flex-col justify-center whitespace-nowrap shrink-0 text-slate-900 hover:text-emerald-700 transition-colors dark:text-slate-100 dark:hover:text-emerald-400"
           >
-            {t.brandName}
+            <span className="text-lg font-extrabold tracking-tight leading-tight">
+              {t.brandName}
+            </span>
+            {lang === 'en' && (
+              <span className="text-[11px] font-medium text-slate-500 leading-none dark:text-slate-400">
+                {BRAND_EN_SUBTITLE}
+              </span>
+            )}
           </AppLink>
 
           {/* Zone 2: 5 concise single-line silo nav links (desktop lg+) */}
@@ -231,87 +240,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
 
       <main className="flex-1">{children}</main>
 
-      {/* Clean, quiet footer with complete silo directory links + Theme & VI | EN switchers */}
-      <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
-            {silos.map((silo) => {
-              const items = allCalculators.filter((c) => c.siloId === silo.id);
-              return (
-                <div key={silo.id}>
-                  <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
-                    {silo.name}
-                  </h2>
-                  <ul className="mt-3 space-y-0.5 sm:space-y-2">
-                    {items.map((item) => (
-                      <li key={item.slug}>
-                        <AppLink
-                          to={item.slug}
-                          className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 text-sm text-slate-600 hover:text-emerald-700 transition-colors dark:text-slate-400 dark:hover:text-emerald-400"
-                        >
-                          {item.shortTitle}
-                        </AppLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* AdSense Policy & Trust Directory Links */}
-          <nav
-            aria-label={lang === 'en' ? 'Information and policies' : 'Thông tin và chính sách'}
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-slate-200 pt-6 text-sm font-medium text-slate-600 dark:border-slate-800 dark:text-slate-300"
-          >
-            <AppLink
-              to="/gioi-thieu/"
-              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
-            >
-              {lang === 'en' ? 'About Us' : 'Giới thiệu'}
-            </AppLink>
-            <AppLink
-              to="/chinh-sach-bao-mat/"
-              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
-            >
-              {lang === 'en' ? 'Privacy Policy' : 'Chính sách bảo mật'}
-            </AppLink>
-            <AppLink
-              to="/dieu-khoan-su-dung/"
-              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
-            >
-              {lang === 'en' ? 'Terms of Use' : 'Điều khoản sử dụng'}
-            </AppLink>
-            <AppLink
-              to="/lien-he/"
-              className="inline-flex min-h-[44px] sm:min-h-0 items-center py-2 sm:py-0 hover:text-emerald-700 transition-colors dark:hover:text-emerald-400"
-            >
-              {lang === 'en' ? 'Contact Us' : 'Liên hệ & Góp ý'}
-            </AppLink>
-          </nav>
-
-          <div className="mt-6 flex flex-col gap-4 border-t border-slate-100 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
-            <div className="space-y-1">
-              <p className="font-medium text-slate-700 dark:text-slate-200">{t.footerCopyright}</p>
-              <p>{t.footerDisclaimer}</p>
-            </div>
-            <div className="flex flex-wrap items-center gap-4 shrink-0">
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-medium text-slate-600 whitespace-nowrap dark:text-slate-300">
-                  {t.themeLabel}:
-                </span>
-                <ThemeToggle variant="segmented" />
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-medium text-slate-600 whitespace-nowrap dark:text-slate-300">
-                  {t.footerLanguageLabel}:
-                </span>
-                <LanguageToggle ariaLabel={t.footerLanguageLabel} />
-              </div>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

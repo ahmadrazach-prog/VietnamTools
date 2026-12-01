@@ -3,12 +3,13 @@ import { CALCULATORS_PART_2 } from './calculatorsMetaPart2';
 import { CALCULATORS_PART_3 } from './calculatorsMetaPart3';
 import { CALCULATORS_PART_4 } from './calculatorsMetaPart4';
 import { HOME_META, SILOS, type CalculatorMeta, type SiloId } from './silos';
+import { SITE_URL } from '../config/siteConfig';
 import { buildResolvedRouteSeo } from '../seo/seoConfig';
 
 export { HOME_META, SILOS };
 export type { CalculatorMeta, SiloId };
 
-export const SITE_DOMAIN = 'https://tinhnhanhvn.com';
+export const SITE_DOMAIN = SITE_URL;
 
 const ACTIVE_PART_4_SLUGS = new Set<string>(['/tao-ma-qr-ngan-hang/']);
 
@@ -60,8 +61,16 @@ export function getSiloById(id: SiloId) {
   return SILOS.find((s) => s.id === id) ?? SILOS[0];
 }
 
-export function buildRouteSeoData(pathname: string, baseUrl: string, lang: 'vi' | 'en' = 'vi') {
-  const resolved = buildResolvedRouteSeo(pathname, baseUrl, lang);
+export function buildRouteSeoData(
+  pathname: string,
+  baseUrl: string = SITE_URL,
+  lang: 'vi' | 'en' = 'vi'
+) {
+  const itemListEntries = ALL_CALCULATORS.map((calc) => ({
+    name: calc.title,
+    path: calc.slug,
+  }));
+  const resolved = buildResolvedRouteSeo(pathname, baseUrl, lang, itemListEntries);
   return {
     title: resolved.title,
     description: resolved.description,

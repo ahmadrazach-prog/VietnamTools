@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { BRAND_NAME, SITE_URL } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { buildRouteSeoData, normalizePathname } from '../data/calculatorsRegistry';
 import { recordRecentCalculatorVisit } from '../utils/recentCalculators';
@@ -70,8 +71,7 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
   // Sync document head SEO metadata & JSON-LD during SPA navigation
   useEffect(() => {
     if (typeof document === 'undefined' || typeof window === 'undefined') return;
-    const origin = window.location.origin;
-    const seo = buildRouteSeoData(pathname, origin, lang);
+    const seo = buildRouteSeoData(pathname, SITE_URL, lang);
 
     document.documentElement.lang = lang;
     document.title = seo.title;
@@ -90,6 +90,7 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
     if (seo.keywordsContent) {
       upsertMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywordsContent);
     }
+    upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', BRAND_NAME);
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);

@@ -1,3 +1,4 @@
+import { BRAND_NAME, CONTACT_EMAIL, SITE_URL } from '../config/siteConfig';
 import type { SiloId } from '../data/silos';
 
 export type SeoRouteKind = 'home' | 'tool' | 'trust';
@@ -50,8 +51,8 @@ export interface RouteSeoConfig {
   changefreq: 'weekly' | 'monthly' | 'yearly';
 }
 
-export const SEO_SITE_NAME = 'Tính Nhanh VN';
-export const SEO_DEFAULT_DOMAIN = 'https://tinhnhanhvn.com';
+export const SEO_SITE_NAME = BRAND_NAME;
+export const SEO_DEFAULT_DOMAIN = SITE_URL;
 export const SEO_LOCALE = 'vi_VN';
 
 const SILO_BREADCRUMB: Record<SiloId, { name: string; nameEn: string }> = {
@@ -2159,15 +2160,6 @@ export function resolveSiteOrigin(baseUrl?: string): string {
   if (baseUrl && /^https?:\/\//i.test(baseUrl.trim())) {
     return baseUrl.trim().replace(/\/+$/, '');
   }
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin.replace(/\/+$/, '');
-  }
-  if (typeof process !== 'undefined' && process.env?.APP_URL) {
-    const envUrl = process.env.APP_URL.trim();
-    if (envUrl && envUrl !== 'MY_APP_URL' && /^https?:\/\//i.test(envUrl)) {
-      return envUrl.replace(/\/+$/, '');
-    }
-  }
   return SEO_DEFAULT_DOMAIN;
 }
 
@@ -2177,10 +2169,16 @@ export function resolveCanonicalUrl(pathname: string, baseUrl?: string): string 
   return normalized === '/' ? `${origin}/` : `${origin}${normalized}`;
 }
 
+export interface SeoItemListEntry {
+  name: string;
+  path: string;
+}
+
 export function buildJsonLdSchemas(
   pathname: string,
   baseUrl?: string,
-  lang: 'vi' | 'en' = 'vi'
+  lang: 'vi' | 'en' = 'vi',
+  itemListEntries?: SeoItemListEntry[]
 ): Record<string, unknown>[] {
   const config = getRouteSeoConfig(pathname);
   const origin = resolveSiteOrigin(baseUrl);
@@ -2188,6 +2186,12 @@ export function buildJsonLdSchemas(
   const isEn = lang === 'en';
   const activeName = isEn ? config.h1En : config.h1;
   const activeDesc = isEn ? config.descriptionEn : config.description;
+
+  const publisher = {
+    '@type': 'Organization',
+    name: SEO_SITE_NAME,
+    url: `${origin}/`,
+  };
 
   const schemas: Record<string, unknown>[] = [];
 
@@ -2199,6 +2203,7 @@ export function buildJsonLdSchemas(
       url: `${origin}/`,
       inLanguage: isEn ? 'en' : 'vi',
       description: activeDesc,
+      publisher,
       potentialAction: {
         '@type': 'SearchAction',
         target: {
@@ -2214,6 +2219,7 @@ export function buildJsonLdSchemas(
       '@type': 'Organization',
       name: SEO_SITE_NAME,
       url: `${origin}/`,
+      email: CONTACT_EMAIL,
       description: config.description,
     });
 
@@ -2226,11 +2232,36 @@ export function buildJsonLdSchemas(
       applicationCategory: config.applicationCategory ?? 'FinanceApplication',
       operatingSystem: 'All',
       description: activeDesc,
+      publisher,
       offers: {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'VND',
       },
+    });
+
+    const listItems: SeoItemListEntry[] =
+      itemListEntries && itemListEntries.length > 0
+        ? itemListEntries
+        : Object.values(SEO_CONFIG)
+            .filter((entry) => entry.kind === 'tool')
+            .map((entry) => ({
+              name: isEn ? entry.h1En : entry.h1,
+              path: entry.path,
+            }));
+
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: activeName,
+      url: `${origin}/`,
+      numberOfItems: listItems.length,
+      itemListElement: listItems.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: resolveCanonicalUrl(item.path, origin),
+      })),
     });
   } else if (config.kind === 'tool') {
     schemas.push({
@@ -2247,11 +2278,8 @@ export function buildJsonLdSchemas(
         price: '0',
         priceCurrency: 'VND',
       },
-      provider: {
-        '@type': 'Organization',
-        name: SEO_SITE_NAME,
-        url: `${origin}/`,
-      },
+      publisher,
+      provider: publisher,
     });
 
     if (config.steps.length > 0) {
@@ -2261,6 +2289,7 @@ export function buildJsonLdSchemas(
         name: config.howToName ?? config.h1,
         description: config.howToDescription ?? config.description,
         totalTime: config.howToTotalTime ?? 'PT1M',
+        publisher,
         step: config.steps.map((step, index) => ({
           '@type': 'HowToStep',
           position: index + 1,
@@ -2277,6 +2306,7 @@ export function buildJsonLdSchemas(
       url: canonicalUrl,
       inLanguage: isEn ? 'en' : 'vi',
       description: activeDesc,
+      publisher,
       isPartOf: {
         '@type': 'WebSite',
         name: SEO_SITE_NAME,
@@ -2336,7 +2366,8 @@ export interface ResolvedRouteSeo {
 export function buildResolvedRouteSeo(
   pathname: string,
   baseUrl?: string,
-  lang: 'vi' | 'en' = 'vi'
+  lang: 'vi' | 'en' = 'vi',
+  itemListEntries?: SeoItemListEntry[]
 ): ResolvedRouteSeo {
   const config = getRouteSeoConfig(pathname);
   const canonicalUrl = resolveCanonicalUrl(config.path, baseUrl);
@@ -2349,6 +2380,6 @@ export function buildResolvedRouteSeo(
     keywordsContent: config.keywords.join(', '),
     canonicalUrl,
     ogType: config.ogType,
-    jsonLdSchemas: buildJsonLdSchemas(config.path, baseUrl, lang),
+    jsonLdSchemas: buildJsonLdSchemas(config.path, baseUrl, lang, itemListEntries),
   };
 }
