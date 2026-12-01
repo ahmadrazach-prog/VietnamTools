@@ -112,10 +112,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
   '/': {
     path: '/',
     kind: 'home',
-    title: 'Tính Nhanh VN – 27 Công Cụ Tính Lương, Thuế 2026 & Tiện Ích',
+    title: 'Công Cụ Tính Online – Lương, Thuế, Tài Chính & Tiện Ích | Tính Nhanh VN',
     titleEn: 'Tính Nhanh VN – 27 Vietnam 2026 Tax, Salary & Utility Tools',
     description:
-      'Cổng 27 công cụ tính toán trực tuyến chuẩn Việt Nam 2026: Lương Gross-Net, Thuế TNCN 5 bậc, Phí Shopee/TikTok, Ô tô, Nhà đất, VietQR & Tiện ích miễn phí.',
+      'Tính nhanh lương Gross–Net, thuế TNCN, bảo hiểm, vay ngân hàng, điện, giá ô tô và nhiều tiện ích online miễn phí. Kết quả nhanh, chính xác, dễ sử dụng.',
     descriptionEn:
       '27 fast online calculators & digital utilities built for Vietnam 2026: Gross-Net Salary, 5-Bracket PIT, Shopee/TikTok Fees, Car On-Road, VietQR & more.',
     keywords: [
@@ -129,7 +129,7 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
       'tinh gia lan banh o to 2026',
       'vietnam calculators',
     ],
-    h1: 'Tính Nhanh VN – Cổng Công Cụ Tính Toán & Tiện Ích Chuẩn Việt Nam 2026',
+    h1: 'Công Cụ Tính Online Miễn Phí – Lương, Thuế, Tài Chính & Tiện Ích',
     h1En: 'Tính Nhanh VN – Vietnam 2026 Calculators & Digital Utilities Hub',
     ogType: 'website',
     applicationCategory: 'FinanceApplication',

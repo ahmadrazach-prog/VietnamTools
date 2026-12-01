@@ -298,7 +298,7 @@ export function HomePage() {
                   <div className="flex flex-col gap-1 border-b border-slate-200 pb-3 sm:flex-row sm:items-baseline sm:justify-between">
                     <div>
                       <h2 id={`heading-${silo.id}`} className="text-xl font-bold text-slate-900">
-                        {String(siloIdx + 1).padStart(2, '0')}. {silo.name}
+                        {String(siloIdx + 1).padStart(2, '0')}. {silo.homeHeading ?? silo.name}
                       </h2>
                       <p className="mt-1 text-sm text-slate-600">{silo.description}</p>
                     </div>

@@ -109,10 +109,10 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     themeSwitchToDark: 'Chuyển sang chế độ tối',
     themeSwitchToLight: 'Chuyển sang chế độ sáng',
     breadcrumbHome: 'Trang chủ',
-    homeHeroEyebrow: 'Hệ thống 20 công cụ tính toán & tiện ích chuẩn Việt Nam 2026',
-    homeHeroTitle: 'Tính nhanh Lương, Thuế, BĐS, Ô Tô, Sàn TMĐT & VietQR',
+    homeHeroEyebrow: 'Hệ thống 20 công cụ tính toán online chuẩn Việt Nam 2026',
+    homeHeroTitle: 'Công Cụ Tính Online Miễn Phí – Lương, Thuế, Tài Chính & Tiện Ích',
     homeHeroSubtitle:
-      'Chính xác từng đồng theo định dạng Việt Nam, diễn giải công thức từng bước rõ ràng, không cần đăng nhập và hoạt động tức thì trên mọi thiết bị.',
+      'Tính nhanh lương Gross–Net, thuế thu nhập cá nhân, bảo hiểm, khoản vay, tiền điện, bất động sản và nhiều công cụ hữu ích khác. Miễn phí, dễ sử dụng, kết quả nhanh chóng và chính xác.',
     homeSearchLabel: 'Tìm kiếm công cụ tính toán',
     homeSearchPlaceholder:
       'Tìm công cụ: lương gross net, tạo mã qr vietqr, ô tô lăn bánh, thuế nhà đất, taobao 1688, đọc số, tiết kiệm...',
