@@ -10,7 +10,8 @@ export const SITE_URL_WITH_SLASH = `${SITE_URL}/`;
 export const BRAND_NAME = 'Tính Nhanh VN';
 export const BRAND_EN_SUBTITLE = 'Tính Nhanh VN (SwiftCalc VN)';
 export const DOMAIN_NAME = 'swiftcalcvn.com';
-export const CONTACT_EMAIL = 'support@swiftcalcvn.com';
+export const CONTACT_EMAIL = 'ar.acit@yahoo.com';
+export const CEO_NAME = 'Ahmad Raza';
 
 /**
  * Joins SITE_URL (or custom baseUrl) with a trailing-slash route path.

@@ -10,12 +10,17 @@ import {
   Send,
   ShieldCheck,
 } from 'lucide-react';
+import {
+  CEO_NAME,
+  CONTACT_EMAIL,
+  SITE_URL_WITH_SLASH,
+} from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
 import { UI_TRANSLATIONS, getLocalizedAllCalculators } from '../i18n/translations';
 import { AppLink } from '../router/RouterContext';
 import { getRouteSeoConfig } from '../seo/seoConfig';
 
-export const CONTACT_EMAIL = 'support@swiftcalcvn.com';
+export { CONTACT_EMAIL };
 
 interface TrustPageShellProps {
   routePath: string;
@@ -139,6 +144,18 @@ export function AboutPage() {
           'Tính Nhanh VN là nền tảng độc lập tổng hợp các công cụ tính toán tài chính, thuế, thương mại điện tử, học tập, sức khỏe và tiện ích văn phòng trực tuyến miễn phí dành riêng cho người dùng tại Việt Nam. Được phát triển với mục tiêu "Nhanh – Chính xác – Minh bạch – Bảo mật", chúng tôi giúp cá nhân, người lao động, chủ shop online và học sinh – sinh viên giải quyết các bài toán thực tế hàng ngày chỉ trong vài giây mà không cần cài đặt phần mềm hay đăng ký tài khoản.',
           'Tính Nhanh VN is an independent Vietnamese online utility and financial calculation resource providing free tax, salary, e-commerce, education, health, and digital office tools. Built around "Fast – Accurate – Transparent – Private", we help individuals, employees, online sellers, and students solve everyday Vietnamese calculations in seconds with zero software installs or sign-ups.'
         )}
+      </p>
+      <p className="text-xs sm:text-sm text-slate-600">
+        <strong className="text-slate-900">{tr('Địa chỉ website chính thức:', 'Official website:')}</strong>{' '}
+        <a
+          href={SITE_URL_WITH_SLASH}
+          className="font-mono font-semibold text-blue-700 underline hover:text-blue-800"
+        >
+          {SITE_URL_WITH_SLASH}
+        </a>
+        {' · '}
+        <strong className="text-slate-900">{tr('Giám đốc điều hành (CEO):', 'CEO:')}</strong>{' '}
+        <span className="font-semibold text-slate-800">{CEO_NAME}</span>
       </p>
 
       <section className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
@@ -283,8 +300,18 @@ export function PrivacyPolicyPage() {
     >
       <p className="text-base leading-relaxed text-slate-700">
         {tr(
-          'Tại Tính Nhanh VN, chúng tôi tôn trọng tuyệt đối quyền riêng tư và sự an toàn dữ liệu tài chính của bạn. Chính sách bảo mật này giải thích cách chúng tôi xử lý thông tin khi bạn truy cập và sử dụng các công cụ tính toán trực tuyến trên hệ thống.',
-          'At Tính Nhanh VN, we deeply respect your privacy and the security of your financial data. This Privacy Policy explains how information is handled when you visit and use our online calculators and utilities.'
+          'Tại Tính Nhanh VN (',
+          'At Tính Nhanh VN ('
+        )}
+        <a
+          href={SITE_URL_WITH_SLASH}
+          className="font-mono text-sm font-semibold text-blue-700 underline hover:text-blue-800"
+        >
+          {SITE_URL_WITH_SLASH}
+        </a>
+        {tr(
+          '), chúng tôi tôn trọng tuyệt đối quyền riêng tư và sự an toàn dữ liệu tài chính của bạn. Chính sách bảo mật này giải thích cách chúng tôi xử lý thông tin khi bạn truy cập và sử dụng các công cụ tính toán trực tuyến trên hệ thống.',
+          '), we deeply respect your privacy and the security of your financial data. This Privacy Policy explains how information is handled when you visit and use our online calculators and utilities.'
         )}
       </p>
 
@@ -458,9 +485,16 @@ export function TermsOfUsePage() {
       updatedDateEn="December 1, 2026"
     >
       <p className="text-base leading-relaxed text-slate-700">
+        {tr('Chào mừng bạn đến với Tính Nhanh VN (', 'Welcome to Tính Nhanh VN (')}
+        <a
+          href={SITE_URL_WITH_SLASH}
+          className="font-mono text-sm font-semibold text-blue-700 underline hover:text-blue-800"
+        >
+          {SITE_URL_WITH_SLASH}
+        </a>
         {tr(
-          'Chào mừng bạn đến với Tính Nhanh VN. Khi truy cập và sử dụng các công cụ tính toán trực tuyến trên website này, bạn đồng ý tuân thủ các điều khoản và điều kiện dưới đây.',
-          'Welcome to Tính Nhanh VN. By accessing and using the online calculators and utilities on this website, you agree to the following terms and conditions.'
+          '). Khi truy cập và sử dụng các công cụ tính toán trực tuyến trên website này, bạn đồng ý tuân thủ các điều khoản và điều kiện dưới đây.',
+          '). By accessing and using the online calculators and utilities on this website, you agree to the following terms and conditions.'
         )}
       </p>
 
@@ -650,6 +684,23 @@ export function ContactPage() {
             <div className="space-y-2.5 text-sm text-slate-600">
               <p>
                 <strong className="text-slate-900">
+                  {tr('Giám đốc điều hành (CEO):', 'Name of CEO:')}
+                </strong>{' '}
+                <span className="font-semibold text-slate-900">{CEO_NAME}</span>
+              </p>
+              <p>
+                <strong className="text-slate-900">
+                  {tr('Website chính thức:', 'Official Website:')}
+                </strong>{' '}
+                <a
+                  href={SITE_URL_WITH_SLASH}
+                  className="font-mono font-semibold text-blue-700 underline hover:text-blue-800 break-all"
+                >
+                  {SITE_URL_WITH_SLASH}
+                </a>
+              </p>
+              <p>
+                <strong className="text-slate-900">
                   {tr('Email hỗ trợ & góp ý kỹ thuật:', 'Support & Technical Email:')}
                 </strong>{' '}
                 <a
@@ -788,7 +839,7 @@ export function ContactPage() {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="email@example.com"
+                      placeholder="tenban@gmail.com"
                       className="mt-1.5 min-h-[44px] w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                     />
                   </div>

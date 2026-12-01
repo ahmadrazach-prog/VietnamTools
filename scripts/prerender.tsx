@@ -3,8 +3,12 @@ import path from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App.tsx';
+import { BRAND_NAME, SITE_URL } from '../src/config/siteConfig.ts';
 import { ALL_ROUTES, buildRouteSeoData } from '../src/data/calculatorsRegistry.ts';
 import { getRouteSeoConfig } from '../src/seo/seoConfig.ts';
+
+const DEFAULT_SITE_URL = SITE_URL;
+const SITE_NAME = BRAND_NAME;
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -19,11 +23,11 @@ function escapeHtmlText(value: string): string {
 }
 
 function resolveSiteBaseUrl(): string {
-  const envUrl = (process.env.APP_URL || '').trim();
-  if (envUrl && envUrl !== 'MY_APP_URL' && /^https?:\/\//i.test(envUrl)) {
-    return envUrl.replace(/\/+$/, '');
+  const explicitSiteUrl = (process.env.SITE_URL || '').trim();
+  if (explicitSiteUrl && /^https?:\/\//i.test(explicitSiteUrl)) {
+    return explicitSiteUrl.replace(/\/+$/, '');
   }
-  return 'https://swiftcalcvn.com';
+  return DEFAULT_SITE_URL;
 }
 
 function injectHeadAndContent(template: string, pathname: string, baseUrl: string): string {
@@ -58,7 +62,13 @@ function injectHeadAndContent(template: string, pathname: string, baseUrl: strin
     `<meta name="description" content="${safeAttrDesc}" />`
   );
 
-  // Replace OG type, title & description
+  const safeSiteName = escapeHtmlAttr(SITE_NAME);
+
+  // Replace OG site_name, type, title & description
+  html = html.replace(
+    /<meta\s+property="og:site_name"[^>]*>/i,
+    `<meta property="og:site_name" content="${safeSiteName}" />`
+  );
   html = html.replace(
     /<meta\s+property="og:type"[^>]*>/i,
     `<meta property="og:type" content="${safeOgType}" />`
