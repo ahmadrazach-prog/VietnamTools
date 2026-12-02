@@ -113,11 +113,11 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/',
     kind: 'home',
     title: 'Công Cụ Tính Online – Lương, Thuế, Tài Chính & Tiện Ích | Tính Nhanh VN',
-    titleEn: 'Tính Nhanh VN – 27 Vietnam 2026 Tax, Salary & Utility Tools',
+    titleEn: 'Free Online Calculators – Salary, Tax & Finance | SwiftCalc VN',
     description:
       'Tính nhanh lương Gross–Net, thuế TNCN, bảo hiểm, vay ngân hàng, điện, giá ô tô và nhiều tiện ích online miễn phí. Kết quả nhanh, chính xác, dễ sử dụng.',
     descriptionEn:
-      '27 fast online calculators & digital utilities built for Vietnam 2026: Gross-Net Salary, 5-Bracket PIT, Shopee/TikTok Fees, Car On-Road, VietQR & more.',
+      'Calculate salaries, income tax, loans, electricity costs, car expenses, and more with free online calculators. Fast, simple, and easy-to-use tools from SwiftCalc VN.',
     keywords: [
       'tinh nhanh vn',
       'cong cu tinh toan online',

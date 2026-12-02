@@ -91,6 +91,12 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
       upsertMeta('meta[name="keywords"]', 'name', 'keywords', seo.keywordsContent);
     }
     upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', BRAND_NAME);
+    upsertMeta(
+      'meta[property="og:locale"]',
+      'property',
+      'og:locale',
+      lang === 'en' ? 'en_US' : 'vi_VN'
+    );
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', seo.title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', seo.description);
