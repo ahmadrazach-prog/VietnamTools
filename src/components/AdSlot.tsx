@@ -86,6 +86,10 @@ export function AdSlot({
     }
   }, [clientId, slotId]);
 
+  if (!clientId) {
+    return null;
+  }
+
   return (
     <aside
       aria-label={displayLabel}
@@ -101,22 +105,14 @@ export function AdSlot({
       <div
         className={`relative flex w-full items-center justify-center overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/50 ${minHeightClassName}`}
       >
-        {clientId ? (
-          <ins
-            ref={insRef}
-            className="adsbygoogle block w-full"
-            data-ad-client={clientId}
-            data-ad-slot={slotId}
-            data-ad-format={format}
-            data-full-width-responsive="true"
-          />
-        ) : (
-          <div className="flex flex-col items-center justify-center px-4 py-6 text-center select-none">
-            <span className="text-xs font-medium text-slate-400 dark:text-slate-500">
-              {displayLabel}
-            </span>
-          </div>
-        )}
+        <ins
+          ref={insRef}
+          className="adsbygoogle block w-full"
+          data-ad-client={clientId}
+          data-ad-slot={slotId}
+          data-ad-format={format}
+          data-full-width-responsive="true"
+        />
       </div>
     </aside>
   );
