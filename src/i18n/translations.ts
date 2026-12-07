@@ -98,9 +98,9 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     headerSearchNoResults: (q) => `Không tìm thấy công cụ cho "${q}"`,
     navOpenMenu: 'Mở menu điều hướng',
     navCloseMenu: 'Đóng menu',
-    navQuick11Tools: 'Truy cập nhanh 20 công cụ',
+    navQuick11Tools: 'Truy cập nhanh 27 công cụ',
     footerCopyright:
-      '© 2026 Tính Nhanh VN (swiftcalcvn.com) · Cổng 20 công cụ tính toán Tài chính, Thuế, BĐS, Ô tô, VietQR & Tiện ích chuẩn Việt Nam.',
+      '© 2026 Tính Nhanh VN (swiftcalcvn.com) · Cổng 27 công cụ tính toán Tài chính, Thuế, BĐS, Ô tô, VietQR & Tiện ích chuẩn Việt Nam.',
     footerDisclaimer: 'Số liệu mang tính tham khảo nhanh theo văn bản quy định cập nhật năm 2026.',
     footerLanguageLabel: 'Ngôn ngữ hiển thị',
     themeLabel: 'Giao diện',
@@ -109,7 +109,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     themeSwitchToDark: 'Chuyển sang chế độ tối',
     themeSwitchToLight: 'Chuyển sang chế độ sáng',
     breadcrumbHome: 'Trang chủ',
-    homeHeroEyebrow: 'Hệ thống 20 công cụ tính toán online chuẩn Việt Nam 2026',
+    homeHeroEyebrow: 'Hệ thống 27 công cụ tính toán online chuẩn Việt Nam 2026',
     homeHeroTitle: 'Công Cụ Tính Online Miễn Phí – Lương, Thuế, Tài Chính & Tiện Ích',
     homeHeroSubtitle:
       'Tính nhanh lương Gross–Net, thuế thu nhập cá nhân, bảo hiểm, khoản vay, tiền điện, bất động sản và nhiều công cụ hữu ích khác. Miễn phí, dễ sử dụng, kết quả nhanh chóng và chính xác.',
@@ -121,13 +121,13 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     homeRecentSubtitle: 'Truy cập nhanh 3 công cụ bạn vừa mở gần nhất',
     homeRecentClear: 'Xóa lịch sử',
     homeBannerTitle: 'Quy định Thuế, Điện, Ô Tô, BĐS & Sàn TMĐT mới nhất 2026',
-    homeBannerUpdated: 'Đã đồng bộ vào toàn bộ 20 công cụ tính toán · Cập nhật tháng 11/2026',
+    homeBannerUpdated: 'Đã đồng bộ vào toàn bộ 27 công cụ tính toán · Cập nhật tháng 12/2026',
     homeFilterAll: 'Tất cả (20)',
     homeShowingCount: (shown, total) => `Hiển thị ${shown} / ${total} công cụ`,
     homeEmptyTitle: (q) => `Không tìm thấy công cụ phù hợp với từ khóa "${q}".`,
     homeEmptySubtitle:
       'Hãy thử tìm theo chủ đề như "lương", "vietqr", "ô tô", "nhà đất", "taobao", "tiết kiệm", "đọc số" hoặc "gpa".',
-    homeEmptyResetBtn: 'Xem toàn bộ 20 công cụ',
+    homeEmptyResetBtn: 'Xem toàn bộ 27 công cụ',
     homeCardCta: 'Tính ngay',
     homeFaqHeading: 'Câu hỏi thường gặp về Tính Nhanh VN',
     toolbarSampleData: 'Dữ liệu mẫu',
@@ -171,7 +171,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     headerSearchNoResults: (q) => `No calculators found for "${q}"`,
     navOpenMenu: 'Open navigation menu',
     navCloseMenu: 'Close menu',
-    navQuick11Tools: 'Quick access to all 20 tools',
+    navQuick11Tools: 'Quick access to all 27 tools',
     footerCopyright:
       '© 2026 Tính Nhanh VN (swiftcalcvn.com) · 20 Vietnam Finance, Tax, Real Estate, E-Commerce, VietQR & Daily Tools.',
     footerDisclaimer: 'Estimates follow updated 2026 Vietnamese statutory rules and platform fee schedules.',
@@ -194,13 +194,13 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiDictionary> = {
     homeRecentSubtitle: 'Quickly jump back to your last 3 visited calculators',
     homeRecentClear: 'Clear history',
     homeBannerTitle: 'Latest 2026 Vietnam Tax, Electricity, Auto, Property & E-Commerce Rules',
-    homeBannerUpdated: 'Synced across all 20 calculators · Updated November 2026',
+    homeBannerUpdated: 'Synced across all 27 calculators · Updated December 2026',
     homeFilterAll: 'All (20)',
     homeShowingCount: (shown, total) => `Showing ${shown} / ${total} tools`,
     homeEmptyTitle: (q) => `No tools matched "${q}".`,
     homeEmptySubtitle:
       'Try searching by topic such as "salary", "vietqr", "car", "real estate", "taobao", "savings", or "gpa".',
-    homeEmptyResetBtn: 'View all 20 tools',
+    homeEmptyResetBtn: 'View all 27 tools',
     homeCardCta: 'Calculate',
     homeFaqHeading: 'Frequently Asked Questions about Tính Nhanh VN',
     toolbarSampleData: 'Sample Data',
@@ -325,7 +325,7 @@ export const HOME_HIGHLIGHTS_2026: Record<
 
 export const HOME_FAQS_EN: FaqItem[] = [
   {
-    question: 'Are all 20 tools on Tính Nhanh VN updated for Vietnam 2026 rules?',
+    question: 'Are all 27 tools on Tính Nhanh VN updated for Vietnam 2026 rules?',
     answer:
       'Yes. Every calculation engine reflects 2026 Vietnamese statutory rules: 15.5M / 6.2M VND PIT deductions and 5-bracket tax schedule, EVN’s 5-tier electricity tariff effective 01/11/2026 (Decision 2892/QĐ-BCT), 2026 Shopee/TikTok Shop fees & 1.5% tax withholding, EMVCo/NAPAS 247 VietQR standard, Vietnam auto registration & property transfer taxes, and the 2024 Social Insurance Law.',
   },

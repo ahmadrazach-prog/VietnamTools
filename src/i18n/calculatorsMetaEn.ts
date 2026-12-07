@@ -28,7 +28,7 @@ export const CALCULATORS_META_EN: Record<string, CalculatorMetaEnPatch> = {
       {
         label: 'Employee Compulsory Insurance (10.5% total)',
         detail:
-          'Social Insurance (BHXH 8%) + Health Insurance (BHYT 1.5%) capped at 20 × base salary (46,800,000 VND), plus Unemployment Insurance (BHTN 1%) capped at 20 × regional minimum wage (Region I–IV).',
+          'Social Insurance (BHXH 8%) + Health Insurance (BHYT 1.5%) capped at 20 × base salary (50,600,000 VND from 1 July 2026, Decree 161/2026/ND-CP), plus Unemployment Insurance (BHTN 1%) capped at 20 × regional minimum wage (Region I–IV).',
       },
       {
         label: '2026 Family Circumstance Deductions',
@@ -68,8 +68,8 @@ export const CALCULATORS_META_EN: Record<string, CalculatorMetaEnPatch> = {
         scenario:
           'Working in Hanoi (Region I), Gross salary 55,000,000 VND/month with 1 registered child dependent.',
         calculationSummary:
-          'BHXH + BHYT capped at 46.8M = 4,446,000 VND; BHTN 1% on 55M = 550,000 VND → Total insurance = 4,996,000 VND. Pre-tax = 50,004,000 VND. Minus 21.7M deductions → Taxable = 28,304,000 VND → PIT = 2,330,400 VND.',
-        resultHighlight: 'Net take-home pay: 47,673,600 VND/month.',
+          'BHXH + BHYT capped at 50.6M = 4,807,000 VND; BHTN 1% on 55M = 550,000 VND → Total insurance = 5,357,000 VND. Pre-tax = 49,643,000 VND. Minus 21.7M deductions → Taxable = 27,943,000 VND → PIT = 2,294,300 VND.',
+        resultHighlight: 'Net take-home pay: 47,348,700 VND/month.',
         relatedLink: {
           label: 'Plan monthly investing from Net salary with Compound Interest Calculator',
           slug: '/tinh-lai-suat-kep-online/',
@@ -100,9 +100,9 @@ export const CALCULATORS_META_EN: Record<string, CalculatorMetaEnPatch> = {
           'For 2026, the personal taxpayer deduction is 15,500,000 VND/month and each qualified dependent deduction is 6,200,000 VND/month.',
       },
       {
-        question: 'Why do BHXH and BHYT deductions stop increasing above 46.8 million VND?',
+        question: 'Why do BHXH and BHYT deductions stop increasing above 50.6 million VND?',
         answer:
-          'By law, BHXH (Social Insurance) and BHYT (Health Insurance) contribution bases are capped at 20 times the statutory base salary (20 × 2,340,000 = 46,800,000 VND). BHTN (Unemployment Insurance) is separately capped at 20 times the regional minimum wage.',
+          'By law, BHXH (Social Insurance) and BHYT (Health Insurance) contribution bases are capped at 20 times the statutory base salary. From 1 July 2026 the base salary is 2,530,000 VND (Decree 161/2026/ND-CP), so the cap is 20 × 2,530,000 = 50,600,000 VND (previously 46,800,000 VND). BHTN (Unemployment Insurance) is separately capped at 20 times the regional minimum wage.',
       },
       {
         question: 'Should I negotiate a Gross or Net employment contract?',
@@ -178,8 +178,8 @@ export const CALCULATORS_META_EN: Record<string, CalculatorMetaEnPatch> = {
         scenario:
           'Product director in HCMC earning 90,000,000 VND/month with 2 dependents (total deductions 27,900,000 VND).',
         calculationSummary:
-          'Capped BHXH+BHYT = 4,446,000 VND; BHTN = 900,000 VND → Insurance = 5,346,000 VND. Taxable = 56,754,000 VND. B1: 500k; B2: 2M; B3 (26.754M × 20%): 5,350,800 VND.',
-        resultHighlight: 'Total monthly PIT: 7,850,800 VND (8.72% effective rate on Gross).',
+          'Capped BHXH+BHYT = 4,807,000 VND; BHTN = 900,000 VND → Insurance = 5,707,000 VND. Taxable = 56,393,000 VND. B1: 500k; B2: 2M; B3 (26.393M × 20%): 5,278,600 VND.',
+        resultHighlight: 'Total monthly PIT: 7,778,600 VND (8.64% effective rate on Gross).',
         relatedLink: {
           label: 'Compare with 1.5% e-commerce seller withholding tax in Shopee Fee Calculator',
           slug: '/tinh-phi-ban-hang-shopee/',

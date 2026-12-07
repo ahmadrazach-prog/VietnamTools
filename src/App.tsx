@@ -7,6 +7,13 @@ import React from 'react';
 import { SiteLayout } from './components/SiteLayout';
 import { LanguageProvider } from './context/LanguageContext';
 import { normalizePathname } from './data/calculatorsRegistry';
+import { AcBtuPage } from './pages/AcBtuPage';
+import { AgeCalculatorPage } from './pages/AgeCalculatorPage';
+import { DateDiffPage } from './pages/DateDiffPage';
+import { HouseConstructionPage } from './pages/HouseConstructionPage';
+import { PasswordGeneratorPage } from './pages/PasswordGeneratorPage';
+import { TextTransformPage } from './pages/TextTransformPage';
+import { WordCounterPage } from './pages/WordCounterPage';
 import { BankLoanPage } from './pages/BankLoanPage';
 import { BhxhOneTimePage } from './pages/BhxhOneTimePage';
 import { BmiCalculatorPage } from './pages/BmiCalculatorPage';
@@ -19,6 +26,7 @@ import { GpaCalculatorPage } from './pages/GpaCalculatorPage';
 import { GrossNetPage } from './pages/GrossNetPage';
 import { HomePage } from './pages/HomePage';
 import { LunarCalendarPage } from './pages/LunarCalendarPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { NumberToWordsPage } from './pages/NumberToWordsPage';
 import { PitPage } from './pages/PitPage';
 import { PregnancyCalcPage } from './pages/PregnancyCalcPage';
@@ -83,6 +91,20 @@ export function RouteView() {
       return <DiscountCalcPage />;
     case '/tao-ma-qr-ngan-hang/':
       return <VietQrPage />;
+    case '/chuyen-chu-thuong-sang-chu-hoa/':
+      return <TextTransformPage />;
+    case '/dem-so-tu-online/':
+      return <WordCounterPage />;
+    case '/tinh-tuoi-online/':
+      return <AgeCalculatorPage />;
+    case '/tinh-so-ngay-giua-hai-ngay/':
+      return <DateDiffPage />;
+    case '/tinh-cong-suat-dieu-hoa/':
+      return <AcBtuPage />;
+    case '/tinh-chi-phi-xay-nha/':
+      return <HouseConstructionPage />;
+    case '/tao-mat-khau-ngau-nhien/':
+      return <PasswordGeneratorPage />;
     case '/gioi-thieu/':
       return <AboutPage />;
     case '/chinh-sach-bao-mat/':
@@ -92,7 +114,7 @@ export function RouteView() {
     case '/lien-he/':
       return <ContactPage />;
     default:
-      return <HomePage />;
+      return <NotFoundPage />;
   }
 }
 

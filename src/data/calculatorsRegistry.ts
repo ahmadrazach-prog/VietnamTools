@@ -11,7 +11,16 @@ export type { CalculatorMeta, SiloId };
 
 export const SITE_DOMAIN = SITE_URL;
 
-const ACTIVE_PART_4_SLUGS = new Set<string>(['/tao-ma-qr-ngan-hang/']);
+const ACTIVE_PART_4_SLUGS = new Set<string>([
+  '/tao-ma-qr-ngan-hang/',
+  '/chuyen-chu-thuong-sang-chu-hoa/',
+  '/dem-so-tu-online/',
+  '/tinh-tuoi-online/',
+  '/tinh-so-ngay-giua-hai-ngay/',
+  '/tinh-cong-suat-dieu-hoa/',
+  '/tinh-chi-phi-xay-nha/',
+  '/tao-mat-khau-ngau-nhien/',
+]);
 
 export const ALL_CALCULATORS: CalculatorMeta[] = [
   ...CALCULATORS_PART_1,

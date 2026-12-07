@@ -1,7 +1,8 @@
 export type SalaryRegion = 'I' | 'II' | 'III' | 'IV';
 
-export const BASE_SALARY_2026 = 2_340_000;
-export const BHXH_BHYT_CAP_2026 = 20 * BASE_SALARY_2026; // 46.800.000 VNĐ
+// Mức lương cơ sở từ 01/07/2026 theo Nghị định 161/2026/NĐ-CP (trước đó: 2.340.000 ₫).
+export const BASE_SALARY_2026 = 2_530_000;
+export const BHXH_BHYT_CAP_2026 = 20 * BASE_SALARY_2026; // 50.600.000 VNĐ
 
 export const REGION_MIN_WAGE_2026: Record<
   SalaryRegion,

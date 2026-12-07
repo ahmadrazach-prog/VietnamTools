@@ -104,7 +104,7 @@ export const HOME_META = {
     {
       question: 'Các công cụ trên Tính Nhanh VN có cập nhật theo quy định năm 2026 không?',
       answer:
-        'Có. Toàn bộ 20 công cụ tính miễn phí trên Tính Nhanh VN đã được cập nhật theo các mốc áp dụng năm 2026: giảm trừ gia cảnh 15,5 triệu/6,2 triệu và biểu thuế TNCN 5 bậc mới, biểu giá điện sinh hoạt EVN 5 bậc theo Quyết định 2892/QĐ-BCT (từ 01/11/2026), biểu phí sàn Shopee/TikTok Shop kèm khấu trừ thuế 1,5%, chuẩn VietQR NAPAS 247, lệ phí trước bạ ô tô/nhà đất và Luật BHXH 2024.',
+        'Có. Toàn bộ 27 công cụ tính miễn phí trên Tính Nhanh VN đã được cập nhật theo các mốc áp dụng năm 2026: giảm trừ gia cảnh 15,5 triệu/6,2 triệu và biểu thuế TNCN 5 bậc mới, biểu giá điện sinh hoạt EVN 5 bậc theo Quyết định 2892/QĐ-BCT (từ 01/11/2026), biểu phí sàn Shopee/TikTok Shop kèm khấu trừ thuế 1,5%, chuẩn VietQR NAPAS 247, lệ phí trước bạ ô tô/nhà đất và Luật BHXH 2024.',
     },
     {
       question: 'Dữ liệu tôi nhập vào các bảng tính có được lưu trữ trên máy chủ không?',

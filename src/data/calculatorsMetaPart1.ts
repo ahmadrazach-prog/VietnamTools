@@ -24,7 +24,7 @@ export const CALCULATORS_PART_1: CalculatorMeta[] = [
       {
         label: 'Bảo hiểm bắt buộc người lao động (10,5%)',
         detail:
-          'BHXH 8% + BHYT 1,5% (trần đóng = 20 × lương cơ sở 2.340.000 ₫ = 46.800.000 ₫) và BHTN 1% (trần đóng = 20 × lương tối thiểu vùng từ Vùng I đến Vùng IV).',
+          'BHXH 8% + BHYT 1,5% (trần đóng = 20 × lương cơ sở 2.530.000 ₫ = 50.600.000 ₫, áp dụng từ 01/07/2026 theo Nghị định 161/2026/NĐ-CP) và BHTN 1% (trần đóng = 20 × lương tối thiểu vùng từ Vùng I đến Vùng IV).',
       },
       {
         label: 'Giảm trừ gia cảnh năm 2026',
@@ -64,8 +64,8 @@ export const CALCULATORS_PART_1: CalculatorMeta[] = [
         scenario:
           'Chị Lan làm việc tại Hà Nội (Vùng I), mức Gross 55.000.000 ₫/tháng, có 1 con nhỏ giảm trừ phụ thuộc.',
         calculationSummary:
-          'BHXH + BHYT tính trên trần 46.800.000 ₫ = 4.446.000 ₫; BHTN 1% trên 55.000.000 ₫ = 550.000 ₫ → Tổng BH = 4.996.000 ₫. Thu nhập trước thuế = 50.004.000 ₫. Trừ giảm trừ 21.700.000 ₫ → Thu nhập tính thuế = 28.304.000 ₫ → Thuế TNCN = 500.000 + 1.830.400 = 2.330.400 ₫.',
-        resultHighlight: 'Lương Net thực lĩnh: 47.673.600 ₫/tháng.',
+          'BHXH + BHYT tính trên trần 50.600.000 ₫ = 4.807.000 ₫; BHTN 1% trên 55.000.000 ₫ = 550.000 ₫ → Tổng BH = 5.357.000 ₫. Thu nhập trước thuế = 49.643.000 ₫. Trừ giảm trừ 21.700.000 ₫ → Thu nhập tính thuế = 27.943.000 ₫ → Thuế TNCN = 500.000 + 1.794.300 = 2.294.300 ₫.',
+        resultHighlight: 'Lương Net thực lĩnh: 47.348.700 ₫/tháng.',
         relatedLink: {
           label: 'Hoạch định tiết kiệm từ lương Net với Công cụ Lãi Suất Kép',
           slug: '/tinh-lai-suat-kep-online/',
@@ -96,9 +96,9 @@ export const CALCULATORS_PART_1: CalculatorMeta[] = [
           'Năm 2026 áp dụng mức giảm trừ bản thân là 15.500.000 VNĐ/tháng và mức giảm trừ mỗi người phụ thuộc là 6.200.000 VNĐ/người/tháng.',
       },
       {
-        question: 'Tại sao lương trên 46,8 triệu thì tiền BHXH, BHYT không tăng thêm?',
+        question: 'Tại sao lương trên 50,6 triệu thì tiền BHXH, BHYT không tăng thêm?',
         answer:
-          'Theo quy định, mức lương làm căn cứ đóng BHXH và BHYT tối đa bằng 20 lần mức lương cơ sở (20 × 2.340.000 = 46.800.000 ₫). Riêng BHTN áp dụng mức trần bằng 20 lần lương tối thiểu vùng.',
+          'Theo quy định, mức lương làm căn cứ đóng BHXH và BHYT tối đa bằng 20 lần mức lương cơ sở. Từ 01/07/2026, lương cơ sở là 2.530.000 ₫ (Nghị định 161/2026/NĐ-CP), nên mức trần là 20 × 2.530.000 = 50.600.000 ₫ (trước đó là 46.800.000 ₫). Riêng BHTN áp dụng mức trần bằng 20 lần lương tối thiểu vùng.',
       },
       {
         question: 'Nên thỏa thuận lương Gross hay lương Net khi đi phỏng vấn?',
@@ -182,8 +182,8 @@ export const CALCULATORS_PART_1: CalculatorMeta[] = [
         scenario:
           'Giám đốc sản phẩm tại TP.HCM thu nhập 90.000.000 ₫/tháng, có 2 người phụ thuộc (giảm trừ tổng 27.900.000 ₫).',
         calculationSummary:
-          'BHXH + BHYT kịch trần 46,8tr = 4.446.000 ₫; BHTN 1% = 900.000 ₫ → Tổng BH = 5.346.000 ₫. TNTT = 90.000.000 − 5.346.000 − 27.900.000 = 56.754.000 ₫. Bậc 1: 500.000 ₫; Bậc 2: 2.000.000 ₫; Bậc 3 (26,754tr × 20%): 5.350.800 ₫.',
-        resultHighlight: 'Tổng thuế TNCN: 7.850.800 ₫/tháng (thuế suất hiệu dụng 8,72% trên Gross).',
+          'BHXH + BHYT kịch trần 50,6tr = 4.807.000 ₫; BHTN 1% = 900.000 ₫ → Tổng BH = 5.707.000 ₫. TNTT = 90.000.000 − 5.707.000 − 27.900.000 = 56.393.000 ₫. Bậc 1: 500.000 ₫; Bậc 2: 2.000.000 ₫; Bậc 3 (26,393tr × 20%): 5.278.600 ₫.',
+        resultHighlight: 'Tổng thuế TNCN: 7.778.600 ₫/tháng (thuế suất hiệu dụng 8,64% trên Gross).',
         relatedLink: {
           label: 'So sánh với mức thuế 1,5% trên doanh thu sàn Shopee',
           slug: '/tinh-phi-ban-hang-shopee/',

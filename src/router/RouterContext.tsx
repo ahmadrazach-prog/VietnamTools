@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { BRAND_NAME, SITE_URL } from '../config/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
-import { buildRouteSeoData, normalizePathname } from '../data/calculatorsRegistry';
+import { ALL_ROUTES, buildRouteSeoData, normalizePathname } from '../data/calculatorsRegistry';
 import { recordRecentCalculatorVisit } from '../utils/recentCalculators';
 
 interface RouterContextValue {
@@ -85,6 +85,16 @@ export function RouterProvider({ initialPath, children }: RouterProviderProps) {
       }
       el.content = content;
     };
+
+    // Unknown URLs render the 404 page: keep them out of Google's index.
+    const isKnownRoute = ALL_ROUTES.includes(pathname);
+    const robotsMeta = document.head.querySelector('meta[name="robots"]');
+    if (isKnownRoute) {
+      robotsMeta?.remove();
+    } else {
+      upsertMeta('meta[name="robots"]', 'name', 'robots', 'noindex, follow');
+      document.title = lang === 'en' ? 'Page not found (404) | Tính Nhanh VN' : 'Không tìm thấy trang (404) | Tính Nhanh VN';
+    }
 
     upsertMeta('meta[name="description"]', 'name', 'description', seo.description);
     if (seo.keywordsContent) {

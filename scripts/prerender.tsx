@@ -116,6 +116,31 @@ function injectHeadAndContent(template: string, pathname: string, baseUrl: strin
   return html;
 }
 
+/**
+ * Builds dist/404.html. The web server must send it with HTTP status 404 for unknown URLs
+ * (see deploy/nginx-swiftcalcvn.conf). No canonical, no JSON-LD, robots noindex.
+ */
+function render404Html(template: string): string {
+  const appHtml = renderToString(<App initialPath="/404-khong-tim-thay/" />);
+  const title = 'Không tìm thấy trang (404) | Tính Nhanh VN';
+  const description = 'Trang bạn tìm không tồn tại. Quay về trang chủ Tính Nhanh VN để dùng các công cụ tính online miễn phí.';
+
+  let html = template;
+  html = html.replace(/<html\b[^>]*>/i, '<html lang="vi">');
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(title)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"[^>]*>/i,
+    `<meta name="description" content="${escapeHtmlAttr(description)}" />`
+  );
+  html = html.replace(/\s*<meta\s+name="keywords"[^>]*>\s*/gi, '\n');
+  html = html.replace(/\s*<link\s+rel="canonical"[^>]*>\s*/gi, '\n');
+  html = html.replace(/\s*<meta\s+(property|name)="(og|twitter):[^"]*"[^>]*>\s*/gi, '\n');
+  html = html.replace(/\s*<script\s+type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\s*/gi, '\n');
+  html = html.replace(/<\/head>/i, '    <meta name="robots" content="noindex, follow" />\n  </head>');
+  html = html.replace(/<div id="root">[\s\S]*?<\/div>/i, `<div id="root">${appHtml}</div>`);
+  return html;
+}
+
 function generateSitemapXml(baseUrl: string): string {
   const today = new Date().toISOString().slice(0, 10);
   const cleanBase = baseUrl.replace(/\/+$/, '');
@@ -156,6 +181,9 @@ function main() {
 
   const template = fs.readFileSync(templatePath, 'utf-8');
   const baseUrl = resolveSiteBaseUrl();
+
+  // Must be built from the clean template before index.html is overwritten below.
+  fs.writeFileSync(path.join(distDir, '404.html'), render404Html(template), 'utf-8');
 
   for (const route of ALL_ROUTES) {
     const renderedHtml = injectHeadAndContent(template, route, baseUrl);
