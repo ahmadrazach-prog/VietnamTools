@@ -147,9 +147,9 @@ export function SocialShare({ meta }: SocialShareProps) {
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h2 id="social-share-heading" className="text-sm font-bold text-slate-900">
+          <p id="social-share-heading" className="text-sm font-bold text-slate-900">
             {t.shareHeading}
-          </h2>
+          </p>
           <p className="mt-0.5 text-xs text-slate-500">{t.shareSubtitle}</p>
         </div>
 

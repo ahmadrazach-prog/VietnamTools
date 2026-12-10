@@ -112,10 +112,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
   '/': {
     path: '/',
     kind: 'home',
-    title: 'Công Cụ Tính Online – Lương, Thuế, Tài Chính & Tiện Ích | Tính Nhanh VN',
+    title: 'Công Cụ Tính Online Miễn Phí: Lương, Thuế, Vay | Tính Nhanh VN',
     titleEn: 'Free Online Calculators – Salary, Tax & Finance | SwiftCalc VN',
     description:
-      'Tính nhanh lương Gross–Net, thuế TNCN, bảo hiểm, vay ngân hàng, điện, giá ô tô và nhiều tiện ích online miễn phí. Kết quả nhanh, chính xác, dễ sử dụng.',
+      '27 công cụ tính online miễn phí: lương Gross–Net, thuế TNCN 2026, BHXH 1 lần, lãi vay, tiền điện EVN, phí Shopee, tuổi thai. Nhanh, chính xác, không cần đăng ký.',
     descriptionEn:
       'Calculate salaries, income tax, loans, electricity costs, car expenses, and more with free online calculators. Fast, simple, and easy-to-use tools from SwiftCalc VN.',
     keywords: [
@@ -315,10 +315,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-bao-hiem-xa-hoi-1-lan/',
     kind: 'tool',
     siloId: 'luong-thue-bhxh',
-    title: 'Tính Bảo Hiểm Xã Hội (BHXH) 1 Lần 2026 – Hệ Số Trượt Giá Mới',
+    title: 'Tính BHXH 1 Lần 2026 Theo Luật BHXH 2024 – Hệ Số Trượt Giá',
     titleEn: 'Vietnam Lump-Sum Social Insurance (BHXH 1-Time) Calculator 2026',
     description:
-      'Tính tiền rút BHXH 1 lần chuẩn Luật BHXH 2024: tự động nhân hệ số trượt giá từng năm, tách giai đoạn trước/từ 2014 (1,5 và 2 tháng) và làm tròn tháng lẻ.',
+      'Cách tính tiền rút BHXH 1 lần theo Luật BHXH 2024 (áp dụng 2026): 1,5 tháng lương mỗi năm đóng trước 2014, 2 tháng từ 2014, nhân hệ số trượt giá từng năm.',
     descriptionEn:
       'Estimate Vietnam lump-sum social insurance (BHXH) payout under the 2024 Law with CPI adjustment factors, pre/post-2014 multipliers, and month rounding.',
     keywords: [
@@ -385,10 +385,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-phi-ban-hang-shopee/',
     kind: 'tool',
     siloId: 'san-tmdt',
-    title: 'Tính Phí Bán Hàng Shopee 2026 – Phí Cố Định, Thuế 1,5% & Lãi',
+    title: 'Tính Phí Bán Hàng Shopee 2026 – Phí Cố Định Mới Nhất & Thuế',
     titleEn: 'Shopee Vietnam Seller Fee & Profit Calculator 2026',
     description:
-      'Tính chi tiết phí sàn Shopee 2026 cho Shop Thường và Shopee Mall: phí cố định ngành hàng, phí thanh toán, gói Freeship/Voucher Xtra, khấu trừ thuế 1,5% & ROAS.',
+      'Phí cố định Shopee mới nhất 2026 theo ngành hàng (shop thường 1,5–17%, Mall 1,5–20,8%), phí thanh toán 6%, phí hạ tầng, thuế 1,5% và lợi nhuận thực nhận mỗi đơn.',
     descriptionEn:
       'Calculate 2026 Shopee Vietnam seller fees for Regular & Mall shops: category commission, payment fee, Xtra programs, 1.5% tax withholding, net profit & ROAS.',
     keywords: [
@@ -586,10 +586,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-chiet-khau-phan-tram/',
     kind: 'tool',
     siloId: 'san-tmdt',
-    title: 'Tính Chiết Khấu Phần Trăm & Giảm Giá Chồng Voucher Nhanh',
+    title: 'Tính Phần Trăm Giảm Giá, Chiết Khấu & Giá Sau Giảm Online',
     titleEn: 'Percentage Discount & Stacked Voucher Calculator Online',
     description:
-      'Tính nhanh giá sau giảm, số tiền tiết kiệm, chiết khấu chồng nhiều lớp (ví dụ giảm 20% + giảm thêm 10% + voucher tiền mặt) và tính ngược % giảm giá chính xác.',
+      'Giảm 30% còn bao nhiêu tiền? Tính giá sau giảm, số tiền tiết kiệm, giảm giá chồng nhiều lớp (20% + 10% + voucher) và tính ngược % giảm giá. Miễn phí, có kết quả ngay.',
     descriptionEn:
       'Calculate final sale price, total savings, stacked percentage discounts + cash vouchers, and reverse discount percentage in seconds.',
     keywords: [
@@ -722,10 +722,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-lai-suat-tiet-kiem/',
     kind: 'tool',
     siloId: 'tai-chinh-ca-nhan',
-    title: 'Tính Lãi Suất Gửi Tiết Kiệm Ngân Hàng 2026 – Có Kỳ Hạn & Tái Tục',
+    title: 'Tính Lãi Suất Tiết Kiệm Ngân Hàng 2026 Online – Có Kỳ Hạn',
     titleEn: 'Vietnam Bank Savings Deposit Interest Calculator 2026',
     description:
-      'Tính chính xác tiền lãi gửi tiết kiệm ngân hàng có kỳ hạn (1–36 tháng), gửi theo ngày thực tế, tự động tái tục nhập gốc và so sánh nhận lãi cuối kỳ vs hàng tháng.',
+      'Gửi 100 triệu lãi bao nhiêu? Tính tiền lãi tiết kiệm có kỳ hạn 1–36 tháng, nhận lãi cuối kỳ hoặc hàng tháng, tự động tái tục. Nhập số tiền và lãi suất là có kết quả.',
     descriptionEn:
       'Calculate Vietnam bank term deposit interest by months or exact days, auto-rollover compounding, and compare maturity payout vs. monthly interest.',
     keywords: [
@@ -921,7 +921,7 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-thue-chuyen-nhuong-nha-dat/',
     kind: 'tool',
     siloId: 'tai-chinh-ca-nhan',
-    title: 'Tính Thuế Chuyển Nhượng Nhà Đất 2026 – TNCN 2%, Trước Bạ & Công Chứng',
+    title: 'Tính Thuế Chuyển Nhượng Nhà Đất 2026 – Phí Sang Tên Sổ Đỏ',
     titleEn: 'Vietnam Real Estate Transfer Tax & Notary Fee Calculator 2026',
     description:
       'Tính đầy đủ thuế phí sang tên sổ đỏ 2026: thuế TNCN 2%, lệ phí trước bạ 0,5% (trần 500 triệu), phí công chứng theo bậc (trần 8 triệu) và phí thẩm định hồ sơ.',
@@ -1125,7 +1125,7 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/doi-ngay-duong-sang-am/',
     kind: 'tool',
     siloId: 'doi-song-hoc-tap',
-    title: 'Đổi Ngày Dương Sang Âm Lịch Việt Nam (UTC+7) – Xem Can Chi',
+    title: 'Đổi Ngày Dương Sang Âm Lịch 2026 – Xem Can Chi, Con Giáp',
     titleEn: 'Vietnamese Solar to Lunar Calendar Converter (UTC+7) & Can Chi',
     description:
       'Đổi ngày Dương lịch sang Âm lịch Việt Nam chuẩn múi giờ UTC+7 (1900–2100): tra cứu chính xác tháng nhuận, Can Chi năm/tháng/ngày, Con Giáp, Ngũ Hành & ngày lễ.',
@@ -1258,10 +1258,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-diem-trung-binh-mon/',
     kind: 'tool',
     siloId: 'doi-song-hoc-tap',
-    title: 'Tính Điểm Trung Bình Môn THCS/THPT (TT 22) & GPA Đại Học 4.0',
+    title: 'Cách Tính Điểm Trung Bình Môn Học Kỳ 1, Cả Năm & GPA 2026',
     titleEn: 'Vietnam High School (Circular 22) & University 4.0 GPA Calculator',
     description:
-      'Tính ĐTB môn học kỳ, cả năm & xếp loại học lực THCS/THPT chuẩn Thông tư 22/2021, tích hợp quy đổi điểm chữ (A–F) và GPA hệ 4.0 Đại học chuẩn Thông tư 08/2021.',
+      'Cách tính điểm trung bình môn học kỳ 1, học kỳ 2 và cả năm cấp 2, cấp 3 theo Thông tư 22 (thường xuyên, giữa kỳ, cuối kỳ), xếp loại học lực và quy đổi GPA hệ 4.',
     descriptionEn:
       'Calculate Vietnam THCS/THPT subject averages under Circular 22/2021 and convert 10-scale university scores to 4.0 GPA & letter grades under Circular 08/2021.',
     keywords: [
@@ -1325,10 +1325,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-chi-so-bmi-online/',
     kind: 'tool',
     siloId: 'doi-song-hoc-tap',
-    title: 'Tính Chỉ Số BMI Online Chuẩn Người Châu Á (IDI & WPRO) & Cân Nặng Lý Tưởng',
+    title: 'Tính BMI Online Chuẩn Châu Á – Cân Nặng Lý Tưởng Theo Chiều Cao',
     titleEn: 'Asia-Pacific BMI & Ideal Weight Calculator (IDI & WPRO)',
     description:
-      'Tính chỉ số BMI chuẩn cho người Việt Nam theo thang IDI & WPRO Châu Á – Thái Bình Dương (bình thường 18,5–22,9), tính cân nặng lý tưởng và ước tính năng lượng BMR/TDEE.',
+      'Tính chỉ số BMI chuẩn người Châu Á (bình thường 18,5–22,9): biết ngay gầy, bình thường hay thừa cân, cân nặng lý tưởng theo chiều cao và nhu cầu calo mỗi ngày.',
     descriptionEn:
       'Calculate BMI using WHO Asia-Pacific (IDI & WPRO) thresholds tailored for Vietnamese adults (normal 18.5–22.9), plus healthy weight range and BMR/TDEE.',
     keywords: [
@@ -1391,12 +1391,12 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tinh-tuoi-thai-ngay-du-sinh/',
     kind: 'tool',
     siloId: 'doi-song-hoc-tap',
-    title: 'Tính Tuổi Thai & Ngày Dự Sinh Chính Xác Theo Kỳ Kinh Cuối / Siêu Âm',
+    title: 'Tính Tuổi Thai Theo Ngày Dự Sinh, Kỳ Kinh Cuối & Siêu Âm',
     titleEn: 'Pregnancy Due Date, Gestational Age & Prenatal Milestones Calculator',
     description:
-      'Tính nhanh tuổi thai (tuần + ngày), ngày dự sinh chuẩn quy tắc Naegele theo kỳ kinh cuối, ngày thụ thai hoặc siêu âm, kèm lịch các mốc khám thai quan trọng.',
+      'Tính tuần thai theo ngày dự sinh, ngày đầu kỳ kinh cuối hoặc kết quả siêu âm: thai bao nhiêu tuần, ngày dự sinh và lịch khám thai. Miễn phí, không cần đăng ký.',
     descriptionEn:
-      'Calculate gestational age (weeks + days), estimated due date via LMP, conception date, or ultrasound, plus Vietnamese prenatal checkup milestones.',
+      'Calculate gestational age (weeks + days) and due date from your due date, last menstrual period (LMP) or ultrasound, plus Vietnamese prenatal checkup milestones.',
     keywords: [
       'tinh tuoi thai ngay du sinh',
       'tinh ngay du sinh theo ky kinh cuoi',
@@ -1414,7 +1414,7 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     howToTotalTime: 'PT1M',
     steps: [
       {
-        name: 'Chọn phương pháp tính (Kỳ kinh cuối, Ngày thụ thai hoặc Siêu âm)',
+        name: 'Chọn phương pháp tính (Ngày dự sinh, Kỳ kinh cuối hoặc Siêu âm)',
         text: 'Mặc định tính theo ngày đầu kỳ kinh cuối (LMP) có điều chỉnh độ dài chu kỳ kinh nguyệt (21–35 ngày).',
       },
       {
@@ -1659,10 +1659,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tao-ma-qr-ngan-hang/',
     kind: 'tool',
     siloId: 'van-phong-tien-ich-so',
-    title: 'Tạo Mã QR Ngân Hàng (VietQR) Miễn Phí – Tải Ảnh PNG Chuẩn NAPAS',
+    title: 'Tạo Mã QR Tài Khoản Ngân Hàng Online Miễn Phí – In & Tải PNG',
     titleEn: 'Free VietQR Bank Transfer QR Generator – Download PNG Cards',
     description:
-      'Tạo mã QR chuyển khoản ngân hàng VietQR chuẩn EMVCo / NAPAS 247 cho 16 ngân hàng Việt Nam, kèm sẵn số tiền, nội dung và tải thẻ PNG quầy thu ngân miễn phí.',
+      'Tạo và in mã QR tài khoản ngân hàng (VietQR) miễn phí cho 16 ngân hàng: điền sẵn số tiền, nội dung chuyển khoản, tải ảnh PNG để in dán quầy thu ngân.',
     descriptionEn:
       'Generate EMVCo / NAPAS 247 VietQR payment QR codes for 16 major Vietnamese banks with optional amount, memo, and downloadable high-res PNG payment cards.',
     keywords: [
@@ -1926,10 +1926,10 @@ export const SEO_CONFIG: Record<string, RouteSeoConfig> = {
     path: '/tao-mat-khau-ngau-nhien/',
     kind: 'tool',
     siloId: 'van-phong-tien-ich-so',
-    title: 'Tạo Mật Khẩu Mạnh Ngẫu Nhiên Bảo Mật Cao – Web Crypto CSPRNG',
+    title: 'Tạo Mật Khẩu Mạnh Ngẫu Nhiên Online Miễn Phí (8–64 Ký Tự)',
     titleEn: 'Secure Random Password Generator – Web Crypto CSPRNG & Entropy',
     description:
-      'Tạo mật khẩu mạnh ngẫu nhiên từ 8 đến 64 ký tự cục bộ bằng thuật toán mã hóa Web Crypto CSPRNG, lọc ký tự dễ nhầm (0, O, l, 1), đo Entropy (bit) và sao chép 1 chạm.',
+      'Tạo mật khẩu mạnh ngẫu nhiên 8–64 ký tự ngay trên trình duyệt: chữ hoa, chữ thường, số, ký tự đặc biệt, bỏ ký tự dễ nhầm và đo độ mạnh. Không lưu, không gửi đi.',
     descriptionEn:
       'Generate cryptographically secure random passwords (8–64 chars) locally using window.crypto.getRandomValues with entropy rating and 1-click copy.',
     keywords: [

@@ -9,6 +9,8 @@ import {
   getLocalizedSiloById,
 } from '../i18n/translations';
 import { AppLink } from '../router/RouterContext';
+import { getPageHeadings } from '../seo/pageHeadings';
+import { PageExtraSection } from './PageExtraSection';
 import { AdSlot } from './AdSlot';
 import { SocialShare } from './SocialShare';
 
@@ -26,6 +28,11 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
     getLocalizedCalculatorMeta(item.slug, lang)
   );
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  // Page-specific (keyword) headings in Vietnamese; English keeps the generic UI headings.
+  const pageHeadings = lang === 'vi' ? getPageHeadings(meta.slug) : undefined;
+  const headingFormula = pageHeadings?.formula ?? t.sectionFormula2026;
+  const headingExamples = pageHeadings?.examples ?? t.sectionWorkedExamples;
+  const headingFaq = pageHeadings?.faq ?? t.sectionFaq;
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
@@ -85,7 +92,7 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
             {/* 1. Formula & 2026 Statutory Rules */}
             <section id="sec-formula-2026" aria-labelledby="sec-formula-2026-heading" className="scroll-mt-24">
               <h2 id="sec-formula-2026-heading" className="text-xl font-bold text-slate-900">
-                {t.sectionFormula2026}
+                {headingFormula}
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {localizedMeta.formulaPoints.map((point, index) => (
@@ -113,10 +120,13 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
               )}
             </section>
 
+            {/* 1b. Optional page-specific SEO section (e.g. Shopee fixed fees, QR printing) */}
+            {lang === 'vi' && <PageExtraSection slug={meta.slug} />}
+
             {/* 2. 3 Worked Examples */}
             <section id="sec-worked-examples" aria-labelledby="sec-worked-examples-heading" className="scroll-mt-24">
               <h2 id="sec-worked-examples-heading" className="text-xl font-bold text-slate-900">
-                {t.sectionWorkedExamples}
+                {headingExamples}
               </h2>
               <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
                 {localizedMeta.workedExamples.map((example) => (
@@ -166,7 +176,7 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
             {/* 3. FAQ Accordion */}
             <section id="sec-faq" aria-labelledby="sec-faq-heading" className="scroll-mt-24">
               <h2 id="sec-faq-heading" className="text-xl font-bold text-slate-900">
-                {t.sectionFaq}
+                {headingFaq}
               </h2>
               <div className="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
                 {localizedMeta.faqs.map((faq, idx) => {
@@ -213,19 +223,19 @@ export function CalculatorPageLayout({ meta, children }: CalculatorPageLayoutPro
                   href="#sec-formula-2026"
                   className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
                 >
-                  {t.sectionFormula2026}
+                  {headingFormula}
                 </a>
                 <a
                   href="#sec-worked-examples"
                   className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
                 >
-                  {t.sectionWorkedExamples}
+                  {headingExamples}
                 </a>
                 <a
                   href="#sec-faq"
                   className="rounded-md px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50 hover:text-emerald-700 transition-colors"
                 >
-                  {t.sectionFaq}
+                  {headingFaq}
                 </a>
                 <a
                   href="#sec-related-tools"

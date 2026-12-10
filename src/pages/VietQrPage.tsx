@@ -762,11 +762,11 @@ export function VietQrPage() {
                     <p className="text-[11px] font-bold tracking-widest uppercase opacity-90">
                       VIETQR · NAPAS 247
                     </p>
-                    <h2 className="mt-1 text-lg font-extrabold tracking-tight">
+                    <p className="mt-1 text-lg font-extrabold tracking-tight">
                       {templateStyle === 'store_counter'
                         ? tr('QUÉT MÃ THANH TOÁN', 'SCAN TO PAY')
                         : result.bank.shortName.toUpperCase()}
-                    </h2>
+                    </p>
                     {templateStyle === 'store_counter' && (
                       <p className="mt-0.5 text-[11px] opacity-90">
                         {tr(

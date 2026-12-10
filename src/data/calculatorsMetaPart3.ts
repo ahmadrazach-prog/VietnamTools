@@ -484,13 +484,13 @@ export const CALCULATORS_PART_3: CalculatorMeta[] = [
   {
     slug: '/tinh-tuoi-thai-ngay-du-sinh/',
     siloId: 'doi-song-hoc-tap',
-    title: 'Công Cụ Tính Tuổi Thai & Ngày Dự Sinh Online',
+    title: 'Tính Tuổi Thai Theo Ngày Dự Sinh, Kỳ Kinh Cuối & Siêu Âm',
     shortTitle: 'Tính Tuổi Thai & Ngày Dự Sinh',
     cardSummary:
       'Tính chính xác số tuần, số ngày tuổi thai, ngày dự sinh (quy tắc Naegele +280 ngày), tam cá nguyệt hiện tại và lịch mốc khám thai 12, 22, 32 tuần.',
     seoTitle: 'Tính Tuổi Thai & Ngày Dự Sinh Online (Theo Kỳ Kinh Cuối & Siêu Âm) – Tính Nhanh VN',
     seoDescription:
-      'Công cụ tính tuổi thai theo tuần và ngày, dự đoán ngày dự sinh theo ngày đầu kỳ kinh cuối (LMP +280 ngày) hoặc kết quả siêu âm, kèm thanh tiến độ 40 tuần và các mốc khám thai quan trọng.',
+      'Công cụ tính tuần thai theo ngày dự sinh, theo ngày đầu kỳ kinh cuối (LMP +280 ngày) hoặc kết quả siêu âm, kèm thanh tiến độ 40 tuần và các mốc khám thai quan trọng.',
     regulationNote: 'Quy tắc Naegele (+280 ngày) · Chỉnh chu kỳ kinh · Lịch mốc khám 12–22–32 tuần',
     keywords: [
       'tinh tuoi thai',
@@ -580,7 +580,7 @@ export const CALCULATORS_PART_3: CalculatorMeta[] = [
   {
     slug: '/tinh-diem-trung-binh-mon/',
     siloId: 'doi-song-hoc-tap',
-    title: 'Công Cụ Tính Điểm Trung Bình Môn & GPA Đại Học',
+    title: 'Cách Tính Điểm Trung Bình Môn Học Kỳ 1, Cả Năm & GPA Đại Học',
     shortTitle: 'Điểm Trung Bình Môn & GPA Đại Học',
     cardSummary:
       'Gồm 2 chế độ: Tính ĐTB môn THCS/THPT (ĐĐGtx ×1, Giữa kỳ ×2, Cuối kỳ ×3) theo Thông tư 22 và tính GPA Đại học hệ 4 theo tín chỉ + xếp loại bằng.',

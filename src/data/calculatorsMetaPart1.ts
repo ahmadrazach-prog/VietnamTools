@@ -222,7 +222,7 @@ export const CALCULATORS_PART_1: CalculatorMeta[] = [
   {
     slug: '/tinh-bao-hiem-xa-hoi-1-lan/',
     siloId: 'luong-thue-bhxh',
-    title: 'Công Cụ Tính Bảo Hiểm Xã Hội (BHXH) 1 Lần 2026',
+    title: 'Tính BHXH 1 Lần 2026 Theo Luật BHXH 2024',
     shortTitle: 'Tính BHXH 1 Lần 2026',
     cardSummary:
       'Tính chính xác tiền rút BHXH 1 lần theo nhiều giai đoạn đóng, tự động làm tròn tháng lẻ và hướng dẫn điều kiện Luật BHXH 2024.',

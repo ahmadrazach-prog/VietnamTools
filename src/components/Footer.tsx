@@ -53,9 +53,9 @@ export function Footer() {
             const items = allCalculators.filter((c) => c.siloId === silo.id);
             return (
               <div key={silo.id}>
-                <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
                   {silo.name}
-                </h2>
+                </p>
                 <ul className="mt-3 space-y-0.5 sm:space-y-2">
                   {items.map((item) => (
                     <li key={item.slug}>

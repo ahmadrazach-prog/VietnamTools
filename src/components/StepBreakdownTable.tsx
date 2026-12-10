@@ -1,6 +1,8 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { UI_TRANSLATIONS } from '../i18n/translations';
+import { useRouter } from '../router/RouterContext';
+import { getPageHeadings } from '../seo/pageHeadings';
 
 export interface BreakdownRow {
   step?: string;
@@ -19,12 +21,14 @@ interface StepBreakdownTableProps {
 export function StepBreakdownTable({ title, subtitle, rows }: StepBreakdownTableProps) {
   const { lang } = useLanguage();
   const t = UI_TRANSLATIONS[lang];
+  const { pathname } = useRouter();
+  const pageDefault = lang === 'vi' ? getPageHeadings(pathname)?.breakdown : undefined;
 
   return (
     <section className="mt-6 rounded-xl border border-slate-200 bg-white overflow-hidden">
       <div className="border-b border-slate-200 px-5 py-4">
         <h2 className="text-base font-bold text-slate-900">
-          {title ?? t.breakdownDefaultTitle}
+          {title ?? pageDefault ?? t.breakdownDefaultTitle}
         </h2>
         {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
       </div>
